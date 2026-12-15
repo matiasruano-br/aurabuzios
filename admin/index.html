@@ -1,296 +1,478 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="software" data-buttons="solid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Administración — Aura Búzios</title>
+  <title>Aura Búzios: panel editorial del blog para crear historias</title>
+  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aura Búzios: panel editorial del blog para crear historias">
+  <meta property="og:description" content="Panel local de Aura Búzios para crear, revisar y publicar posts del blog en español, portugués e inglés.">
+  <meta property="og:image" content="assets-taste/moments/liquid-hover/coast.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Panel editorial de Aura Búzios para crear y publicar posts del blog.">
-  <meta name="theme-color" content="#F6F3ED">
+  <meta name="theme-color" content="#F5F1E9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E4A3F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F6F3ED'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets-taste/system.css">
+  <link rel="stylesheet" href="assets-taste/ui-cards.css">
+  <link rel="stylesheet" href="assets-taste/motion/motion.css">
+  <link rel="stylesheet" href="assets-taste/layout.css">
+  <link rel="stylesheet" href="assets-taste/icons.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets-taste/moments/moments.js">
+  <link rel="modulepreload" href="assets-taste/moments/lib.js">
+  <link rel="modulepreload" href="assets-taste/moments/liquid-hover/moment.js">
   <style>
-    :root{
-      --bg:#F6F3ED;
-      --ink:#1A1A18;
-      --muted:#6B675F;
-      --line:rgba(26,26,24,.12);
-      --line-strong:rgba(26,26,24,.24);
-      --accent:#2E4A3F;
-      --accent-ink:#FFFFFF;
-      --soft:#EDE8DE;
-      --danger:#9A3B2E;
-      --radius:14px;
-      --font-display:"Cormorant Garamond",Georgia,serif;
-      --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    }
-    *{box-sizing:border-box}
-    html{-webkit-text-size-adjust:100%}
-    body{
-      margin:0;
-      background:radial-gradient(120% 60% at 50% -10%, rgba(46,74,63,.07), transparent 60%), var(--bg);
-      color:var(--ink);
-      font-family:var(--font-body);
-      font-size:16px;
-      line-height:1.5;
-      -webkit-font-smoothing:antialiased;
-    }
-    body::before{
-      content:""; position:fixed; inset:0; pointer-events:none; opacity:.035;
-      background-image:radial-gradient(rgba(26,26,24,.55) 1px, transparent 1px);
-      background-size:4px 4px; mix-blend-mode:multiply;
-    }
-    a{color:var(--accent)}
-    button,input,select,textarea{font:inherit}
-    :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-
-    .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 20px 56px; position:relative}
-    header.site{
-      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
-      padding:22px 0 18px; border-bottom:1px solid var(--line);
-    }
-    .brand{line-height:1; text-decoration:none; color:inherit}
-    .brand .wordmark{font-family:var(--font-display); font-size:34px; font-weight:600; letter-spacing:.14em; text-transform:uppercase}
-    .brand .sub{margin-top:4px; font-size:10px; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); font-weight:500}
-    .head-links{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
-    .head-links a{
-      min-height:44px; display:inline-flex; align-items:center; padding:10px 14px;
-      border:1px solid var(--line-strong); border-radius:999px; text-decoration:none;
-      font-size:13px; font-weight:600; color:var(--ink); background:rgba(255,255,255,.4);
-    }
-    .head-links a:hover{border-color:var(--accent); color:var(--accent)}
-
-    .hero{padding:38px 0 26px}
-    .hero h1{font-family:var(--font-display); font-weight:500; font-size:clamp(42px,8vw,62px); line-height:1.02; margin:0 0 12px}
-    .hero h1 em{font-style:italic}
-    .hero p{margin:0; max-width:64ch; color:#3E3B35; font-size:17px; line-height:1.6}
-    .hero .rule{width:36px; height:1px; background:var(--accent); margin:22px 0 0}
-
-    .notice{
-      padding:16px 18px; border:1px solid var(--line-strong); border-radius:var(--radius);
-      background:rgba(255,255,255,.45); font-size:14px; line-height:1.6; color:#3E3B35;
-      margin:0 0 22px;
-    }
-    .notice strong{color:var(--accent)}
-
-    .layout{display:grid; gap:22px}
-    .panel{
-      border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.38);
-      padding:22px;
-    }
-    .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px}
-    .step{
-      width:34px; height:34px; border-radius:50%; flex:0 0 auto;
-      display:inline-flex; align-items:center; justify-content:center;
-      background:var(--accent); color:#fff; font-weight:700; font-size:14px;
-    }
-    .panel h2{font-family:var(--font-display); font-size:30px; line-height:1.05; margin:0}
-    .panel .hint{margin:6px 0 0; color:var(--muted); font-size:14px; line-height:1.55}
-    .grid2{display:grid; grid-template-columns:1fr; gap:14px}
-    label.field{display:block; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 7px}
-    label.field:first-child{margin-top:0}
-    input[type="text"], input[type="password"], input[type="url"], input[type="date"], select, textarea{
-      width:100%; min-height:50px; padding:12px 13px;
-      border:1px solid var(--line-strong); border-radius:12px;
-      background:rgba(255,255,255,.72); color:var(--ink); font-size:15px;
-    }
-    textarea{min-height:92px; line-height:1.6; resize:vertical}
-    input[type="file"]{
-      width:100%; min-height:52px; padding:12px; border:1px dashed var(--line-strong);
-      border-radius:12px; background:rgba(255,255,255,.5); color:var(--ink); font-size:14px;
-    }
-    .theme-row{display:grid; grid-template-columns:1fr; gap:10px}
-    .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-    .spacer{flex:1}
-    .button{
-      appearance:none; border:1px solid var(--accent); border-radius:12px;
-      min-height:50px; padding:12px 18px; cursor:pointer;
-      background:var(--accent); color:#fff; font-weight:700; font-size:15px;
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      transition:opacity .18s ease, transform .12s ease, background .18s ease;
-    }
-    .button:hover{opacity:.92}
-    .button:active{transform:scale(.985)}
-    .button.secondary{background:transparent; color:var(--accent)}
-    .button.secondary:hover{background:rgba(46,74,63,.08)}
-    .button:disabled{opacity:.45; cursor:not-allowed}
-    .button.danger{background:transparent; border-color:var(--danger); color:var(--danger)}
-    .button.danger:hover{background:rgba(154,59,46,.08)}
-    .status{font-size:14px; line-height:1.55; color:var(--muted); min-height:1.4em}
-    .status.error{color:var(--danger); font-weight:600}
-    .status.success{color:var(--accent); font-weight:600}
-    .small{font-size:13px; color:var(--muted); line-height:1.6}
-    .mono{font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:12.5px; word-break:break-word}
-    details{margin-top:14px}
-    summary{cursor:pointer; font-weight:600; color:var(--accent); font-size:14px}
-
-    .post-list{display:flex; flex-direction:column; gap:10px}
-    .post-row{
-      display:grid; grid-template-columns:76px 1fr auto; gap:14px; align-items:center;
-      padding:12px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.45);
-    }
-    .post-row img{width:76px; height:54px; object-fit:cover; border-radius:9px; border:1px solid var(--line); background:var(--soft)}
-    .post-row h3{font-family:var(--font-display); font-size:21px; line-height:1.1; margin:0 0 4px}
-    .post-row p{margin:0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
-    .badge{
-      display:inline-flex; align-items:center; min-height:28px; padding:5px 9px; border-radius:999px;
-      font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-    }
-    .badge.draft{background:var(--soft); color:#625D54}
-    .badge.published{background:var(--accent); color:#fff}
-
-    .editor-card{
-      display:none; margin-top:18px; border:1px solid var(--line-strong); border-radius:18px;
-      background:rgba(246,243,237,.72); padding:20px;
-    }
-    .editor-card.open{display:block}
-    .editor-card h3{font-family:var(--font-display); font-size:28px; line-height:1.08; margin:0 0 6px}
-    .lang-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:18px 0 4px}
-    .lang-tabs button{
-      min-width:48px; min-height:44px; padding:9px 13px; border-radius:999px; cursor:pointer;
-      border:1px solid var(--line-strong); background:rgba(255,255,255,.5); color:var(--muted);
-      font-weight:700; font-size:12px; letter-spacing:.08em;
-    }
-    .lang-tabs button[aria-pressed="true"]{background:var(--accent); color:#fff; border-color:var(--accent)}
-    .preview{
-      margin-top:16px; padding:18px; border:1px solid var(--line); border-radius:14px;
-      background:#fff8; line-height:1.65; color:#292824;
-    }
-    .preview h4{font-family:var(--font-display); font-size:25px; line-height:1.12; margin:20px 0 8px}
-    .preview p{margin:0 0 14px}
-    .preview img{width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; border:1px solid var(--line)}
-    .image-grid{display:grid; grid-template-columns:1fr; gap:14px}
-    .image-card{border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(255,255,255,.45)}
-    .image-card h4{margin:0 0 10px; font-size:14px}
-    .thumb{margin-top:12px; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:11px; border:1px solid var(--line); background:var(--soft); display:block}
-    footer.site{margin-top:34px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
-    @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
-    .rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 55ms)}
-    @media (min-width:760px){
-      .grid2{grid-template-columns:1fr 1fr}
-      .theme-row{grid-template-columns:minmax(0,1fr) 220px auto; align-items:end}
-      .layout{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr); align-items:start}
-      .layout .span2{grid-column:1 / -1}
-      .image-grid{grid-template-columns:1fr 1fr}
-    }
-    @media (max-width:600px){
-      .wrap{padding-left:16px; padding-right:16px}
-      .panel{padding:18px}
-      .post-row{grid-template-columns:64px 1fr}
-      .post-row .row-actions{grid-column:1 / -1}
-      .brand .wordmark{font-size:29px}
-    }
-    @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
-      .rise{animation:none}
-    }
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --bg: var(--p-bg); --surface: #ffffff; --surface-2: var(--p-surface);
+  --ink: var(--p-ink); --muted: var(--p-muted);
+  --line: rgba(6,82,92,.14); --line-strong: rgba(6,82,92,.3);
+  --accent: #06525c; --accent-dark: #043f47; --accent-ink: #f7f9f8;
+  --danger: #9a3b2e; --warn: #8a5a12; --soft: var(--p-surface);
+  --font-body: var(--font-text);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+html[data-type="software"] { --gut: 80px; --container: 1280px; }
+@media (min-width: 640px) and (max-width: 1023px) { html[data-type="software"] { --gut: 48px; } }
+@media (max-width: 639px) { html[data-type="software"] { --gut: 24px; } }
+body { background: var(--p-bg); }
+::selection { background: color-mix(in oklab, var(--p-accent) 25%, transparent); }
+.section { --padb: 72px; }
+.login-form-grid { display: grid; gap: 0; }
+@media (min-width: 1024px) { .login-form-grid { grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } }
+.login-alert { border-left: 3px solid var(--danger); }
+.session-bar { background: var(--p-surface); }
+.stat { background: #ffffff; }
+.toolbar .field, .commands-actions .button { margin-top: 0; }
+.post-row.is-current { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.editor-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 1024px) { .editor-side { position: sticky; top: 96px; } }
+#warning .notice { margin: 0; }
+#backup .post-tools .button { min-height: 44px; padding: 10px 16px; font-size: 14px; }
+kbd { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: #fff; color: var(--ink); }
+.mono { font-family: var(--font-mono); font-size: 13px; word-break: break-word; }
+/* capa de compatibilidad del panel: alias de clases históricas de la app sobre el sistema del kit */
+[hidden] { display: none !important; }
+.hidden-for-login { display: none !important; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+.spacer { flex: 1 1 auto; }
+.row { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+.status { font-size: var(--t-small); line-height: 1.5; min-height: 1.5em; }
+.status:empty { min-height: 0; margin: 0; }
+.status.success { color: #136f4a; }
+.status.error { color: var(--danger); }
+.field-note { display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.field input[type="file"] { height: auto; padding-block: var(--s-3); font-size: var(--t-small); }
+.login-alert { background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); font-size: var(--t-small); line-height: 1.5; }
+.hero__cta form { width: 100%; display: grid; gap: var(--s-4); align-content: start; }
+.hero__cta form .btn--sm { height: var(--btn-h-sm); }
+#session-bar { width: 100%; }
+.notice-card { background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); margin-top: var(--s-5); }
+.stat .t-stat { margin-bottom: var(--s-2); }
+.kbd-hint { margin-bottom: var(--s-5); }
+.panel--form { padding: var(--s-5); }
+.panel--photo { overflow: hidden; min-height: 240px; }
+.panel--photo img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.toolbar { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+.filter-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: transparent; }
+.lang-tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block: var(--s-5); }
+.lang-tabs [aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: transparent; }
+.post-list { display: grid; gap: var(--s-3); }
+.post-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-3) var(--s-4); }
+.post-row.is-current { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.post-thumb { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); }
+.post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.post-row h3 { font-size: var(--t-card); margin-bottom: var(--s-1); }
+.post-row p { color: var(--muted); font-size: var(--t-small); }
+.post-row .lede-preview { color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: var(--s-1); }
+.mini-actions { margin-top: var(--s-2); }
+.row-actions { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+.badge { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 var(--s-3); border-radius: 999px; font-size: var(--t-label); font-weight: 500; white-space: nowrap; }
+.badge.published { background: var(--accent); color: var(--accent-ink); }
+.badge.draft { background: var(--p-surface); color: var(--ink); border: 1px solid var(--line-strong); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); height: var(--btn-h); padding: 0 var(--s-5); border: 1px solid transparent; border-radius: var(--r-btn); background: var(--action); color: var(--action-ink); font: 500 var(--t-body)/1 var(--font-text); white-space: nowrap; cursor: pointer; }
+.button.secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+.button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.button:disabled { opacity: .55; cursor: default; }
+.mini-button { display: inline-flex; align-items: center; justify-content: center; height: var(--btn-h-sm); padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: var(--bg); color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.btn--danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.btn--danger:hover { background: color-mix(in oklab, var(--danger) 10%, transparent); }
+.editor-card { display: none; }
+.editor-card.open { display: grid; gap: var(--s-6); }
+.editor-head { display: grid; gap: var(--s-1); }
+.editor-main { display: grid; gap: 0; align-content: start; }
+.editor-fields { margin-top: 0; }
+.editor-side { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; align-self: start; }
+@media (min-width: 1024px) { .editor-side { position: sticky; top: 96px; } }
+.thumb { width: 100%; border-radius: var(--r-md); }
+.progress { height: 8px; background: var(--p-surface); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease); }
+#health-list { display: grid; gap: var(--s-2); font-size: var(--t-small); line-height: 1.5; }
+#health-list .ok { color: #136f4a; font-weight: 600; }
+#health-list .warn { color: var(--warn); font-weight: 600; }
+.preview { display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.6; }
+.preview img { width: 100%; border-radius: var(--r-md); }
+.preview blockquote { border-left: 3px solid var(--accent); padding-left: var(--s-4); color: var(--muted); }
+.moment-frame { flex: 1 1 0; min-height: 280px; border-radius: var(--r-lg); }
+/* piezas del collage triptych (adaptadas del demo del kit a la fuente del panel) */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 22px 48px -22px rgb(0 0 0 / .4); }
+.ly-collage .pc-edit { background: #fff; color: #161616; padding: 3cqw 3.4cqw; display: grid; gap: 1.6cqw; font: 400 max(13px, 2cqw)/1.3 var(--font-text); }
+.pc-edit .lbl { color: #4f6f74; font-size: max(13px, 1.7cqw); }
+.pc-edit .field { display: flex; align-items: center; justify-content: space-between; border: 1px solid #d7e2e0; border-radius: 1.4cqw; padding: 1.6cqw 2cqw; font-size: max(13px, 2.4cqw); font-weight: 500; }
+.pc-edit .field i { font-style: normal; color: var(--accent); }
+.pc-edit .row { display: flex; align-items: center; justify-content: space-between; }
+.pc-edit .tg { width: 6.4cqw; height: 3.6cqw; border-radius: 99px; background: var(--accent); position: relative; flex: none; }
+.pc-edit .tg::after { content: ""; position: absolute; right: .5cqw; top: .5cqw; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #fff; }
+.ly-collage .pc-poster { background: var(--p-inv-bg); color: var(--p-inv-ink); display: grid; grid-template-rows: 58% 1fr; }
+.pc-poster img { width: 100%; height: 100%; object-fit: cover; }
+.pc-poster div { padding: 3.6cqw 4cqw; display: grid; align-content: space-between; }
+.pc-poster strong { font: 500 6.8cqw/.95 var(--font-display); letter-spacing: -0.02em; }
+.pc-poster small { font: 500 max(13px, 1.9cqw)/1.3 var(--font-text); opacity: .85; }
+.ly-collage .pc-phone { background: #111; border-radius: 4.6cqw; padding: 1.4cqw; }
+.pc-phone > div { width: 100%; height: 100%; border-radius: 3.4cqw; overflow: hidden; background: var(--p-inv-bg); display: grid; grid-template-rows: 1fr auto; }
+.pc-phone img { width: 100%; height: 100%; object-fit: cover; }
+.pc-phone p { margin: 0; padding: 2.4cqw 9cqw 2.4cqw 2.4cqw; font: 500 3.6cqw/1.05 var(--font-display); color: var(--p-inv-ink); }
+.ly-collage .pc-swatch { background: #fff; padding: 2.6cqw; display: grid; gap: 1.6cqw; font: 500 max(13px, 1.8cqw)/1.2 var(--font-text); color: #161616; }
+.pc-swatch .dots { display: flex; gap: 1.4cqw; }
+.pc-swatch .dots i { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; }
+.pc-swatch .dots i.on { box-shadow: 0 0 0 .5cqw #fff, 0 0 0 .9cqw #111; }
+.ly-collage .pc-tent { background: #fff; color: #1b1b1b; padding: 6cqw 4cqw; display: grid; gap: 1.2cqw; align-content: center; text-align: center; }
+.pc-tent small { font: 500 max(13px, 1.8cqw)/1.2 var(--font-text); color: #4f6f74; letter-spacing: .02em; }
+.pc-tent strong { font: 500 5cqw/1 var(--font-display); letter-spacing: -0.02em; }
+.pc-tent span { font: 400 max(13px, 2.2cqw)/1.3 var(--font-text); }
+.ly-collage .pc-sched { background: #fff; color: #161616; padding: 3cqw; display: grid; gap: 1.4cqw; font: 400 max(13px, 1.9cqw)/1.3 var(--font-text); }
+.pc-sched b { font-weight: 600; font-size: max(13px, 2.2cqw); }
+.pc-sched .ln { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid #e2ecea; }
+.pc-sched .ln em { font-style: normal; color: #136f4a; font-weight: 500; }
+/* las secciones de trabajo crecen con su contenido en desktop (la herramienta manda sobre la pantalla fija) */
+@media (min-width: 1280px) {
+  #dashboard-section, #crear, #biblioteca, #revision, #respaldo { height: auto; min-height: 0; }
+}
+@media (max-width: 639px) {
+  .post-row { grid-template-columns: 84px minmax(0, 1fr); }
+  .row-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="site rise" style="--i:0">
-      <a class="brand" href="../" aria-label="Aura Búzios — inicio">
-        <div class="wordmark">Aura</div><div class="sub">Búzios</div>
-      </a>
-      <nav class="head-links" aria-label="Navegación del panel">
-        <a href="../blog/">Ver blog</a>
-        <a href="../">Ver sitio</a>
-      </nav>
-    </header>
+<!-- type: software
+     deal: hero triptych, nav nav-mega, close close-word, footer footer-dark, rhythm surface-pairs, buttons arrow, mark dots
+     palette: teal-on-paper (teal de mar sobre papel coastal), type reddit (Reddit Sans + JetBrains Mono)
+     moments: liquid-hover en la sección Costa; en la pantalla de acceso, el collage triptych convive con el formulario -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="Aura Búzios — inicio del panel"><span class="mark" data-mark="dots" aria-hidden="true"></span>Aura Búzios</a>
+    <nav class="nav__links" aria-label="Navegación del panel">
+      <div class="nav__item">
+        <a class="nav__link" href="#crear">Panel <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Crear</p>
+              <a href="#crear">Con OpenRouter<span>Borrador trilingüe por IA</span></a>
+              <a href="#biblioteca">Biblioteca de posts<span>Buscar, filtrar y ordenar</span></a>
+              <a href="#revision">Revisar y publicar<span>Imagen, checklist y salidas</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Cuidar</p>
+              <a href="#respaldo">Respaldo y migración<span>JSON y CSV locales</span></a>
+              <a href="#costa">Costa en movimiento<span>Fotografía con ripple</span></a>
+              <a href="../blog/">Ver blog<span>Historias del sitio público</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="../blog/geriba-al-amanecer/">
+              <div class="panel"><img class="frame__img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=82" alt="Playa de arena blanca y mar turquesa al amanecer"></div>
+              <span class="t-card">Geribá al amanecer</span>
+              <span class="t-small muted">Un post vivo del blog</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#crear">Crear</a></div>
+      <div class="nav__item"><a class="nav__link" href="#biblioteca">Biblioteca</a></div>
+      <div class="nav__item"><a class="nav__link" href="#revision">Revisar</a></div>
+      <div class="nav__item"><a class="nav__link" href="#respaldo">Respaldo</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="../blog/">Ver blog</a>
+      <a class="btn btn--primary" href="#crear">Generar borrador</a>
+      <button class="btn btn--secondary btn--sm" id="logout" type="button" hidden>Cerrar sesión</button>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-    <main>
-      <section class="hero rise" style="--i:1">
-        <h1>Panel <em>editorial</em></h1>
-        <p>Escribí un tema, pedile a OpenRouter un borrador trilingüe, agregá las imágenes y aprobalo para publicarlo. Sin credenciales por ahora.</p>
-        <div class="rule" aria-hidden="true"></div>
-      </section>
-
-      <p class="notice rise" style="--i:2">
-        <strong>Alcance actual:</strong> este sitio es estático y no tiene backend. Los borradores y publicaciones
-        aprobadas se guardan en este navegador (<span class="mono">localStorage</span>) y se muestran en el blog local.
-        La clave de OpenRouter no se guarda. Para publicar en internet para todos los visitantes, después hay que
-        reemplazar esa publicación local por el backend/hosting que elijas.
-      </p>
-
-      <div class="layout">
-        <section class="panel rise" style="--i:3" aria-labelledby="create-title">
-          <div class="panel-head">
-            <span class="step" aria-hidden="true">1</span>
-            <div>
-              <h2 id="create-title">Crear con OpenRouter</h2>
-              <p class="hint">El modelo devuelve título, bajada, categoría, epígrafe, tiempo de lectura y cuerpo en ES, PT y EN.</p>
+<main id="top">
+  <section class="hero hero--triptych" id="hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="span-3">
+          <h1 id="hero-h">Panel editorial de Aura Búzios</h1>
+          <p class="hero__lead">Creá historias de Búzios en español, portugués e inglés: un tema, un borrador, una imagen y la aprobación.</p>
+        </div>
+        <div class="ly-collage span-6 start-4" role="img" aria-label="Collage editorial con fotografías reales de la costa de Búzios y una pieza de edición del panel">
+          <div class="ly-collage__set is-on">
+            <div class="ly-piece" style="left: 40%; top: 38%; width: 56%; height: 58%"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=82" alt="" style="object-position: 50% 55%"></div>
+            <div class="ly-piece pc-photo" style="left: 4%; top: 6%; width: 50%; height: 52%"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=82" alt="" style="object-position: 50% 55%"></div>
+            <div class="ly-piece pc-edit" style="left: 51%; top: 10%; width: 45%">
+              <span class="lbl">Post · Geribá al amanecer</span>
+              <div class="field"><span>Título ES PT EN</span><span><i>Completo</i></span></div>
+              <div class="row"><span>Imagen principal</span><span class="tg"></span></div>
             </div>
           </div>
-
-          <label class="field" for="api-key">Clave de OpenRouter</label>
-          <input id="api-key" type="password" autocomplete="off" placeholder="sk-or-v1-…">
-          <p class="small">Se usa solo para esta generación. No se guarda en el navegador ni se envía a otro servicio que no sea OpenRouter.</p>
-
-          <label class="field" for="model">Modelo</label>
-          <select id="model">
-            <option value="openai/gpt-4o-mini" selected>OpenAI · GPT-4o mini</option>
-            <option value="anthropic/claude-3.5-sonnet">Anthropic · Claude 3.5 Sonnet</option>
-            <option value="google/gemini-flash-1.5">Google · Gemini Flash 1.5</option>
-            <option value="meta-llama/llama-3.1-8b-instruct:free">Meta Llama 3.1 8B · Free</option>
-          </select>
-
-          <label class="field" for="topic">Tema del post</label>
-          <div class="theme-row">
-            <textarea id="topic" placeholder="Ej.: una guía tranquila para ver el amanecer en Geribá, con consejos locales y una ruta a pie"></textarea>
-            <div>
-              <label class="field" for="category" style="margin-top:0">Categoría</label>
-              <select id="category">
-                <option value="playas">Playas</option>
-                <option value="paseos">Paseos</option>
-                <option value="gastronomia">Gastronomía</option>
-                <option value="historias">Historias</option>
-              </select>
-            </div>
-            <button class="button" id="generate" type="button">Generar borrador</button>
+          <div class="ly-collage__set" aria-hidden="true">
+            <div class="ly-piece pc-poster" style="left: 4%; top: 6%; width: 54%; height: 78%"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=82" alt="" style="object-position: 50% 45%"><div><strong>Orla Bardot al caer la tarde</strong><small>Frutos de mar, mesas frente al muelle y faroles</small></div></div>
+            <div class="ly-piece pc-phone" style="left: 64%; top: 34%; width: 32%; height: 62%"><div><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=82" alt="" style="object-position: 50% 45%"><p>Orla Bardot</p></div></div>
+            <div class="ly-piece pc-swatch" style="left: 40%; top: 12%; width: 34%"><span>Idiomas del post</span><div class="dots"><i class="on" style="background:#06525c"></i><i style="background:#1b8a7a"></i><i style="background:#8fd1c5"></i></div></div>
           </div>
+          <div class="ly-collage__set" aria-hidden="true">
+            <div class="ly-piece" style="left: 4%; top: 6%; width: 62%; height: 44%"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=82" alt="" style="object-position: 50% 55%"></div>
+            <div class="ly-piece" style="left: 46%; top: 56%; width: 50%; height: 40%"><img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=82" alt="" style="object-position: 50% 50%"></div>
+            <div class="ly-piece pc-tent" style="left: 6%; top: 54%; width: 46%"><small>Buggy perfecto</small><strong>La ruta con amigos</strong><span>Mirantes, playas escondidas y paradas</span></div>
+            <div class="ly-piece pc-sched" style="left: 58%; top: 18%; width: 38%"><b>Publicación</b><div class="ln"><span>Revisar</span><em>Imagen</em></div><div class="ln"><span>Aprobar</span><em>ES PT EN</em></div></div>
+          </div>
+        </div>
+        <div class="span-3 start-10 hero__cta">
+          <form id="login-panel" autocomplete="on" aria-labelledby="login-title">
+            <h2 id="login-title" class="t-card">Acceso al panel</h2>
+            <p class="t-small muted">Ingresá para crear, revisar y publicar.</p>
+            <div class="field">
+              <label for="login-user">Usuario</label>
+              <input id="login-user" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label for="login-pass">Contraseña</label>
+              <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn--primary btn--arrow" id="login-submit" type="submit">Entrar al panel</button>
+            <p class="form__status status" id="login-status" aria-live="polite"></p>
+            <p class="login-alert" role="alert">Primer ingreso: usuario <strong>admin</strong> · contraseña temporal guardada en este navegador. Cambiala apenas puedas en Seguridad.</p>
+          </form>
+          <div id="session-bar" class="hidden-for-login">
+            <form id="change-form" aria-labelledby="change-title">
+              <h2 id="change-title" class="t-card">Seguridad de la sesión</h2>
+              <p class="t-small muted">Sesión activa como <strong id="session-user">admin</strong>. Cambiá la contraseña cuando quieras.</p>
+              <div class="field">
+                <label for="change-current">Contraseña actual</label>
+                <input id="change-current" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="change-next">Nueva contraseña (mín. 10 caracteres)</label>
+                <input id="change-next" type="password" autocomplete="new-password" minlength="10" required>
+              </div>
+              <div class="field">
+                <label for="change-confirm">Confirmar nueva contraseña</label>
+                <input id="change-confirm" type="password" autocomplete="new-password" minlength="10" required>
+              </div>
+              <button class="btn btn--secondary btn--sm" type="submit">Guardar contraseña</button>
+              <p class="form__status status" id="security-status" aria-live="polite"></p>
+              <p class="t-small muted">El cambio se guarda hasheado en este navegador. En un hosting real debe validarlo el servidor.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <dl class="hero-facts">
+          <div><dt>Idiomas</dt><dd>ES · PT · EN</dd></div>
+          <div><dt>Lectura</dt><dd>3 a 6 minutos</dd></div>
+          <div><dt>Ritmo</dt><dd>Un tema, una historia</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-          <details>
-            <summary>¿Cómo se publica de verdad?</summary>
-            <p class="small">Acá la aprobación guarda el post en este navegador. En producción, ese mismo objeto debe enviarse a tu backend o generarse como archivo del blog y subirse al hosting. El panel ya exporta el JSON del post para ese paso.</p>
-          </details>
+  <section class="section hidden-for-login" id="dashboard-section" aria-labelledby="dashboard-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="dashboard-h">Biblioteca en una mirada <span class="muted">y próximos pasos.</span></h2>
+        <p>Cuántos posts hay, cuáles están listos y qué falta antes de publicar.</p>
+      </div>
+      <div class="grid stats-grid" id="dashboard">
+        <article class="card stat span-3">
+          <p class="t-stat" id="stat-total">0</p>
+          <h3>Posts totales</h3>
+          <p class="t-small muted" id="stat-total-note">Contenido guardado en este navegador.</p>
+        </article>
+        <article class="card stat span-3">
+          <p class="t-stat" id="stat-published">0</p>
+          <h3>Publicados</h3>
+          <p class="t-small muted" id="stat-published-note">Visibles en el blog de este navegador.</p>
+        </article>
+        <article class="card stat span-3">
+          <p class="t-stat" id="stat-drafts">0</p>
+          <h3>Borradores</h3>
+          <p class="t-small muted" id="stat-drafts-note">Pendientes de revisión o imagen.</p>
+        </article>
+        <article class="card stat span-3">
+          <p class="t-stat" id="stat-ready">0%</p>
+          <h3>Salud trilingüe</h3>
+          <p class="t-small muted" id="stat-ready-note">Posts con título, bajada y cuerpo en ES, PT y EN.</p>
+        </article>
+      </div>
+      <div class="notice notice-card" role="note">
+        <p class="t-small"><strong>Alcance actual:</strong> este panel es local y no tiene backend. Los posts se guardan y publican en este navegador (<span class="mono">localStorage</span>), así que conviene exportar respaldos con frecuencia. La clave de OpenRouter no se guarda. Para publicar para todos los visitantes, después hay que llevar el contenido a archivos o a un backend.</p>
+      </div>
+    </div>
+  </section>
 
-          <p class="status" id="create-status" aria-live="polite"></p>
-        </section>
+  <section class="section hidden-for-login" id="crear" aria-labelledby="create-title">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="create-title">Crear con OpenRouter <span class="muted">o desde cero.</span></h2>
+          <p>Pedí un borrador trilingüe por IA o empezá un post manual. La imagen y la aprobación vienen después, en Revisar.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--primary" id="new-manual-post" type="button">Nuevo post manual</button>
+          <button class="btn btn--secondary" id="export-backup-top" type="button">Exportar respaldo</button>
+          <label class="btn btn--secondary" for="import-backup-top">Importar respaldo</label>
+          <input class="sr-only" id="import-backup-top" type="file" accept="application/json,.json" aria-label="Importar respaldo JSON">
+        </div>
+      </div>
+      <p class="t-small muted kbd-hint"><kbd>Ctrl</kbd> + <kbd>K</kbd> busca un post · <kbd>Ctrl</kbd> + <kbd>S</kbd> guarda el borrador abierto</p>
+      <p class="form__status status" id="backup-top-status" aria-live="polite"></p>
 
-        <section class="panel rise" style="--i:4" aria-labelledby="posts-title">
-          <div class="panel-head">
-            <span class="step" aria-hidden="true">2</span>
-            <div>
-              <h2 id="posts-title">Posts</h2>
-              <p class="hint">Los seis posts actuales aparecen como publicados. Los nuevos se crean como borradores.</p>
+      <div class="grid">
+        <article class="card card--open span-7">
+          <h3>Tema y modelo</h3>
+          <p>El modelo devuelve título, bajada, categoría, epígrafe, tiempo de lectura y cuerpo en ES, PT y EN.</p>
+          <div class="panel panel--form">
+            <div class="form">
+              <div class="field field--full">
+                <label for="api-key">Clave de OpenRouter</label>
+                <input id="api-key" type="password" autocomplete="off" placeholder="sk-or-v1-…">
+                <p class="t-small muted">Se usa solo para esta generación. No se guarda en el navegador ni se envía a otro servicio que no sea OpenRouter.</p>
+              </div>
+              <div class="field">
+                <label for="model">Modelo</label>
+                <select id="model">
+                  <option value="openai/gpt-4o-mini" selected>OpenAI · GPT-4o mini</option>
+                  <option value="anthropic/claude-3.5-sonnet">Anthropic · Claude 3.5 Sonnet</option>
+                  <option value="google/gemini-flash-1.5">Google · Gemini Flash 1.5</option>
+                  <option value="meta-llama/llama-3.1-8b-instruct:free">Meta Llama 3.1 8B · Free</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="category">Categoría</label>
+                <select id="category">
+                  <option value="playas">Playas</option>
+                  <option value="paseos">Paseos</option>
+                  <option value="gastronomia">Gastronomía</option>
+                  <option value="historias">Historias</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="topic">Tema del post</label>
+                <textarea id="topic" placeholder="Ej.: una guía tranquila para ver el amanecer en Geribá, con consejos locales y una ruta a pie"></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--primary btn--arrow" id="generate" type="button">Generar borrador</button>
+              </div>
+              <p class="form__status status" id="create-status" aria-live="polite"></p>
             </div>
           </div>
-          <div class="post-list" id="post-list"></div>
-          <p class="status" id="list-status" aria-live="polite"></p>
-        </section>
+        </article>
 
-        <section class="panel span2 rise" style="--i:5" aria-labelledby="review-title">
-          <div class="panel-head">
-            <span class="step" aria-hidden="true">3</span>
-            <div>
-              <h2 id="review-title">Revisar, agregar imágenes y publicar</h2>
-              <p class="hint">Editá cualquier texto si hace falta. La imagen principal es obligatoria para publicar.</p>
-            </div>
+        <article class="card card--open span-5">
+          <h3>Cómo se publica de verdad</h3>
+          <p>Acá la aprobación guarda el post en este navegador. En producción, ese mismo objeto debe enviarse a tu backend o generarse como archivo del blog y subirse al hosting. El panel ya exporta el JSON del post para ese paso.</p>
+          <div class="panel panel--photo">
+            <img class="frame__img" src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=82" alt="Calle empedrada junto al mar al atardecer en Búzios" loading="lazy">
           </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <div class="editor-card" id="editor-card">
-            <h3 id="editor-heading">Borrador</h3>
-            <p class="small" id="editor-meta"></p>
+  <section class="section hidden-for-login" id="biblioteca" aria-labelledby="posts-title">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="posts-title">Biblioteca de posts <span class="muted">en filas con foto.</span></h2>
+          <p>Buscá por título, slug o bajada; filtrá por estado y categoría, y ordená por fecha o título.</p>
+        </div>
+        <p class="t-small muted" id="post-count" aria-live="polite"></p>
+      </div>
 
-            <div class="grid2">
-              <div>
-                <label class="field" for="f-slug">Slug (URL)</label>
+      <div class="toolbar card">
+        <div class="field">
+          <label for="post-search">Buscar</label>
+          <input id="post-search" type="search" placeholder="Título, slug o bajada…" autocomplete="off">
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrar por estado">
+          <button class="btn btn--secondary btn--sm chip is-on" type="button" data-status-filter="all" aria-pressed="true">Todos</button>
+          <button class="btn btn--secondary btn--sm chip" type="button" data-status-filter="published" aria-pressed="false">Publicados</button>
+          <button class="btn btn--secondary btn--sm chip" type="button" data-status-filter="draft" aria-pressed="false">Borradores</button>
+          <button class="btn btn--secondary btn--sm chip" type="button" data-status-filter="seed" aria-pressed="false">De ejemplo</button>
+        </div>
+        <div class="form toolbar-grid">
+          <div class="field">
+            <label for="post-category-filter">Categoría</label>
+            <select id="post-category-filter">
+              <option value="all">Todas</option>
+              <option value="playas">Playas</option>
+              <option value="paseos">Paseos</option>
+              <option value="gastronomia">Gastronomía</option>
+              <option value="historias">Historias</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="post-sort">Ordenar</label>
+            <select id="post-sort">
+              <option value="date-desc">Más recientes</option>
+              <option value="date-asc">Más antiguos</option>
+              <option value="title-asc">Título A–Z</option>
+              <option value="status">Publicados primero</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-list" id="post-list"></div>
+      <p class="form__status status" id="list-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section hidden-for-login" id="revision" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="review-title">Revisar, agregar imágenes <span class="muted">y publicar.</span></h2>
+        <p>Editá cualquier texto si hace falta. La imagen principal es obligatoria para publicar.</p>
+      </div>
+
+      <div class="editor-card" id="editor-card">
+        <div class="editor-head">
+          <h3 id="editor-heading">Borrador</h3>
+          <p class="t-small muted" id="editor-meta"></p>
+          <p class="t-small muted" id="editor-autosave-note" aria-live="polite"></p>
+        </div>
+
+        <div class="grid editor-grid">
+          <div class="span-7 editor-main">
+            <div class="form">
+              <div class="field">
+                <label for="f-slug">Slug (URL)</label>
                 <input id="f-slug" type="text" autocomplete="off">
               </div>
-              <div>
-                <label class="field" for="f-category">Categoría</label>
+              <div class="field">
+                <label for="f-category">Categoría</label>
                 <select id="f-category">
                   <option value="playas">Playas</option>
                   <option value="paseos">Paseos</option>
@@ -298,69 +480,178 @@
                   <option value="historias">Historias</option>
                 </select>
               </div>
-              <div>
-                <label class="field" for="f-date">Fecha</label>
+              <div class="field">
+                <label for="f-date">Fecha</label>
                 <input id="f-date" type="date">
               </div>
-              <div>
-                <label class="field" for="f-read">Lectura (min)</label>
+              <div class="field">
+                <label for="f-read">Lectura (min)</label>
                 <input id="f-read" type="number" min="1" max="20" step="1">
               </div>
             </div>
 
             <div class="lang-tabs" role="group" aria-label="Idioma del borrador">
-              <button type="button" data-editor-lang="es" aria-pressed="true">ES</button>
-              <button type="button" data-editor-lang="pt" aria-pressed="false">PT</button>
-              <button type="button" data-editor-lang="en" aria-pressed="false">EN</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-editor-lang="es" aria-pressed="true">ES</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-editor-lang="pt" aria-pressed="false">PT</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-editor-lang="en" aria-pressed="false">EN</button>
             </div>
 
-            <label class="field" for="f-title">Título</label>
-            <input id="f-title" type="text">
-            <label class="field" for="f-lede">Bajada</label>
-            <textarea id="f-lede"></textarea>
-            <label class="field" for="f-caption">Epígrafe de la imagen</label>
-            <input id="f-caption" type="text">
-            <label class="field" for="f-content">Cuerpo (HTML simple: p, h2, ul, li, blockquote, strong, em)</label>
-            <textarea id="f-content" rows="12"></textarea>
-
-            <div class="image-grid">
-              <div class="image-card">
-                <h4>Imagen principal *</h4>
-                <label class="field" for="f-image-url">URL de imagen</label>
-                <input id="f-image-url" type="url" placeholder="https://…">
-                <label class="field" for="f-image-file">o subir desde el dispositivo</label>
-                <input id="f-image-file" type="file" accept="image/*">
-                <img class="thumb" id="f-image-preview" alt="Vista previa de la imagen principal" hidden>
-                <label class="field" for="f-image-alt-es">Texto alternativo · ES</label>
-                <input id="f-image-alt-es" type="text">
-                <label class="field" for="f-image-alt-pt">Texto alternativo · PT</label>
-                <input id="f-image-alt-pt" type="text">
-                <label class="field" for="f-image-alt-en">Texto alternativo · EN</label>
-                <input id="f-image-alt-en" type="text">
+            <div class="form editor-fields">
+              <div class="field field--full">
+                <label for="f-title">Título</label>
+                <input id="f-title" type="text">
+                <p class="field-note"><span>Encabezado de tarjeta y artículo.</span><span id="title-count"></span></p>
               </div>
-              <div class="image-card">
-                <h4>Vista previa</h4>
-                <div class="preview" id="post-preview"></div>
+              <div class="field field--full">
+                <label for="f-lede">Bajada</label>
+                <textarea id="f-lede"></textarea>
+                <p class="field-note"><span>Resumen breve para listados y SEO.</span><span id="lede-count"></span></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-caption">Epígrafe de la imagen</label>
+                <input id="f-caption" type="text">
+              </div>
+              <div class="field field--full">
+                <label for="f-content">Cuerpo (HTML simple: p, h2, ul, li, blockquote, strong, em)</label>
+                <textarea id="f-content" rows="12"></textarea>
+                <p class="field-note"><span>La vista previa solo muestra etiquetas seguras.</span><span id="content-count"></span></p>
               </div>
             </div>
-
-            <div class="row" style="margin-top:18px">
-              <button class="button secondary" id="save-draft" type="button">Guardar borrador</button>
-              <button class="button" id="publish" type="button">Aprobar y publicar</button>
-              <button class="button secondary" id="export-json" type="button">Exportar JSON</button>
-              <button class="button danger" id="delete-post" type="button">Eliminar</button>
-              <span class="spacer"></span>
-              <a id="view-post" href="../blog/" target="_blank" rel="noopener noreferrer">Vista previa pública</a>
-            </div>
-            <p class="status" id="editor-status" aria-live="polite"></p>
           </div>
-          <p class="small" id="empty-editor">Seleccioná un post de la lista —o generá uno nuevo— para revisarlo.</p>
-        </section>
-      </div>
-    </main>
 
-    <footer class="site">Aura Búzios · Panel editorial local · <span id="year"></span></footer>
+          <aside class="span-5 editor-side" aria-label="Imagen, checklist y vista previa">
+            <div class="card image-card">
+              <h3>Imagen principal *</h3>
+              <div class="form">
+                <div class="field field--full">
+                  <label for="f-image-url">URL de imagen</label>
+                  <input id="f-image-url" type="url" placeholder="https://…">
+                </div>
+                <div class="field field--full">
+                  <label for="f-image-file">o subir desde el dispositivo</label>
+                  <input id="f-image-file" type="file" accept="image/*">
+                </div>
+                <img class="thumb field--full" id="f-image-preview" alt="Vista previa de la imagen principal" hidden>
+                <div class="field field--full">
+                  <label for="f-image-alt-es">Texto alternativo · ES</label>
+                  <input id="f-image-alt-es" type="text">
+                </div>
+                <div class="field field--full">
+                  <label for="f-image-alt-pt">Texto alternativo · PT</label>
+                  <input id="f-image-alt-pt" type="text">
+                </div>
+                <div class="field field--full">
+                  <label for="f-image-alt-en">Texto alternativo · EN</label>
+                  <input id="f-image-alt-en" type="text">
+                </div>
+              </div>
+            </div>
+
+            <div class="card health-card" id="editor-health" aria-live="polite">
+              <h3>Checklist de publicación</h3>
+              <div class="progress" aria-hidden="true"><span id="health-progress"></span></div>
+              <p class="t-small" id="health-summary"></p>
+              <ul id="health-list"></ul>
+            </div>
+
+            <div class="card preview-card">
+              <h3>Vista previa</h3>
+              <div class="preview" id="post-preview"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="btn-row editor-actions">
+          <button class="btn btn--secondary" id="save-draft" type="button">Guardar borrador</button>
+          <button class="btn btn--primary" id="publish" type="button">Aprobar y publicar</button>
+          <button class="btn btn--secondary" id="unpublish" type="button" hidden>Volver a borrador</button>
+          <button class="btn btn--secondary" id="duplicate-post" type="button">Duplicar</button>
+          <button class="btn btn--secondary" id="export-json" type="button">Exportar post</button>
+          <button class="btn btn--secondary" id="export-publication" type="button">Paquete web</button>
+          <button class="btn btn--danger" id="delete-post" type="button">Eliminar</button>
+          <span class="spacer"></span>
+          <a class="link" id="view-post" href="../blog/" target="_blank" rel="noopener noreferrer">Vista previa pública</a>
+        </div>
+        <p class="form__status status" id="editor-status" aria-live="polite"></p>
+      </div>
+      <p class="t-small muted" id="empty-editor">Seleccioná un post de la lista —o generá uno nuevo— para revisarlo.</p>
+    </div>
+  </section>
+
+  <section class="section" id="costa" aria-labelledby="costa-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="costa-h">La costa, con la marea <span class="muted">de fondo.</span></h2>
+        <p>El mismo mar que cuentan los posts, ahora en movimiento bajo el cursor.</p>
+      </div>
+      <figure class="frame frame--photo fill moment-frame" data-moment="liquid-hover" data-moment-opts='{"strength": 0.7}'>
+        <img src="assets-taste/moments/liquid-hover/coast.jpg" alt="Costa de Búzios con mar turquesa y vegetación" width="1800" height="1200">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section hidden-for-login" id="respaldo" aria-labelledby="backup-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="backup-title">Respaldo y migración <span class="muted">del navegador.</span></h2>
+        <p>Exportá todos los posts locales o importá un respaldo válido. La importación pide confirmación porque reemplaza la biblioteca actual de este navegador.</p>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <h3>Exportar biblioteca completa</h3>
+          <p>Incluye borradores, publicados, imágenes en URL y datos locales del panel. No incluye tu contraseña ni tu clave de OpenRouter.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" id="export-backup" type="button">Descargar respaldo JSON</button>
+            <button class="btn btn--secondary" id="export-csv" type="button">Descargar índice CSV</button>
+          </div>
+        </article>
+        <article class="card span-6">
+          <h3>Importar respaldo</h3>
+          <p>Acepta el JSON exportado por este panel o un array simple de posts. Se valida la estructura antes de guardar.</p>
+          <div class="field">
+            <label for="import-backup">Archivo de respaldo</label>
+            <input id="import-backup" type="file" accept="application/json,.json">
+          </div>
+        </article>
+      </div>
+      <p class="form__status status" id="backup-status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse g2" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Generar borrador</h2>
+          <p class="t-lead">Un tema basta para empezar el próximo post trilingüe.</p>
+        </div>
+        <a class="btn btn--primary" href="#crear">Generar borrador<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Aura Búzios</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Aura Búzios</a>
+          <p class="footer__lede">Panel editorial local del blog: crear, revisar y publicar historias de Búzios en tres idiomas.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Panel</h3><ul><li><a href="#crear">Crear</a></li><li><a href="#biblioteca">Biblioteca</a></li><li><a href="#revision">Revisar</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sitio</h3><ul><li><a href="../blog/">Blog</a></li><li><a href="../">Inicio</a></li><li><a href="#costa">Costa</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Datos</h3><ul><li><a href="#respaldo">Respaldo</a></li><li><a href="#dashboard-section">Resumen</a></li><li><a href="#top">Acceso</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; <span id="year"></span> Aura Búzios · Panel editorial local</span>
+        <details class="credits"><summary>Fotografías: Unsplash</summary><p>Costa del moment: Dominik Schröder (Unsplash License); fotografías del collage y de las tarjetas: Unsplash.</p></details>
+      </div>
+    </div>
   </div>
+</footer>
+
+<script type="module" src="assets-taste/system.js"></script>
+<script type="module" src="assets-taste/motion/motion.js"></script>
+<script type="module" src="assets-taste/layout.js"></script>
 
   <script>
     const STORAGE_KEY = "aura-admin-posts-v1";
@@ -381,6 +672,104 @@
     let currentSlug = null;
     let editorLang = "es";
 
+    /* ===== Autenticación local (frontend) =====
+       Las páginas estáticas no tienen servidor que valide credenciales:
+       esto protege la interfaz y guarda la contraseña hasheada en este
+       navegador. Para seguridad real en producción hace falta backend/auth.
+       Usuario por defecto: admin
+       La contraseña temporal se distribuye fuera del repositorio.
+       Cambiala desde “Seguridad” apenas ingreses. */
+    const AUTH_KEY = "aura-admin-auth-v2";
+    const SESSION_KEY = "aura-admin-session-v1";
+    const SESSION_MS = 8 * 60 * 60 * 1000;
+    const DEFAULT_USER = "admin";
+    const DEFAULT_SALT = "8f2c7a1d9e4b6a03";
+    const DEFAULT_HASH = "240fa233406458238709e36fcb06e6e68d0d29818e61f497449beac548e4e7ea";
+
+    function getStoredAuth() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+        if (raw && raw.user && raw.salt && raw.hash) return raw;
+      } catch (e) {}
+      return { user: DEFAULT_USER, salt: DEFAULT_SALT, hash: DEFAULT_HASH };
+    }
+    function setStoredAuth(auth) {
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); } catch (e) {}
+    }
+    function randomSalt() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    async function hashPassword(password, salt) {
+      const data = new TextEncoder().encode(salt + ":" + password);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    function timingSafeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+    async function verifyCredentials(user, password) {
+      const auth = getStoredAuth();
+      if (user.trim().toLowerCase() !== auth.user.toLowerCase()) return false;
+      const candidate = await hashPassword(password, auth.salt);
+      return timingSafeEqual(candidate, auth.hash);
+    }
+    function hasSession() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        return !!(raw && raw.user && raw.expires > Date.now());
+      } catch (e) { return false; }
+    }
+    function startSession(user) {
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ user: user, expires: Date.now() + SESSION_MS })); } catch (e) {}
+    }
+    function endSession() {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    }
+    function setAuthUI() {
+      const logged = hasSession();
+      const noticeEl = document.querySelector(".notice");
+      const protectedHero = $("#protected-hero");
+      if (protectedHero) protectedHero.hidden = !logged;
+      const protectedLayout = $("#protected-layout");
+      if (protectedLayout) protectedLayout.classList.toggle("hidden-for-login", !logged);
+      const lockedSections = ["#dashboard-section", "#crear", "#biblioteca", "#revision", "#respaldo"];
+      lockedSections.forEach((sel) => { const el = $(sel); if (el) el.classList.toggle("hidden-for-login", !logged); });
+      const dashboard = $("#dashboard");
+      if (dashboard) dashboard.classList.toggle("hidden-for-login", !logged);
+      const commandPanel = $("#command-panel");
+      if (commandPanel) commandPanel.classList.toggle("hidden-for-login", !logged);
+      const sessionBar = $("#session-bar");
+      if (sessionBar) sessionBar.classList.toggle("hidden-for-login", !logged);
+      if (noticeEl) noticeEl.classList.toggle("hidden-for-login", !logged);
+      const loginPanel = $("#login-panel");
+      if (loginPanel) {
+        loginPanel.hidden = logged;
+        loginPanel.classList.toggle("hidden-for-login", logged);
+      }
+      const logout = $("#logout");
+      if (logout) {
+        logout.hidden = !logged;
+        logout.classList.toggle("hidden-for-login", !logged);
+      }
+      const sessionUser = $("#session-user");
+      if (sessionUser) sessionUser.textContent = getStoredAuth().user;
+      if (logged) renderDashboard();
+      return logged;
+    }
+    function requireAuth(action) {
+      if (!hasSession()) {
+        setStatus($("#login-status"), "Iniciá sesión para continuar.", "error");
+        $("#login-panel").scrollIntoView({ behavior: "smooth" });
+        return false;
+      }
+      return true;
+    }
+
     function loadPosts() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -391,8 +780,73 @@
     }
     function savePosts() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); }
-      catch (e) { setStatus($("#list-status"), "No se pudo guardar en este navegador (posible límite de almacenamiento). Reduce el tamaño de las imágenes.", "error"); }
+      catch (e) { setStatus($("#list-status"), "No se pudo guardar en este navegador (posible límite de almacenamiento). Reduce el tamaño de las imágenes.", "error"); return false; }
+      return true;
     }
+    function plainText(html) {
+      const t = document.createElement("template");
+      t.innerHTML = String(html || "");
+      return (t.content.textContent || "").replace(/\s+/g, " ").trim();
+    }
+    function countWords(text) { return text ? text.trim().split(/\s+/).filter(Boolean).length : 0; }
+    function formatDateLabel(iso) {
+      if (!iso) return "sin fecha";
+      try { return new Intl.DateTimeFormat("es-ES", { day:"numeric", month:"short", year:"numeric" }).format(new Date(iso + "T12:00:00")); }
+      catch (e) { return iso; }
+    }
+    function normalizeText(value) {
+      return String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    }
+    function postSearchText(post) {
+      return normalizeText([
+        post.slug, post.cat, post.date, post.status,
+        post.es?.title, post.es?.lede, post.pt?.title, post.pt?.lede, post.en?.title, post.en?.lede
+      ].filter(Boolean).join(" "));
+    }
+    function isCompletePost(post) {
+      return LANGS.every((lang) => post?.[lang]?.title && post?.[lang]?.lede && plainText(post?.[lang]?.content));
+    }
+    function renderDashboard() {
+      const published = posts.filter((p) => p.status === "published").length;
+      const drafts = posts.filter((p) => p.status !== "published").length;
+      const complete = posts.filter(isCompletePost).length;
+      const readyPct = posts.length ? Math.round((complete / posts.length) * 100) : 0;
+      $("#stat-total").textContent = String(posts.length);
+      $("#stat-published").textContent = String(published);
+      $("#stat-drafts").textContent = String(drafts);
+      $("#stat-ready").textContent = readyPct + "%";
+      $("#stat-total-note").textContent = posts.length ? `${posts.filter((p) => p.seed).length} de ejemplo · ${posts.filter((p) => !p.seed).length} propios` : "Todavía no hay contenido.";
+      $("#stat-published-note").textContent = published ? "Visibles en el blog de este navegador." : "Nada publicado todavía.";
+      $("#stat-drafts-note").textContent = drafts ? "Revisalos desde la biblioteca." : "Sin pendientes por ahora.";
+      $("#stat-ready-note").textContent = `${complete} de ${posts.length} con ES, PT y EN completos.`;
+    }
+    function downloadBlob(content, filename, type) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: type || "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    function sanitizePreviewHtml(html) {
+      const template = document.createElement("template");
+      template.innerHTML = String(html || "");
+      const allowed = new Set(["P","H2","UL","OL","LI","BLOCKQUOTE","STRONG","EM","DIV","BR"]);
+      const walk = (node) => {
+        [...node.children].forEach((child) => {
+          if (!allowed.has(child.tagName)) { child.replaceWith(document.createTextNode(child.textContent)); return; }
+          [...child.attributes].forEach((attr) => { if (attr.name !== "class" || attr.value !== "tip") child.removeAttribute(attr.name); });
+          walk(child);
+        });
+      };
+      walk(template.content);
+      const wrap = document.createElement("div");
+      wrap.appendChild(template.content.cloneNode(true));
+      return wrap.innerHTML;
+    }
+    let statusFilter = "all";
+    let autosaveTimer = null;
+    let editorDirty = false;
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[c]));
     }
@@ -418,24 +872,68 @@
     function catLabel(cat) { return { playas:"Playas", paseos:"Paseos", gastronomia:"Gastronomía", historias:"Historias" }[cat] || cat; }
     function currentPost() { return posts.find((p) => p.slug === currentSlug) || null; }
 
+    function filteredPosts() {
+      const q = normalizeText($("#post-search")?.value || "");
+      const cat = $("#post-category-filter")?.value || "all";
+      const sort = $("#post-sort")?.value || "date-desc";
+      let result = posts.filter((post) => {
+        if (statusFilter === "published" && post.status !== "published") return false;
+        if (statusFilter === "draft" && post.status === "published") return false;
+        if (statusFilter === "seed" && !post.seed) return false;
+        if (cat !== "all" && post.cat !== cat) return false;
+        if (q && !postSearchText(post).includes(q)) return false;
+        return true;
+      });
+      result.sort((a, b) => {
+        if (sort === "date-asc") return String(a.date || "").localeCompare(String(b.date || ""));
+        if (sort === "title-asc") return String(a.es?.title || a.slug).localeCompare(String(b.es?.title || b.slug), "es");
+        if (sort === "status") return Number(b.status === "published") - Number(a.status === "published") || String(b.date || "").localeCompare(String(a.date || ""));
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      });
+      return result;
+    }
     function renderList() {
       const list = $("#post-list");
+      if (!list) return;
+      renderDashboard();
       list.innerHTML = "";
+      const visible = filteredPosts();
+      const count = $("#post-count");
+      if (count) count.textContent = `${visible.length} de ${posts.length} posts visibles`;
       if (!posts.length) {
-        list.innerHTML = '<p class="small">Todavía no hay posts.</p>';
+        list.innerHTML = '<p class="small">Todavía no hay posts. Creá uno con OpenRouter o con “Nuevo post manual”.</p>';
         return;
       }
-      posts.forEach((post) => {
+      if (!visible.length) {
+        list.innerHTML = '<p class="small">Ningún post coincide con la búsqueda o los filtros.</p>';
+        return;
+      }
+      visible.forEach((post) => {
         const row = document.createElement("div");
-        row.className = "post-row";
+        row.className = "post-row" + (currentSlug === post.slug ? " is-current" : "");
+        const thumb = document.createElement("figure");
+        thumb.className = "post-thumb";
         const img = document.createElement("img");
         img.src = post.img || "";
         img.alt = "";
+        img.loading = "lazy";
+        thumb.appendChild(img);
         const main = document.createElement("div");
         const h = document.createElement("h3"); h.textContent = post.es?.title || post.slug;
         const meta = document.createElement("p");
-        meta.textContent = catLabel(post.cat) + " · " + (post.date || "") + " · /blog/" + post.slug + "/";
-        main.append(h, meta);
+        meta.textContent = `${catLabel(post.cat)} · ${formatDateLabel(post.date)} · /blog/${post.slug}/`;
+        const lede = document.createElement("p");
+        lede.className = "lede-preview";
+        lede.textContent = post.es?.lede || "";
+        const mini = document.createElement("div");
+        mini.className = "mini-actions";
+        const complete = isCompletePost(post);
+        const completeness = LANGS.map((lang) => `${lang.toUpperCase()} ${post[lang]?.title && plainText(post[lang]?.content) ? "✓" : "·"}`).join(" ");
+        const healthNote = document.createElement("span");
+        healthNote.className = "small";
+        healthNote.textContent = `${complete ? "Trilingüe completo" : "Incompleto"} · ${completeness}${post.seed ? " · Ejemplo" : ""}`;
+        mini.appendChild(healthNote);
+        main.append(h, meta, lede, mini);
         const actions = document.createElement("div");
         actions.className = "row row-actions";
         const badge = document.createElement("span");
@@ -446,19 +944,84 @@
         btn.textContent = currentSlug === post.slug ? "Editando" : "Revisar";
         btn.disabled = currentSlug === post.slug;
         btn.addEventListener("click", () => openEditor(post.slug));
-        actions.append(badge, btn);
-        row.append(img, main, actions);
+        const dup = document.createElement("button");
+        dup.type = "button"; dup.className = "mini-button"; dup.textContent = "Duplicar";
+        dup.addEventListener("click", () => duplicatePost(post.slug));
+        const preview = document.createElement("a");
+        preview.className = "mini-button";
+        preview.href = post.seed ? "../blog/" + post.slug + "/" : "../blog/" + post.slug + "/";
+        preview.target = "_blank"; preview.rel = "noopener noreferrer"; preview.textContent = "Ver";
+        actions.append(badge, btn, dup, preview);
+        row.append(thumb, main, actions);
         list.appendChild(row);
       });
     }
+    function createManualPost() {
+      if (!requireAuth()) return;
+      const baseSlug = uniqueSlug("nuevo-post");
+      const post = {
+        slug: baseSlug,
+        cat: $("#category")?.value || "historias",
+        date: todayISO(),
+        readMins: 4,
+        img: "",
+        imgAlt: { es:"", pt:"", en:"" },
+        es:{ title:"Nuevo post", lede:"", caption:"", content:"<p>Escribí el primer párrafo…</p>" },
+        pt:{ title:"Novo post", lede:"", caption:"", content:"<p>Escreva o primeiro parágrafo…</p>" },
+        en:{ title:"New post", lede:"", caption:"", content:"<p>Write the first paragraph…</p>" },
+        status:"draft",
+        seed:false
+      };
+      posts.unshift(post);
+      savePosts();
+      renderList();
+      setStatus($("#list-status"), "Post manual creado como borrador.", "success");
+      openEditor(post.slug);
+      $("#f-title")?.focus();
+    }
+    function duplicatePost(slug) {
+      if (!requireAuth()) return;
+      const source = posts.find((p) => p.slug === slug);
+      if (!source) return;
+      const copy = structuredClone(source);
+      copy.slug = uniqueSlug(source.slug + "-copia");
+      copy.status = "draft";
+      copy.seed = false;
+      LANGS.forEach((lang) => { if (copy[lang]?.title) copy[lang].title = copy[lang].title + " (copia)"; });
+      posts.unshift(copy);
+      savePosts();
+      renderList();
+      setStatus($("#list-status"), "Copia creada como borrador: /blog/" + copy.slug + "/", "success");
+      openEditor(copy.slug);
+    }
 
-    async function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    async function imageFileToProcessedDataUrl(file) {
+      const maxSide = 1600;
+      const url = URL.createObjectURL(file);
+      try {
+        const image = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+        const scale = Math.min(1, maxSide / Math.max(image.naturalWidth || maxSide, image.naturalHeight || maxSide));
+        const width = Math.max(1, Math.round((image.naturalWidth || maxSide) * scale));
+        const height = Math.max(1, Math.round((image.naturalHeight || maxSide) * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(image, 0, 0, width, height);
+        return canvas.toDataURL("image/jpeg", 0.82);
+      } catch (e) {
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      } finally { URL.revokeObjectURL(url); }
     }
 
     function collectEditor(statusOverride) {
@@ -522,35 +1085,128 @@
       const post = currentPost();
       const box = $("#post-preview");
       const img = $("#f-image-preview");
-      const url = $("#f-image-url").value.trim();
+      if (!box || !img) return;
+      const url = $("#f-image-url")?.value.trim() || "";
       if (!post) { box.innerHTML = ""; return; }
-      const title = $("#f-title").value || "Sin título";
-      const lede = $("#f-lede").value;
-      let body = $("#f-content").value || "<p>Sin cuerpo todavía.</p>";
+      const title = $("#f-title")?.value || "Sin título";
+      const lede = $("#f-lede")?.value || "";
+      const body = sanitizePreviewHtml($("#f-content")?.value || "<p>Sin cuerpo todavía.</p>");
       box.innerHTML =
-        "<p class='small'>" + esc(catLabel($("#f-category").value)) + " · " + esc($("#f-date").value || "") + "</p>" +
+        "<p class='small'>" + esc(catLabel($("#f-category")?.value)) + " · " + esc($("#f-date")?.value || "") + "</p>" +
         "<h4>" + esc(title) + "</h4>" +
         (lede ? "<p><em>" + esc(lede) + "</em></p>" : "") +
         (url ? "<img src='" + esc(url) + "' alt=''>" : "") +
         body;
       if (url) { img.src = url; img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
+      updateFieldNotes();
+      updateEditorHealth();
+    }
+    function updateFieldNotes() {
+      const title = $("#f-title")?.value || "";
+      const lede = $("#f-lede")?.value || "";
+      const content = plainText($("#f-content")?.value || "");
+      const badge = (lang) => { const p = currentPost(); return p?.[lang]?.title && plainText(p?.[lang]?.content) ? " ✓" : ""; };
+      $("#title-count").textContent = `${title.length} caracteres · ${editorLang.toUpperCase()}${badge(editorLang)}`;
+      $("#lede-count").textContent = `${lede.length} caracteres · ${countWords(lede)} palabras`;
+      $("#content-count").textContent = `${countWords(content)} palabras · ~${Math.max(1, Math.round(countWords(content) / 180))} min`;
+      $$("[data-editor-lang]").forEach((b) => {
+        const lang = b.getAttribute("data-editor-lang");
+        const p = currentPost();
+        b.textContent = lang.toUpperCase() + (p?.[lang]?.title && plainText(p?.[lang]?.content) ? " ✓" : "");
+      });
+    }
+    function editorSnapshot(post) {
+      const copy = structuredClone(post);
+      LANGS.forEach((lang) => {
+        if (lang === editorLang) {
+          copy[lang].title = $("#f-title").value.trim();
+          copy[lang].lede = $("#f-lede").value.trim();
+          copy[lang].caption = $("#f-caption").value.trim();
+          copy[lang].content = $("#f-content").value.trim();
+        }
+      });
+      copy.slug = slugify($("#f-slug").value || post.slug);
+      copy.cat = $("#f-category").value;
+      copy.date = $("#f-date").value || todayISO();
+      copy.readMins = Math.max(1, Math.min(20, Number($("#f-read").value || 3)));
+      copy.img = $("#f-image-url").value.trim();
+      copy.imgAlt = { es: $("#f-image-alt-es").value.trim(), pt: $("#f-image-alt-pt").value.trim(), en: $("#f-image-alt-en").value.trim() };
+      return copy;
+    }
+    function getHealthChecks(post) {
+      const checks = [];
+      const add = (ok, label, detail) => checks.push({ ok, label, detail });
+      add(Boolean(post.slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)), "Slug válido", post.slug || "Falta el slug.");
+      add(Boolean(post.img), "Imagen principal", post.img ? (post.img.startsWith("data:") ? "Imagen local cargada." : "URL HTTPS de imagen.") : "Agregá una imagen principal.");
+      add(Boolean(post.img && (!post.img.startsWith("data:") ? /^https:\/\//i.test(post.img) : post.img.length <= 2200000)), "Imagen pesada/segura", post.img?.startsWith("data:") && post.img.length > 2200000 ? "La imagen local es muy pesada para localStorage." : "Formato apto para este panel local.");
+      add(Boolean(post.date), "Fecha definida", post.date || "Elegí una fecha.");
+      LANGS.forEach((lang) => {
+        add(Boolean(post[lang]?.title?.trim()), `Título ${lang.toUpperCase()}`, post[lang]?.title?.trim() ? "Listo." : "Falta el título.");
+        add(Boolean(post[lang]?.lede?.trim()), `Bajada ${lang.toUpperCase()}`, post[lang]?.lede?.trim() ? "Lista." : "Falta la bajada.");
+        add(Boolean(plainText(post[lang]?.content)), `Cuerpo ${lang.toUpperCase()}`, plainText(post[lang]?.content) ? `${countWords(plainText(post[lang].content))} palabras.` : "Falta el cuerpo.");
+        add(Boolean(post.imgAlt?.[lang]?.trim()), `Alt ${lang.toUpperCase()}`, post.imgAlt?.[lang]?.trim() ? "Texto alternativo listo." : "Falta el texto alternativo.");
+      });
+      if (post.seed) add(false, "Post de ejemplo", "Los posts de ejemplo se editan localmente, pero no se vuelven a publicar desde el panel.");
+      return checks;
+    }
+    function updateEditorHealth() {
+      const post = currentPost();
+      const list = $("#health-list");
+      if (!post || !list) return;
+      const snapshot = editorSnapshot(post);
+      const checks = getHealthChecks(snapshot);
+      const okCount = checks.filter((c) => c.ok).length;
+      const pct = Math.round((okCount / checks.length) * 100);
+      $("#health-progress").style.width = pct + "%";
+      $("#health-summary").textContent = `${okCount} de ${checks.length} puntos listos · ${pct}%`;
+      list.innerHTML = "";
+      checks.forEach((check) => {
+        const li = document.createElement("li");
+        const state = document.createElement("span");
+        state.className = check.ok ? "ok" : "warn";
+        state.textContent = check.ok ? "✓ " : "• ";
+        li.append(state, document.createTextNode(`${check.label}: ${check.detail}`));
+        list.appendChild(li);
+      });
+      const up = $("#unpublish");
+      if (up) up.hidden = snapshot.status !== "published";
+    }
+    function markEditorDirty() {
+      editorDirty = true;
+      $("#editor-autosave-note").textContent = "Cambios sin guardar…";
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(() => {
+        if (!editorDirty || !currentPost()) return;
+        const post = collectEditor();
+        if (!post) return;
+        editorDirty = false;
+        if (savePosts()) {
+          $("#editor-autosave-note").textContent = "Autoguardado " + new Date().toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" });
+          renderList();
+        }
+      }, 900);
     }
 
     function openEditor(slug) {
+      if (!requireAuth()) return;
       const post = collectEditor();
       if (post && post.slug !== slug) currentSlug = post.slug;
       currentSlug = slug;
       const target = currentPost();
       if (!target) return;
+      editorDirty = false;
       $("#editor-card").classList.add("open");
       $("#empty-editor").hidden = true;
       $("#editor-heading").textContent = target.es?.title || target.slug;
-      $("#editor-meta").textContent = "Estado: " + (target.status === "published" ? "Publicado" : "Borrador") + " · /blog/" + target.slug + "/";
-      $("#view-post").href = target.seed ? "../blog/" + target.slug + "/" : "../blog/";
+      $("#editor-meta").textContent = "Estado: " + (target.status === "published" ? "Publicado" : "Borrador") + " · /blog/" + target.slug + "/" + (target.seed ? " · Ejemplo" : "");
+      $("#view-post").href = target.seed ? "../blog/" + target.slug + "/" : "../blog/" + target.slug + "/";
+      $("#editor-autosave-note").textContent = "";
       fillEditor(target);
       renderList();
+      updateEditorHealth();
       setStatus($("#editor-status"), "");
       $("#editor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#f-title")?.focus({ preventScroll: true });
     }
 
     function validatePost(post) {
@@ -561,11 +1217,12 @@
       if (posts.some((p) => p.slug === post.slug && p !== post)) errors.push("ese slug ya está en uso");
       if (post.img && post.img.startsWith("data:") && post.img.length > 2200000) errors.push("la imagen supera el tamaño local recomendado; usa una imagen más pequeña");
       if (post.img && !post.img.startsWith("data:") && !/^https:\/\//i.test(post.img)) errors.push("la URL de imagen debe usar HTTPS");
-      if (post.img && !post.img.startsWith("data:") && !/^https:\/\//i.test(post.img)) errors.push("la URL de imagen debe usar HTTPS");
       if (!post.img) errors.push("falta la imagen principal");
       LANGS.forEach((lang) => {
-        if (!post[lang]?.title) errors.push("falta título en " + lang.toUpperCase());
-        if (!post[lang]?.content) errors.push("falta cuerpo en " + lang.toUpperCase());
+        if (!post[lang]?.title?.trim()) errors.push("falta título en " + lang.toUpperCase());
+        if (!post[lang]?.lede?.trim()) errors.push("falta bajada en " + lang.toUpperCase());
+        if (!plainText(post[lang]?.content)) errors.push("falta cuerpo en " + lang.toUpperCase());
+        if (!post.imgAlt?.[lang]?.trim()) errors.push("falta texto alternativo en " + lang.toUpperCase());
       });
       return [...new Set(errors)];
     }
@@ -576,12 +1233,78 @@
         slug: post.slug,
         post: post
       };
-      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = post.slug + "-publicacion.json";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      downloadBlob(JSON.stringify(bundle, null, 2), post.slug + "-publicacion.json");
+    }
+    function exportBackup() {
+      if (!requireAuth()) return;
+      const bundle = {
+        app: "aura-buzios-admin",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        posts: posts
+      };
+      downloadBlob(JSON.stringify(bundle, null, 2), "aura-buzios-respaldo-" + todayISO() + ".json");
+      setStatus($("#backup-status"), "Respaldo exportado con " + posts.length + " posts.", "success");
+      setStatus($("#backup-top-status"), "Respaldo exportado.", "success");
+    }
+    function exportCsv() {
+      if (!requireAuth()) return;
+      const escCsv = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+      const rows = [["slug","estado","categoria","fecha","lectura_min","ejemplo","titulo_es","titulo_pt","titulo_en","tiene_imagen","completo_trilingue"].join(",")];
+      posts.forEach((p) => rows.push([p.slug,p.status,p.cat,p.date,p.readMins,p.seed ? "si" : "no",p.es?.title,p.pt?.title,p.en?.title,p.img ? "si" : "no",isCompletePost(p) ? "si" : "no"].map(escCsv).join(",")));
+      downloadBlob(rows.join("\n"), "aura-buzios-indice-" + todayISO() + ".csv", "text/csv;charset=utf-8");
+      setStatus($("#backup-status"), "Índice CSV exportado.", "success");
+    }
+    function normalizeImportedPost(raw, index) {
+      if (!raw || typeof raw !== "object") throw new Error("El post " + (index + 1) + " no es un objeto válido.");
+      const slugBase = slugify(raw.slug || raw.es?.title || raw.title || ("post-" + (index + 1)));
+      const langData = (lang) => {
+        const src = raw[lang] || {};
+        return {
+          title: String(src.title || "").trim(),
+          lede: String(src.lede || "").trim(),
+          caption: String(src.caption || "").trim(),
+          content: String(src.content || "").trim()
+        };
+      };
+      return {
+        slug: slugBase,
+        cat: ["playas","paseos","gastronomia","historias"].includes(raw.cat) ? raw.cat : "historias",
+        date: /^\d{4}-\d{2}-\d{2}$/.test(raw.date || "") ? raw.date : todayISO(),
+        readMins: Math.max(1, Math.min(20, Number(raw.readMins || 4))),
+        img: typeof raw.img === "string" ? raw.img : "",
+        imgAlt: { es:String(raw.imgAlt?.es || ""), pt:String(raw.imgAlt?.pt || ""), en:String(raw.imgAlt?.en || "") },
+        es: langData("es"), pt: langData("pt"), en: langData("en"),
+        status: raw.status === "published" ? "published" : "draft",
+        seed: Boolean(raw.seed)
+      };
+    }
+    async function importBackupFile(file) {
+      if (!requireAuth() || !file) return;
+      const statusEl = $("#backup-status");
+      try {
+        const data = JSON.parse(await file.text());
+        const rawPosts = Array.isArray(data) ? data : data?.posts;
+        if (!Array.isArray(rawPosts) || !rawPosts.length) throw new Error("El archivo no contiene un array de posts válido.");
+        const imported = rawPosts.map(normalizeImportedPost);
+        const seen = new Set();
+        imported.forEach((p) => {
+          if (seen.has(p.slug)) throw new Error("El respaldo tiene slugs duplicados: " + p.slug);
+          seen.add(p.slug);
+        });
+        if (!window.confirm("¿Importar " + imported.length + " posts? Esto reemplaza la biblioteca actual de este navegador.")) return;
+        posts = imported;
+        currentSlug = null;
+        editorDirty = false;
+        if (!savePosts()) throw new Error("No se pudo guardar la importación en localStorage.");
+        $("#editor-card").classList.remove("open");
+        $("#empty-editor").hidden = false;
+        renderList();
+        setStatus(statusEl, "Respaldo importado: " + imported.length + " posts.", "success");
+        setStatus($("#backup-top-status"), "Respaldo importado.", "success");
+      } catch (e) {
+        setStatus(statusEl, "No se pudo importar: " + (e?.message || e), "error");
+      }
     }
 
     function extractJson(text) {
@@ -620,6 +1343,7 @@
     }
 
     async function generateWithOpenRouter() {
+      if (!requireAuth()) return;
       const apiKey = $("#api-key").value.trim();
       const topic = $("#topic").value.trim();
       const category = $("#category").value;
@@ -668,7 +1392,7 @@
         const data = extractJson(text);
         const post = normalizeGenerated(data, topic, category);
         posts.unshift(post);
-        savePosts();
+        if (!savePosts()) throw new Error("El borrador se generó, pero no se pudo guardar por límite de almacenamiento local.");
         renderList();
         setStatus(statusEl, "Borrador creado. Ahora agregá la imagen principal y aprobalo.", "success");
         openEditor(post.slug);
@@ -680,76 +1404,188 @@
     }
 
     $("#generate").addEventListener("click", generateWithOpenRouter);
+    $("#new-manual-post").addEventListener("click", createManualPost);
+    $("#export-backup").addEventListener("click", exportBackup);
+    $("#export-backup-top").addEventListener("click", exportBackup);
+    $("#export-csv").addEventListener("click", exportCsv);
+    $("#import-backup").addEventListener("change", (event) => { importBackupFile(event.target.files?.[0]); event.target.value = ""; });
+    $("#import-backup-top").addEventListener("change", (event) => { importBackupFile(event.target.files?.[0]); event.target.value = ""; });
+    $("#post-search").addEventListener("input", renderList);
+    $("#post-category-filter").addEventListener("change", renderList);
+    $("#post-sort").addEventListener("change", renderList);
+    $$("[data-status-filter]").forEach((b) => b.addEventListener("click", () => {
+      statusFilter = b.getAttribute("data-status-filter");
+      $$("[data-status-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderList();
+    }));
 
     $$("[data-editor-lang]").forEach((b) => b.addEventListener("click", () => {
       collectEditor();
       editorLang = b.getAttribute("data-editor-lang");
       loadLangIntoEditor();
+      updateFieldNotes();
+      updateEditorHealth();
     }));
 
     ["f-title","f-lede","f-caption","f-content","f-image-url","f-category","f-date","f-image-alt-es","f-image-alt-pt","f-image-alt-en"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updatePreview);
-      document.getElementById(id).addEventListener("change", updatePreview);
+      document.getElementById(id).addEventListener("input", () => { updatePreview(); markEditorDirty(); });
+      document.getElementById(id).addEventListener("change", () => { updatePreview(); markEditorDirty(); });
     });
 
     $("#f-image-file").addEventListener("change", async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
-      const url = await fileToDataUrl(file);
+      const url = await imageFileToProcessedDataUrl(file);
       $("#f-image-url").value = url;
       updatePreview();
-      setStatus($("#editor-status"), "Imagen cargada como vista previa. Al publicar en producción conviene subir el archivo a tu hosting.", "");
+      markEditorDirty();
+      setStatus($("#editor-status"), "Imagen procesada a máx. 1600px para guardarla localmente y en producción conviene subir el archivo al hosting.", "");
     });
 
     $("#save-draft").addEventListener("click", () => {
+      if (!requireAuth()) return;
       const post = collectEditor("draft");
       if (!post) return;
-      savePosts(); renderList(); fillEditor(post);
+      if (!savePosts()) return;
+      editorDirty = false;
+      $("#editor-autosave-note").textContent = "Guardado " + new Date().toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" });
+      renderList(); fillEditor(post); updateEditorHealth();
       setStatus($("#editor-status"), "Borrador guardado en este navegador.", "success");
     });
 
     $("#publish").addEventListener("click", () => {
+      if (!requireAuth()) return;
       const post = collectEditor("published");
       if (!post) return;
       const errors = validatePost(post);
       if (errors.length) {
         setStatus($("#editor-status"), "Falta para publicar: " + errors.join(", ") + ".", "error");
+        updateEditorHealth();
         return;
       }
-      savePosts(); renderList(); fillEditor(post);
+      if (!savePosts()) return;
+      editorDirty = false;
+      renderList(); fillEditor(post); updateEditorHealth();
       try { localStorage.setItem("aura-blog-published", JSON.stringify(posts.filter((p) => p.status === "published"))); } catch (e) {}
-      setStatus($("#editor-status"), "Publicado en este navegador. Exportá el JSON para llevarlo a producción.", "success");
-      $("#view-post").href = post.seed ? "../blog/" + post.slug + "/" : "../blog/";
+      setStatus($("#editor-status"), "Publicado en este navegador. Exportá un respaldo o el paquete web para llevarlo a producción.", "success");
+      $("#view-post").href = post.seed ? "../blog/" + post.slug + "/" : "../blog/" + post.slug + "/";
+    });
+
+    $("#unpublish").addEventListener("click", () => {
+      if (!requireAuth()) return;
+      const post = collectEditor("draft");
+      if (!post) return;
+      if (!savePosts()) return;
+      editorDirty = false;
+      renderList(); fillEditor(post); updateEditorHealth();
+      setStatus($("#editor-status"), "El post volvió a borrador en este navegador.", "success");
+    });
+
+    $("#duplicate-post").addEventListener("click", () => {
+      const post = collectEditor();
+      if (post) duplicatePost(post.slug);
+    });
+
+    $("#export-publication").addEventListener("click", () => {
+      if (!requireAuth()) return;
+      const post = collectEditor();
+      if (!post) return;
+      downloadPublication(post);
+      setStatus($("#editor-status"), "Paquete web exportado para crear /blog/" + post.slug + "/ en producción.", "success");
     });
 
     $("#export-json").addEventListener("click", () => {
+      if (!requireAuth()) return;
       const post = collectEditor();
       if (!post) return;
-      const blob = new Blob([JSON.stringify(post, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = post.slug + ".json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      downloadBlob(JSON.stringify(post, null, 2), post.slug + ".json");
     });
 
     $("#delete-post").addEventListener("click", () => {
+      if (!requireAuth()) return;
       const post = currentPost();
       if (!post) return;
       if (!window.confirm("¿Eliminar este post de este navegador?")) return;
       posts = posts.filter((p) => p.slug !== post.slug);
       currentSlug = null;
+      editorDirty = false;
       savePosts(); renderList();
       $("#editor-card").classList.remove("open");
       $("#empty-editor").hidden = false;
       setStatus($("#list-status"), "Post eliminado de este navegador.", "success");
     });
 
+    document.addEventListener("keydown", (event) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const key = event.key.toLowerCase();
+      if (key === "k") {
+        event.preventDefault();
+        if (hasSession()) { $("#post-search")?.focus(); $("#post-search")?.select(); }
+      }
+      if (key === "s") {
+        event.preventDefault();
+        if (hasSession() && currentPost()) $("#save-draft")?.click();
+      }
+    });
+
+    const loginForm = $("#login-form") || $("#login-panel");
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = $("#login-user").value;
+      const pass = $("#login-pass").value;
+      const statusEl = $("#login-status");
+      const btn = $("#login-submit");
+      btn.disabled = true;
+      setStatus(statusEl, "Verificando…");
+      const ok = await verifyCredentials(user, pass);
+      btn.disabled = false;
+      if (!ok) {
+        setStatus(statusEl, "Usuario o contraseña incorrectos.", "error");
+        $("#login-pass").value = "";
+        $("#login-pass").focus();
+        return;
+      }
+      startSession(getStoredAuth().user);
+      $("#login-pass").value = "";
+      setAuthUI();
+      setStatus($("#list-status"), "Sesión iniciada.", "success");
+      renderList();
+      $("#generate").focus();
+    });
+
+    $("#logout").addEventListener("click", () => {
+      endSession();
+      setAuthUI();
+      setStatus($("#login-status"), "Sesión cerrada.", "success");
+      $("#login-user").focus();
+    });
+
+    $("#change-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const statusEl = $("#security-status");
+      const current = $("#change-current").value;
+      const next = $("#change-next").value;
+      const confirm = $("#change-confirm").value;
+      if (!hasSession()) { setStatus(statusEl, "Iniciá sesión primero.", "error"); return; }
+      if (next.length < 10) { setStatus(statusEl, "La nueva contraseña debe tener al menos 10 caracteres.", "error"); return; }
+      if (next !== confirm) { setStatus(statusEl, "La confirmación no coincide.", "error"); return; }
+      const auth = getStoredAuth();
+      const candidate = await hashPassword(current, auth.salt);
+      if (!timingSafeEqual(candidate, auth.hash)) { setStatus(statusEl, "La contraseña actual no coincide.", "error"); return; }
+      const salt = randomSalt();
+      const hash = await hashPassword(next, salt);
+      setStoredAuth({ user: auth.user, salt: salt, hash: hash });
+      $("#change-current").value = "";
+      $("#change-next").value = "";
+      $("#change-confirm").value = "";
+      setStatus(statusEl, "Contraseña actualizada en este navegador.", "success");
+      setAuthUI();
+    });
+
     $("#year").textContent = String(new Date().getFullYear());
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); } catch (e) {}
     renderList();
+    setAuthUI();
   </script>
 </body>
 </html>
