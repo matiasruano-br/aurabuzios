@@ -27,9 +27,12 @@
       --radius:12px;
       --font-display:"Cormorant Garamond",Georgia,serif;
       --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      --h:1;
+      --gap:40px;
     }
     *{box-sizing:border-box}
-    html{-webkit-text-size-adjust:100%}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+    html.m-enter{overflow-x:hidden}
     body{
       margin:0;
       background:
@@ -40,8 +43,8 @@
       font-size:16px;
       line-height:1.5;
       -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
     }
-    /* subtle grain / texture — very faint, decorative only */
     body::before{
       content:"";
       position:fixed; inset:0;
@@ -51,27 +54,55 @@
       background-size:4px 4px;
       mix-blend-mode:multiply;
     }
+    .skip-link{
+      position:absolute; top:-40px; left:50%;
+      transform:translateX(-50%);
+      background:var(--accent); color:var(--accent-ink);
+      padding:8px 16px; border-radius:8px;
+      font-size:14px; font-weight:600;
+      z-index:10000; transition:top .2s ease;
+    }
+    .skip-link:focus{top:8px}
     .wrap{
       width:100%;
-      max-width:520px;
+      max-width:120px;
       margin:0 auto;
-      padding:0 20px 40px;
       position:relative;
     }
-
-    /* ---------- Header ---------- */
-    header.site{
+    @media (min-width:390px){ .wrap{max-width:calc(100% - 40px)} }
+    @media (min-width:768px){ .wrap{max-width:calc(100% - 128px)} }
+    section{
+      position:relative;
+      height:calc(var(--h,1) * 100svh);
+      scroll-snap-align:start;
       display:flex;
-      align-items:flex-start;
+      flex-direction:column;
+    }
+    section > .wrap{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+    header.nav{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:var(--bg);
+      backdrop-filter:saturate(180%) blur(8px);
+      border-bottom:1px solid var(--line);
+      height:calc(44px + 18px + 18px);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
       justify-content:space-between;
       gap:16px;
-      padding:22px 0 18px;
-      border-bottom:1px solid var(--line);
+      padding:18px 24px 18px;
     }
     .brand{line-height:1}
     .brand .wordmark{
       font-family:var(--font-display);
-      font-size:34px;
+      font-size:28px;
       font-weight:600;
       letter-spacing:.14em;
       text-transform:uppercase;
@@ -84,7 +115,6 @@
       color:var(--muted);
       font-weight:500;
     }
-    /* Language selector — always visible, one tap per language */
     .lang{
       display:flex;
       align-items:center;
@@ -92,9 +122,8 @@
       border:1px solid var(--line-strong);
       border-radius:999px;
       padding:3px;
-      background:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.5);
       flex:0 0 auto;
-      margin-top:2px;
     }
     .lang button{
       appearance:none;
@@ -113,8 +142,9 @@
       display:inline-flex;
       align-items:center;
       justify-content:center;
+      transition:background .18s ease, color .18s ease;
     }
-    .lang button:hover{color:var(--ink)}
+    .lang button:hover{color:var(--ink); background:rgba(46,74,63,.08)}
     .lang button[aria-pressed="true"]{
       background:var(--accent);
       color:var(--accent-ink);
@@ -123,26 +153,51 @@
       outline:2px solid var(--accent);
       outline-offset:2px;
     }
-
-    /* ---------- Hero ---------- */
-    .hero{padding:38px 0 30px}
+    .hero{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:var(--gap);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:radial-gradient(60% 60% at 50% 30%, rgba(46,74,63,.06), transparent 70%);
+      pointer-events:none;
+    }
+    .hero > .wrap{
+      position:relative;
+      z-index:1;
+      max-width:520px;
+      padding:0 24px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
     .hero h1{
       font-family:var(--font-display);
       font-weight:500;
-      font-size:clamp(38px,11vw,54px);
-      line-height:1.05;
-      margin:0 0 14px;
+      font-size:clamp(42px,12vw,58px);
+      line-height:1.02;
+      margin:0 0 16px;
       letter-spacing:.01em;
+      text-align:center;
     }
     .hero h1 em{font-style:italic}
     .hero .lede{
-      margin:0 0 10px;
-      font-size:16px;
+      margin:0 0 12px;
+      font-size:17px;
       color:#33322E;
       max-width:38ch;
+      text-align:center;
     }
     .hero .loc{
-      margin:0;
+      margin:0 0 20px;
       font-size:12px;
       letter-spacing:.18em;
       text-transform:uppercase;
@@ -150,23 +205,59 @@
       font-weight:500;
     }
     .hero .rule{
-      width:36px; height:1px; background:var(--accent);
-      margin:22px 0 0;
+      width:48px;
+      height:1px;
+      background:var(--accent);
+      margin:0 0 24px;
     }
-
-    /* ---------- Intro labels ---------- */
+    .hero .cta-hero{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:56px;
+      padding:16px 24px;
+      border-radius:var(--radius);
+      background:var(--accent);
+      color:var(--accent-ink);
+      text-decoration:none;
+      font-size:16px;
+      font-weight:600;
+      border:1px solid var(--accent);
+      transition:opacity .18s ease, transform .12s ease, filter .18s ease;
+      box-shadow:0 4px 12px rgba(46,74,63,.15);
+    }
+    .hero .cta-hero:hover{opacity:.92; filter:brightness(1.05)}
+    .hero .cta-hero:active{transform:scale(.98)}
+    .hero .cta-hero svg{width:20px; height:20px; flex:0 0 auto}
+    .section-header{
+      padding:0 24px 16px;
+    }
+    .section-header h2{
+      margin:0;
+      font-family:var(--font-display);
+      font-size:32px;
+      font-weight:600;
+      letter-spacing:.01em;
+    }
     .intro-label{
       font-size:11px;
       letter-spacing:.22em;
       text-transform:uppercase;
       color:var(--muted);
       font-weight:600;
-      margin:0 0 14px;
+      margin:0 0 12px;
+      padding:0 24px;
     }
-
-    /* ---------- Accordion ---------- */
-    .accordion{border-top:1px solid var(--line)}
-    .acc-item{border-bottom:1px solid var(--line)}
+    .accordion{
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.3);
+    }
+    .acc-item{
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
     .acc-head{
       width:100%;
       appearance:none;
@@ -178,53 +269,70 @@
       display:flex;
       align-items:center;
       gap:14px;
-      min-height:64px;
-      padding:16px 2px;
+      min-height:60px;
+      padding:18px 24px;
       cursor:pointer;
+      transition:background .18s ease;
     }
+    .acc-item:last-child .acc-head{border-radius:0 0 var(--radius) var(--radius)}
+    .acc-head:hover{background:rgba(255,255,255,.4)}
     .acc-head:hover .acc-title{color:var(--accent)}
     .acc-icon{
-      width:26px; height:26px; flex:0 0 auto;
+      width:24px; height:24px; flex:0 0 auto;
       color:var(--accent);
       display:inline-flex;
+      flex-shrink:0;
     }
     .acc-icon svg{width:100%; height:100%}
     .acc-title{
       font-family:var(--font-display);
-      font-size:24px;
+      font-size:22px;
       font-weight:600;
-      line-height:1.1;
+      line-height:1.2;
       flex:1 1 auto;
       transition:color .18s ease;
     }
     .acc-count{
       font-size:12px; color:var(--muted); font-weight:500;
+      padding:0 8px;
     }
     .chev{
-      width:18px; height:18px; flex:0 0 auto;
+      width:20px; height:20px; flex:0 0 auto;
       color:var(--muted);
       transition:transform .35s cubic-bezier(.22,1,.36,1);
       display:inline-flex;
+      flex-shrink:0;
     }
     .acc-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
     .acc-head[aria-expanded="true"] .acc-title{color:var(--accent)}
-
     .acc-panel{
       display:grid;
       grid-template-rows:0fr;
-      transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1);
+      transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1);
     }
     .acc-panel.open{grid-template-rows:1fr}
     .acc-inner{overflow:hidden; min-height:0}
-    .acc-body{padding:2px 0 20px 40px}
-
-    .opt-list{display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none}
+    .acc-body{
+      padding:0 24px 24px;
+      overflow:hidden;
+    }
+    .opt-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
     .opt{
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
       width:100%;
-      min-height:52px;
-      padding:13px 16px;
-      background:rgba(255,255,255,.45);
+      min-height:56px;
+      padding:14px 16px;
+      background:#fff;
       border:1px solid var(--line);
       border-radius:var(--radius);
       color:var(--ink);
@@ -232,137 +340,218 @@
       font-size:15px;
       font-weight:500;
       text-align:left;
-      transition:background .18s ease, border-color .18s ease, transform .12s ease;
+      transition:background .18s ease, border-color .18s ease, transform .12s ease, box-shadow .18s ease;
     }
-    .opt:hover{background:#fff; border-color:var(--line-strong)}
+    .opt:hover{background:#fff; border-color:var(--accent); box-shadow:0 2px 8px rgba(46,74,63,.08)}
     .opt:active{transform:scale(.99); background:var(--soft)}
-    .opt .arrow{width:18px; height:18px; flex:0 0 auto; color:var(--accent)}
+    .opt .arrow{width:18px; height:18px; flex:0 0 auto; color:var(--accent); flex-shrink:0}
     .opt .arrow svg{width:100%; height:100%; display:block}
-
-    /* ---------- Hospedaje form ---------- */
+    .form-section{
+      padding:0 24px;
+    }
     .field-label{
       display:block;
-      font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.12em;
+      text-transform:uppercase;
       color:var(--muted);
-      margin:18px 0 8px;
+      margin:20px 0 10px;
     }
-    .field-label:first-child{margin-top:2px}
+    .field-label:first-child{margin-top:8px}
     .type-seg{
-      display:grid; grid-template-columns:1fr 1fr; gap:8px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
     }
     .type-seg button{
       appearance:none;
-      min-height:52px;
+      min-height:56px;
       padding:12px 10px;
       border:1px solid var(--line-strong);
       border-radius:var(--radius);
-      background:rgba(255,255,255,.45);
+      background:rgba(255,255,255,.6);
       color:var(--ink);
-      font-family:inherit; font-size:15px; font-weight:500;
+      font-family:inherit;
+      font-size:15px;
+      font-weight:500;
       cursor:pointer;
-      transition:background .18s ease, border-color .18s ease, color .18s ease;
+      transition:background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
     }
-    .type-seg button:hover{border-color:var(--accent)}
+    .type-seg button:hover{border-color:var(--accent); box-shadow:0 2px 8px rgba(46,74,63,.08)}
     .type-seg button[aria-pressed="true"]{
-      background:var(--accent); color:var(--accent-ink); border-color:var(--accent);
+      background:var(--accent);
+      color:var(--accent-ink);
+      border-color:var(--accent);
+      box-shadow:0 4px 12px rgba(46,74,63,.2);
     }
-    .dates{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+    .dates{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
     .date-field label{
       display:block;
-      font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
-      color:var(--muted); margin:0 0 6px;
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin:0 0 8px;
     }
     input[type="date"]{
       width:100%;
-      min-height:52px;
+      min-height:56px;
       padding:12px 12px;
-      font-family:inherit; font-size:15px; color:var(--ink);
-      background:rgba(255,255,255,.65);
+      font-family:inherit;
+      font-size:15px;
+      color:var(--ink);
+      background:rgba(255,255,255,.7);
       border:1px solid var(--line-strong);
       border-radius:var(--radius);
       appearance:none;
+      transition:border-color .18s ease, background .18s ease, box-shadow .18s ease;
     }
+    input[type="date"]:hover{background:#fff; border-color:var(--accent)}
     .stepper{
-      display:flex; align-items:center; gap:12px;
+      display:flex;
+      align-items:center;
+      gap:14px;
     }
     .stepper button{
       appearance:none;
-      width:48px; height:48px; flex:0 0 auto;
+      width:48px;
+      height:48px;
+      flex:0 0 auto;
       border:1px solid var(--line-strong);
       border-radius:50%;
-      background:rgba(255,255,255,.55);
+      background:rgba(255,255,255,.7);
       color:var(--ink);
-      font-size:22px; line-height:1; font-weight:500;
+      font-size:24px;
+      line-height:1;
+      font-weight:500;
       cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center;
-      transition:background .15s ease, border-color .15s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s ease, border-color .15s ease, transform .12s ease;
     }
-    .stepper button:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+    .stepper button:hover:not(:disabled){
+      border-color:var(--accent);
+      color:var(--accent);
+      background:#fff;
+    }
     .stepper button:disabled{opacity:.35; cursor:not-allowed}
     .stepper .val{
-      min-width:56px; text-align:center;
-      font-size:17px; font-weight:600;
+      min-width:60px;
+      text-align:center;
+      font-size:18px;
+      font-weight:600;
       font-variant-numeric:tabular-nums;
     }
     .nights{
-      margin:10px 0 0; font-size:13px; color:var(--muted);
-      min-height:1.2em;
+      margin:12px 0 0;
+      font-size:13px;
+      color:var(--muted);
+      min-height:1.3em;
     }
-    .hint{font-size:13px; color:var(--muted); margin:10px 0 0}
+    .hint{font-size:13px; color:var(--muted); margin:12px 0 0}
     .cta{
-      display:flex; align-items:center; justify-content:center; gap:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
       width:100%;
-      min-height:56px;
-      margin-top:18px;
-      padding:15px 18px;
+      min-height:60px;
+      margin-top:20px;
+      padding:16px 20px;
       border-radius:var(--radius);
       background:var(--accent);
       color:var(--accent-ink);
       text-decoration:none;
-      font-size:16px; font-weight:600;
+      font-size:16px;
+      font-weight:600;
       border:1px solid var(--accent);
-      transition:opacity .18s ease, transform .12s ease, background .18s ease;
+      transition:opacity .18s ease, transform .12s ease, background .18s ease, box-shadow .18s ease;
+      box-shadow:0 4px 14px rgba(46,74,63,.2);
     }
-    .cta:hover{opacity:.92}
+    .cta:hover{opacity:.92; box-shadow:0 6px 20px rgba(46,74,63,.25)}
     .cta:active{transform:scale(.99)}
     .cta[aria-disabled="true"]{
-      background:transparent; color:var(--muted); border-color:var(--line-strong);
+      background:rgba(46,74,63,.08);
+      color:var(--muted);
+      border-color:var(--line-strong);
+      box-shadow:none;
       pointer-events:none;
     }
-    .cta svg{width:19px; height:19px; flex:0 0 auto}
-
-    /* ---------- Footer ---------- */
-    footer.site{
-      margin-top:34px;
-      padding-top:18px;
-      border-top:1px solid var(--line);
-      display:flex; flex-direction:column; gap:6px;
-      font-size:13px; color:var(--muted);
+    .cta svg{width:20px; height:20px; flex:0 0 auto}
+    footer.closing{
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      align-items:center;
+      text-align:center;
+      padding:var(--gap);
+      background:linear-gradient(180deg, transparent, rgba(46,74,63,.04));
     }
-    footer.site a{color:var(--accent); font-weight:600; text-decoration:none}
-    footer.site a:hover{text-decoration:underline; text-underline-offset:3px}
-    .foot-line{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline}
+    footer.closing > .wrap{
+      width:100%;
+      max-width:520px;
+      padding:0 24px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    footer.site{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size:13px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+      padding-top:20px;
+      width:100%;
+    }
+    footer.site a{
+      color:var(--accent);
+      font-weight:600;
+      text-decoration:none;
+      transition:text-decoration .15s ease;
+    }
+    footer.site a:hover{text-decoration:underline; text-underline-offset:4px}
+    .foot-line{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+      align-items:center;
+      justify-content:center;
+    }
     .foot-line .sep{opacity:.5}
-
-    /* ---------- Entrance animation ---------- */
     @keyframes rise{
-      from{opacity:0; transform:translateY(10px)}
+      from{opacity:0; transform:translateY(14px)}
       to{opacity:1; transform:translateY(0)}
     }
-    .rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 55ms)}
-
+    .rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 50ms)}
     @media (max-width:380px){
-      .wrap{padding-left:16px; padding-right:16px}
-      .acc-body{padding-left:0}
-      .brand .wordmark{font-size:29px}
-      .lang button{min-width:44px; padding:0 10px}
+      .brand .wordmark{font-size:24px}
+      .brand .sub{font-size:9px}
+      .hero h1{font-size:34px}
+      .acc-title{font-size:20px}
+      .lang button{min-width:44px; padding:0 10px; font-size:11px}
     }
     @media (min-width:768px){
-      .wrap{max-width:560px; padding-left:28px; padding-right:28px}
-      .acc-body{padding-left:40px}
+      .brand .wordmark{font-size:32px}
+      .hero h1{font-size:48px}
+      .section-header h2{font-size:36px}
+      .acc-title{font-size:24px}
     }
     @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+      *,*::before,*::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+      }
       .rise{animation:none}
       .acc-panel{transition:none}
     }
@@ -373,9 +562,9 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <div class="wrap">
-
-    <header class="site rise" style="--i:0">
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+  <header class="nav rise" style="--i:0">
+    <div class="nav-inner">
       <div class="brand" aria-label="Aura Búzios">
         <div class="wordmark">Aura</div>
         <div class="sub">Búzios</div>
@@ -385,161 +574,182 @@
         <button type="button" data-lang="pt" aria-pressed="false">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </nav>
-    </header>
-
-    <main>
-      <section class="hero rise" style="--i:1" aria-labelledby="hero-title">
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero rise" style="--i:1" aria-labelledby="hero-title">
+      <div class="wrap">
         <h1 id="hero-title" data-i18n="heroTitle"></h1>
         <p class="lede" data-i18n="heroLede"></p>
         <p class="loc" data-i18n="heroLoc"></p>
         <div class="rule" aria-hidden="true"></div>
-      </section>
-
-      <p class="intro-label rise" style="--i:2" data-i18n="chooseLabel"></p>
-
-      <div class="accordion" id="accordion">
-
-        <!-- Hospedaje -->
-        <section class="acc-item rise" style="--i:3">
-          <h2 style="margin:0">
+        <a class="cta-hero" href="#accordion" data-i18n="stayCta">
+          <span>Consultar disponibilidad</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+    <section class="accordion-section rise" style="--i:2">
+      <div class="wrap">
+        <p class="intro-label rise" style="--i:0" data-i18n="chooseLabel"></p>
+        <div class="section-header rise" style="--i:1">
+          <h2 data-i18n="chooseLabel"></h2>
+        </div>
+        <div class="accordion" id="accordion">
+          <div class="acc-item rise" style="--i:3">
             <button type="button" class="acc-head" id="head-stay" aria-expanded="true" aria-controls="panel-stay">
               <span class="acc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 18h18"/><path d="M3 21v-3M21 21v-3"/><path d="M7 12h.01M11 12h.01"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/>
+                  <path d="M3 18h18"/>
+                  <path d="M3 21v-3M21 21v-3"/>
+                  <path d="M7 12h.01M11 12h.01"/>
+                </svg>
               </span>
               <span class="acc-title" data-i18n="stayTitle"></span>
               <span class="chev" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
               </span>
             </button>
-          </h2>
-          <div class="acc-panel open" id="panel-stay" role="region" aria-labelledby="head-stay">
-            <div class="acc-inner">
-              <div class="acc-body">
-                <span class="field-label" id="room-label" data-i18n="roomTypeLabel"></span>
-                <div class="type-seg" role="group" aria-labelledby="room-label">
-                  <button type="button" id="room-private" aria-pressed="false"></button>
-                  <button type="button" id="room-shared" aria-pressed="false"></button>
-                </div>
-
-                <span class="field-label" data-i18n="datesLabel"></span>
-                <div class="dates">
-                  <div class="date-field">
-                    <label for="date-in" data-i18n="checkIn"></label>
-                    <input type="date" id="date-in">
+            <div class="acc-panel open" id="panel-stay" role="region" aria-labelledby="head-stay">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  <span class="field-label" id="room-label" data-i18n="roomTypeLabel"></span>
+                  <div class="type-seg" role="group" aria-labelledby="room-label">
+                    <button type="button" id="room-private" aria-pressed="false"></button>
+                    <button type="button" id="room-shared" aria-pressed="false"></button>
                   </div>
-                  <div class="date-field">
-                    <label for="date-out" data-i18n="checkOut"></label>
-                    <input type="date" id="date-out">
+                  <span class="field-label" data-i18n="datesLabel"></span>
+                  <div class="dates">
+                    <div class="date-field">
+                      <label for="date-in" data-i18n="checkIn"></label>
+                      <input type="date" id="date-in">
+                    </div>
+                    <div class="date-field">
+                      <label for="date-out" data-i18n="checkOut"></label>
+                      <input type="date" id="date-out">
+                    </div>
                   </div>
+                  <p class="nights" id="nights" aria-live="polite"></p>
+                  <span class="field-label" data-i18n="guestsLabel"></span>
+                  <div class="stepper" role="group" aria-labelledby="guests-label">
+                    <button type="button" id="guest-minus" aria-label="Menos huéspedes">−</button>
+                    <span class="val" id="guest-val" aria-live="polite">2</span>
+                    <button type="button" id="guest-plus" aria-label="Más huéspedes">+</button>
+                  </div>
+                  <p class="hint" id="stay-hint"></p>
+                  <a class="cta" id="stay-cta" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                    <span data-i18n="stayCta"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"/>
+                      <path d="M8 7h9v9"/>
+                    </svg>
+                  </a>
                 </div>
-                <p class="nights" id="nights" aria-live="polite"></p>
-
-                <span class="field-label" data-i18n="guestsLabel"></span>
-                <div class="stepper" role="group" aria-labelledby="guests-label">
-                  <button type="button" id="guest-minus" aria-label="Menos huéspedes">−</button>
-                  <span class="val" id="guest-val" aria-live="polite">2</span>
-                  <button type="button" id="guest-plus" aria-label="Más huéspedes">+</button>
-                </div>
-                <p class="hint" id="stay-hint"></p>
-
-                <a class="cta" id="stay-cta" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
-                  <span data-i18n="stayCta"></span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                </a>
               </div>
             </div>
           </div>
-        </section>
-
-        <!-- Transporte -->
-        <section class="acc-item rise" style="--i:4">
-          <h2 style="margin:0">
+          <div class="acc-item rise" style="--i:4">
             <button type="button" class="acc-head" id="head-transfer" aria-expanded="false" aria-controls="panel-transfer">
               <span class="acc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-5l2-5h11l2 5h3v5"/><path d="M3 16h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M5 11h11"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 16v-5l2-5h11l2 5h3v5"/>
+                  <path d="M3 16h18"/>
+                  <circle cx="7.5" cy="16.5" r="1.8"/>
+                  <circle cx="16.5" cy="16.5" r="1.8"/>
+                  <path d="M5 11h11"/>
+                </svg>
               </span>
               <span class="acc-title" data-i18n="transferTitle"></span>
               <span class="chev" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
               </span>
             </button>
-          </h2>
-          <div class="acc-panel" id="panel-transfer" role="region" aria-labelledby="head-transfer">
-            <div class="acc-inner">
-              <div class="acc-body">
-                <ul class="opt-list" data-options="transfer"></ul>
+            <div class="acc-panel" id="panel-transfer" role="region" aria-labelledby="head-transfer">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  <ul class="opt-list" data-options="transfer"></ul>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
-        <!-- Paseos -->
-        <section class="acc-item rise" style="--i:5">
-          <h2 style="margin:0">
+          <div class="acc-item rise" style="--i:5">
             <button type="button" class="acc-head" id="head-tours" aria-expanded="false" aria-controls="panel-tours">
               <span class="acc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m15.5 8.5-2 5-5 2 2-5z"/>
+                </svg>
               </span>
               <span class="acc-title" data-i18n="toursTitle"></span>
               <span class="chev" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
               </span>
             </button>
-          </h2>
-          <div class="acc-panel" id="panel-tours" role="region" aria-labelledby="head-tours">
-            <div class="acc-inner">
-              <div class="acc-body">
-                <ul class="opt-list" data-options="tours"></ul>
+            <div class="acc-panel" id="panel-tours" role="region" aria-labelledby="head-tours">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  <ul class="opt-list" data-options="tours"></ul>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
-        <!-- Eventos -->
-        <section class="acc-item rise" style="--i:6">
-          <h2 style="margin:0">
+          <div class="acc-item rise" style="--i:6">
             <button type="button" class="acc-head" id="head-events" aria-expanded="false" aria-controls="panel-events">
               <span class="acc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-6 7z"/><path d="M12 10v8"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12l-6 7z"/>
+                  <path d="M12 10v8"/>
+                  <path d="M8 21h8"/>
+                  <path d="M12 18v3"/>
+                </svg>
               </span>
               <span class="acc-title" data-i18n="eventsTitle"></span>
               <span class="chev" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
               </span>
             </button>
-          </h2>
-          <div class="acc-panel" id="panel-events" role="region" aria-labelledby="head-events">
-            <div class="acc-inner">
-              <div class="acc-body">
-                <ul class="opt-list" data-options="events"></ul>
+            <div class="acc-panel" id="panel-events" role="region" aria-labelledby="head-events">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  <ul class="opt-list" data-options="events"></ul>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
+        </div>
       </div>
-    </main>
-
-    <footer class="site rise" style="--i:7">
-      <div class="foot-line">
-        <span>Aura Búzios</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span data-i18n="footerLoc"></span>
-        <span class="sep" aria-hidden="true">·</span>
-        <a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer">+55 22 98814-6797</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <span id="year"></span>
-      </div>
-    </footer>
-
-  </div>
-
+    </section>
+  </main>
+  <footer class="closing rise" style="--i:7">
+    <div class="wrap">
+      <footer class="site">
+        <div class="foot-line">
+          <span>Aura Búzios</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span data-i18n="footerLoc"></span>
+          <span class="sep" aria-hidden="true">·</span>
+          <a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +55 22 98814-6797">+55 22 98814-6797</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="year"></span>
+        </div>
+      </footer>
+    </div>
+  </footer>
   <script>
-    /* ============ CONFIG ============ */
-    const WA_NUMBER = "5522988146797"; // +55 22 98814-6797
+    const WA_NUMBER = "5522988146797";
     const waBase = "https://wa.me/" + WA_NUMBER;
-
-    /* ============ i18n ============ */
     const i18n = {
       es: {
         langAttr: "es",
@@ -569,7 +779,6 @@
         nightsMany: "{n} noches",
         footerLoc: "Armação dos Búzios, RJ",
         footerMsg: "¡Hola! Llegué por la web de Aura Búzios. Quería consultar.",
-        // WhatsApp messages (templates)
         msgStay: "¡Hola! Llegué por la web de Aura Búzios. Quiero consultar hospedaje: cuarto {room}, del {in} al {out}, {guests} {guestWord}.",
         msgOption: "¡Hola! Llegué por la web de Aura Búzios. Quiero saber más sobre: {option}.",
         roomPrivateMsg: "privado",
@@ -705,16 +914,11 @@
         langLabel: "Idioma / Language"
       }
     };
-
     const $ = (s, c) => (c || document).querySelector(s);
     const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
-
     const saved = (() => { try { return localStorage.getItem("aura-lang"); } catch (e) { return null; } })();
-    let lang = (saved && i18n[saved]) ? saved : "es"; // Spanish always first, per brief
-
-    /* ============ State ============ */
+    let lang = (saved && i18n[saved]) ? saved : "es";
     const state = { room: null, guests: 2 };
-
     const els = {
       roomPrivate: $("#room-private"),
       roomShared: $("#room-shared"),
@@ -727,9 +931,7 @@
       guestMinus: $("#guest-minus"),
       guestPlus: $("#guest-plus")
     };
-
     const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
-
     function waLink(message) {
       return waBase + "?text=" + encodeURIComponent(message);
     }
@@ -764,8 +966,6 @@
       if (ms <= 0) return null;
       return Math.round(ms / 86400000);
     }
-
-    /* ============ Stay form logic ============ */
     function refreshStay() {
       const t = i18n[lang];
       els.roomPrivate.textContent = t.roomPrivate;
@@ -777,15 +977,12 @@
       els.guestPlus.disabled = state.guests >= 10;
       els.guestMinus.setAttribute("aria-label", t.stepperMinus);
       els.guestPlus.setAttribute("aria-label", t.stepperPlus);
-
       const n = nightsBetween();
       els.nights.textContent = n == null ? "" : (n === 1 ? t.nightsOne : fill(t.nightsMany, { n: String(n) }));
-
       const ready = !!state.room && !!els.dateIn.value && !!els.dateOut.value && n != null;
       els.stayCta.setAttribute("aria-disabled", String(!ready));
       if (ready) els.stayCta.removeAttribute("tabindex"); else els.stayCta.setAttribute("tabindex", "-1");
       els.stayHint.textContent = ready ? "" : t.stayHint;
-
       if (ready) {
         const roomWord = state.room === "private" ? t.roomPrivateMsg : t.roomSharedMsg;
         const guestWord = state.guests === 1 ? t.guestWord1 : t.guestsWord;
@@ -801,12 +998,10 @@
         els.stayCta.href = "#";
       }
     }
-
     els.roomPrivate.addEventListener("click", () => { state.room = "private"; refreshStay(); });
     els.roomShared.addEventListener("click", () => { state.room = "shared"; refreshStay(); });
     els.guestMinus.addEventListener("click", () => { if (state.guests > 1) { state.guests--; refreshStay(); } });
     els.guestPlus.addEventListener("click", () => { if (state.guests < 10) { state.guests++; refreshStay(); } });
-
     els.dateIn.addEventListener("change", () => {
       const v = els.dateIn.value;
       els.dateOut.min = v || todayISO();
@@ -821,13 +1016,10 @@
     els.stayCta.addEventListener("click", (e) => {
       if (els.stayCta.getAttribute("aria-disabled") === "true") e.preventDefault();
     });
-
-    /* ============ Accordion ============ */
     $$(".acc-head").forEach((head) => {
       head.addEventListener("click", () => {
         const panel = document.getElementById(head.getAttribute("aria-controls"));
         const willOpen = head.getAttribute("aria-expanded") !== "true";
-        // Close the others (one open at a time keeps the mobile page short)
         $$(".acc-head").forEach((h) => {
           h.setAttribute("aria-expanded", "false");
           document.getElementById(h.getAttribute("aria-controls")).classList.remove("open");
@@ -836,15 +1028,11 @@
         if (willOpen) {
           head.setAttribute("aria-expanded", "true");
           panel.hidden = false;
-          // next frame so the grid transition runs from 0fr
           requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("open")));
         }
       });
     });
-    // Initially-open panel (Hospedaje) is visible; others start hidden for a clean closed state
     $$(".acc-panel").forEach((p) => { if (!p.classList.contains("open")) p.hidden = true; });
-
-    /* ============ Options (transfer / tours / events) ============ */
     function buildOptions() {
       const t = i18n[lang];
       $$("[data-options]").forEach((ul) => {
@@ -869,8 +1057,6 @@
         });
       });
     }
-
-    /* ============ Apply language ============ */
     function applyLang(next) {
       lang = i18n[next] ? next : "es";
       const t = i18n[lang];
@@ -893,7 +1079,6 @@
       buildOptions();
       refreshStay();
     }
-
     $$(".lang button").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.getAttribute("data-lang");
@@ -901,8 +1086,6 @@
         applyLang(next);
       });
     });
-
-    /* ============ Init ============ */
     els.dateIn.min = todayISO();
     els.dateOut.min = todayISO();
     $("#year").textContent = String(new Date().getFullYear());
