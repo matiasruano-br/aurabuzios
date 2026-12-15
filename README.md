@@ -113,3 +113,5 @@ No exponer el panel en producción sin autenticación si luego se conecta a un b
 ## Licencia/contenido
 
 Contenido editorial e imágenes de ejemplo incluidos para desarrollo. Reemplazar imágenes y textos provisorios antes de cualquier uso comercial definitivo.
+
+Publicación automática desde la rama `main` (GitHub Pages — Deploy from a branch).
