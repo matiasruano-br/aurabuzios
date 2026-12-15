@@ -1,0 +1,26 @@
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Configuración local de herramientas
+.claude/
+.vscode/
+.idea/
+
+# Dependencias y artefactos de build (no hay build hoy, pero se previenen)
+node_modules/
+dist/
+build/
+.cache/
+
+# Entornos y secretos
+.env
+.env.*
+*.local
+*.log
+
+# Publicaciones locales exportadas desde /admin
+*-publicacion.json

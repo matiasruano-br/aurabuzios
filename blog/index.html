@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blog — Aura Búzios</title>
+  <meta name="description" content="Historias, guías y secretos de Búzios: playas, paseos, gastronomía y vida local, por Aura Búzios.">
+  <meta name="theme-color" content="#F6F3ED">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Aura Búzios">
+  <meta property="og:description" content="Historias y guías de Armação dos Búzios, RJ — por Aura Búzios.">
+  <meta property="og:locale" content="es">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E4A3F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F6F3ED'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F6F3ED;
+      --ink:#1A1A18;
+      --muted:#6B675F;
+      --line:rgba(26,26,24,.12);
+      --line-strong:rgba(26,26,24,.22);
+      --accent:#2E4A3F;
+      --accent-ink:#FFFFFF;
+      --soft:#EDE8DE;
+      --radius:12px;
+      --font-display:"Cormorant Garamond",Georgia,serif;
+      --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(120% 60% at 50% -10%, rgba(46,74,63,.07), transparent 60%),
+        var(--bg);
+      color:var(--ink);
+      font-family:var(--font-body);
+      font-size:16px;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.035;
+      background-image:radial-gradient(rgba(26,26,24,.55) 1px, transparent 1px);
+      background-size:4px 4px;
+      mix-blend-mode:multiply;
+    }
+    .wrap{
+      width:100%;
+      max-width:520px;
+      margin:0 auto;
+      padding:0 20px 40px;
+      position:relative;
+    }
+
+    /* ---------- Header (same as index) ---------- */
+    header.site{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      padding:22px 0 18px;
+      border-bottom:1px solid var(--line);
+    }
+    .brand{line-height:1; text-decoration:none; color:inherit}
+    .brand .wordmark{
+      font-family:var(--font-display);
+      font-size:34px;
+      font-weight:600;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .brand .sub{
+      margin-top:4px;
+      font-size:10px;
+      letter-spacing:.42em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:500;
+    }
+    .lang{
+      display:flex; align-items:center; gap:2px;
+      border:1px solid var(--line-strong);
+      border-radius:999px; padding:3px;
+      background:rgba(255,255,255,.35);
+      flex:0 0 auto; margin-top:2px;
+    }
+    .lang button{
+      appearance:none; border:0; background:transparent; color:var(--muted);
+      font-family:var(--font-body); font-size:12px; font-weight:600; letter-spacing:.08em;
+      min-height:44px; min-width:48px; padding:0 12px; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
+    }
+    .lang button:hover{color:var(--ink)}
+    .lang button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+    button:focus-visible, a:focus-visible, input:focus-visible{
+      outline:2px solid var(--accent); outline-offset:2px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{padding:38px 0 26px}
+    .hero h1{
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:clamp(42px,12vw,58px);
+      line-height:1.02;
+      margin:0 0 12px;
+      letter-spacing:.01em;
+    }
+    .hero h1 em{font-style:italic}
+    .hero .lede{margin:0; font-size:16px; color:#33322E; max-width:42ch}
+    .hero .loc{
+      margin:12px 0 0;
+      font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--muted); font-weight:500;
+    }
+    .hero .rule{width:36px; height:1px; background:var(--accent); margin:22px 0 0}
+
+    /* ---------- Post grid ---------- */
+    .posts{
+      display:flex; flex-direction:column;
+      border-top:1px solid var(--line);
+      margin:0; padding:0; list-style:none;
+    }
+    .post{border-bottom:1px solid var(--line)}
+    .post a{
+      display:block;
+      text-decoration:none; color:inherit;
+      padding:22px 0 24px;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .post figure{
+      margin:0 0 16px;
+      aspect-ratio:16 / 9;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:var(--soft);
+      border:1px solid var(--line);
+    }
+    .post img{
+      width:100%; height:100%; display:block;
+      object-fit:cover;
+      transition:transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .post a:hover img{transform:scale(1.03)}
+    .post .meta{
+      display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+      margin:0 0 8px;
+      font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--muted); font-weight:600;
+    }
+    .post .meta .cat{color:var(--accent)}
+    .post h2{
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:30px;
+      line-height:1.12;
+      margin:0 0 8px;
+      letter-spacing:.005em;
+      transition:color .18s ease;
+    }
+    .post a:hover h2{color:var(--accent)}
+    .post .excerpt{
+      margin:0; font-size:15px; color:#4A4741; line-height:1.55;
+      max-width:52ch;
+    }
+    .post .read{
+      display:inline-flex; align-items:center; gap:8px;
+      margin-top:14px;
+      font-size:13px; font-weight:600; letter-spacing:.04em;
+      color:var(--accent);
+    }
+    .post .read svg{width:16px; height:16px; transition:transform .2s ease}
+    .post a:hover .read svg{transform:translateX(3px)}
+
+    /* ---------- Empty / loading note ---------- */
+    .more{
+      margin-top:26px;
+      padding:18px 20px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.4);
+      font-size:14px; color:var(--muted); line-height:1.6;
+    }
+    .more strong{color:var(--ink)}
+
+    /* ---------- Footer (same as index) ---------- */
+    footer.site{
+      margin-top:34px; padding-top:18px;
+      border-top:1px solid var(--line);
+      display:flex; flex-direction:column; gap:6px;
+      font-size:13px; color:var(--muted);
+    }
+    footer.site a{color:var(--accent); font-weight:600; text-decoration:none}
+    footer.site a:hover{text-decoration:underline; text-underline-offset:3px}
+    .foot-line{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline}
+    .foot-line .sep{opacity:.5}
+
+    @keyframes rise{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+    .rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 55ms)}
+
+    @media (max-width:380px){
+      .wrap{padding-left:16px; padding-right:16px}
+      .brand .wordmark{font-size:29px}
+      .lang button{min-width:44px; padding:0 10px}
+      .post h2{font-size:27px}
+    }
+    @media (min-width:768px){
+      .wrap{max-width:560px; padding-left:28px; padding-right:28px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+      .rise{animation:none}
+      .post img{transition:none}
+    }
+  </style>
+  <link rel="canonical" href="https://TU-DOMINIO.example/blog/">
+  <meta property="og:url" content="https://TU-DOMINIO.example/blog/">
+  <meta property="og:image" content="https://TU-DOMINIO.example/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="site rise" style="--i:0">
+      <a class="brand" href="../" aria-label="Aura Búzios — inicio">
+        <div class="wordmark">Aura</div>
+        <div class="sub">Búzios</div>
+      </a>
+      <nav class="lang" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero rise" style="--i:1" aria-labelledby="blog-title">
+        <h1 id="blog-title" data-i18n="heroTitle"></h1>
+        <p class="lede" data-i18n="heroLede"></p>
+        <p class="loc" data-i18n="heroLoc"></p>
+        <div class="rule" aria-hidden="true"></div>
+      </section>
+
+      <!--
+        POSTS — EDITAR ACÁ
+        Cada tarjeta enlaza a su directorio. Los textos viven en el objeto
+        i18n de esta página; el contenido completo de cada artículo está en
+        blog/assets/articulo.js (POSTS). Las imágenes usan Unsplash de
+        ejemplo: reemplazar por fotos propias al publicar.
+      -->
+      <ul class="posts" id="posts">
+
+        <li class="post rise" style="--i:2">
+          <a href="geriba-al-amanecer/" aria-label="Leer: Geribá al amanecer">
+            <figure>
+              <!-- Reemplazar src por la foto real del post -->
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Playa de arena blanca y mar turquesa al amanecer" width="1200" height="675" loading="eager">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="playas">Playas</span><span data-i18n-date="2026-12-10"></span></p>
+            <h2 data-post="0"></h2>
+            <p class="excerpt" data-post-excerpt="0"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+        <li class="post rise" style="--i:3">
+          <a href="arraial-do-cabo-en-un-dia/" aria-label="Leer: Arraial do Cabo en un día">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80" alt="Mar cristalino entre acantilados verdes" width="1200" height="675" loading="lazy">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="paseos">Paseos</span><span data-i18n-date="2026-12-03"></span></p>
+            <h2 data-post="1"></h2>
+            <p class="excerpt" data-post-excerpt="1"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+        <li class="post rise" style="--i:4">
+          <a href="donde-comer-en-la-orla-bardot/" aria-label="Leer: Dónde comer en la Orla Bardot">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" alt="Mesa puesta al atardecer frente al mar" width="1200" height="675" loading="lazy">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="gastronomia">Gastronomía</span><span data-i18n-date="2026-11-24"></span></p>
+            <h2 data-post="2"></h2>
+            <p class="excerpt" data-post-excerpt="2"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+        <li class="post rise" style="--i:5">
+          <a href="el-buggy-perfecto/" aria-label="Leer: El buggy perfecto, ruta por ruta">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80" alt="Camino costero al atardecer con palmeras" width="1200" height="675" loading="lazy">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="paseos">Paseos</span><span data-i18n-date="2026-11-17"></span></p>
+            <h2 data-post="3"></h2>
+            <p class="excerpt" data-post-excerpt="3"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+        <li class="post rise" style="--i:6">
+          <a href="brigitte-bardot-y-la-buzios-secreta/" aria-label="Leer: Brigitte Bardot y la Búzios secreta">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=80" alt="Calle empedrada junto al mar al atardecer" width="1200" height="675" loading="lazy">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="historias">Historias</span><span data-i18n-date="2026-11-08"></span></p>
+            <h2 data-post="4"></h2>
+            <p class="excerpt" data-post-excerpt="4"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+        <li class="post rise" style="--i:7">
+          <a href="atardecer-en-porto-da-barra/" aria-label="Leer: Atardecer en Porto da Barra, sin prisa">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=80" alt="Atardecer dorado sobre el agua con botes" width="1200" height="675" loading="lazy">
+            </figure>
+            <p class="meta"><span class="cat" data-i18n-cat="playas">Playas</span><span data-i18n-date="2026-10-29"></span></p>
+            <h2 data-post="5"></h2>
+            <p class="excerpt" data-post-excerpt="5"></p>
+            <span class="read"><span data-i18n="readMore">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>
+
+      </ul>
+
+      <p class="more rise" style="--i:8" data-i18n="moreNote"></p>
+    </main>
+
+    <footer class="site rise" style="--i:9">
+      <div class="foot-line">
+        <span>Aura Búzios</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-i18n="footerLoc"></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer">+55 22 98814-6797</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="year"></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ============ CONFIG ============ */
+    const WA_NUMBER = "5522988146797"; // +55 22 98814-6797
+    const waBase = "https://wa.me/" + WA_NUMBER;
+
+    /* ============ i18n ============ */
+    const i18n = {
+      es: {
+        langAttr: "es",
+        title: "Blog — Aura Búzios",
+        metaDesc: "Historias, guías y secretos de Búzios: playas, paseos, gastronomía y vida local, por Aura Búzios.",
+        ogLocale: "es",
+        heroTitle: "Diario de <em>Búzios</em>",
+        heroLede: "Historias, guías y secretos de la península — playas, paseos, gastronomía y vida local.",
+        heroLoc: "Armação dos Búzios, RJ · Brasil",
+        readMore: "Leer",
+        footerLoc: "Armação dos Búzios, RJ",
+        footerMsg: "¡Hola! Llegué por la web de Aura Búzios. Quería consultar.",
+        moreNote: "<strong>Nuevas historias pronto.</strong> Mientras tanto, si querés planear tu visita, escribinos por WhatsApp.",
+        cats: { playas: "Playas", paseos: "Paseos", gastronomia: "Gastronomía", historias: "Historias" },
+        posts: [
+          { title: "Geribá al amanecer: la playa, antes que nadie", excerpt: "Cuando la península todavía bosteza, Geribá se entrega en silencio: arena limpia, mar de vidrio y el mejor café del día mirando el agua." },
+          { title: "Arraial do Cabo en un día: el Caribe está en Brasil", excerpt: "Arena blanca, agua turquesa y un trayecto corto desde Búzios. Nuestra ruta favorita para un full day sin apuros, con paradas y consejos locales." },
+          { title: "Dónde comer en la Orla Bardot sin equivocarte", excerpt: "Frutos de mar recién pescados, mesas frente al muelle y ese farol de fondo. Seis lugares que recomendamos a quienes nos visitan, de clásicos a escondidos." },
+          { title: "El buggy perfecto: la ruta que hacemos con amigos", excerpt: "Mirantes, playas escondidas y paradas para mojarse los pies. El recorrido completo, con tiempos reales y qué llevar para disfrutarlo en serio." },
+          { title: "Brigitte Bardot y la Búzios secreta", excerpt: "En 1964 una actriz francesa puso a Búzios en el mapa del mundo. Historias de esa temporada, fotos antiguas y rincones que todavía guardan su espíritu." },
+          { title: "Atardecer en Porto da Barra, sin prisa", excerpt: "El sol cae sobre la bahía mientras los pescadores vuelven. Llevá algo rico, sentate en el muelle y mirá cómo Búzios se pone dorada." }
+        ]
+      },
+      pt: {
+        langAttr: "pt-BR",
+        title: "Blog — Aura Búzios",
+        metaDesc: "Histórias, guias e segredos de Búzios: praias, passeios, gastronomia e vida local, pela Aura Búzios.",
+        ogLocale: "pt_BR",
+        heroTitle: "Diário de <em>Búzios</em>",
+        heroLede: "Histórias, guias e segredos da península — praias, passeios, gastronomia e vida local.",
+        heroLoc: "Armação dos Búzios, RJ · Brasil",
+        readMore: "Ler",
+        footerLoc: "Armação dos Búzios, RJ",
+        footerMsg: "Olá! Vim pelo site da Aura Búzios. Quero mais informações.",
+        moreNote: "<strong>Novas histórias em breve.</strong> Enquanto isso, se quer planejar sua visita, fale com a gente pelo WhatsApp.",
+        cats: { playas: "Praias", paseos: "Passeios", gastronomia: "Gastronomia", historias: "Histórias" },
+        posts: [
+          { title: "Geribá ao amanhecer: a praia antes de todo mundo", excerpt: "Quando a península ainda boceja, Geribá se entrega em silêncio: areia limpa, mar de vidro e o melhor café do dia olhando para a água." },
+          { title: "Arraial do Cabo em um dia: o Caribe fica no Brasil", excerpt: "Areia branca, água turquesa e um trajeto curto a partir de Búzios. Nosso roteiro favorito para um full day sem pressa, com paradas e dicas locais." },
+          { title: "Onde comer na Orla Bardot sem errar", excerpt: "Frutos do mar recém-pescados, mesas de frente para o píer e aquele lampião ao fundo. Seis lugares que recomendamos a quem nos visita, dos clássicos aos escondidos." },
+          { title: "O buggy perfeito: a rota que fazemos com amigos", excerpt: "Mirantes, praias escondidas e paradas para molhar os pés. O percurso completo, com tempos reais e o que levar para aproveitar de verdade." },
+          { title: "Brigitte Bardot e a Búzios secreta", excerpt: "Em 1964, uma atriz francesa colocou Búzios no mapa do mundo. Histórias daquela temporada, fotos antigas e cantinhos que ainda guardam seu espírito." },
+          { title: "Pôr do sol em Porto da Barra, sem pressa", excerpt: "O sol se põe sobre a baía enquanto os pescadores voltam. Pegue algo gostoso, sente no píer e veja Búzios ficar dourada." }
+        ]
+      },
+      en: {
+        langAttr: "en",
+        title: "Blog — Aura Búzios",
+        metaDesc: "Stories, guides and secrets of Búzios: beaches, tours, food and local life, by Aura Búzios.",
+        ogLocale: "en_US",
+        heroTitle: "<em>Búzios</em> journal",
+        heroLede: "Stories, guides and secrets of the peninsula — beaches, tours, food and local life.",
+        heroLoc: "Armação dos Búzios, RJ · Brazil",
+        readMore: "Read",
+        footerLoc: "Armação dos Búzios, RJ",
+        footerMsg: "Hello! I found Aura Búzios on your website. I'd like more information.",
+        moreNote: "<strong>New stories coming soon.</strong> In the meantime, if you'd like to plan your visit, message us on WhatsApp.",
+        cats: { playas: "Beaches", paseos: "Tours", gastronomia: "Food", historias: "Stories" },
+        posts: [
+          { title: "Geribá at sunrise: the beach before anyone else", excerpt: "When the peninsula is still yawning, Geribá gives itself over in silence: clean sand, glassy water and the best coffee of the day facing the sea." },
+          { title: "Arraial do Cabo in a day: the Caribbean is in Brazil", excerpt: "White sand, turquoise water and a short ride from Búzios. Our favorite full-day route, unhurried, with stops and local tips." },
+          { title: "Where to eat on Orla Bardot without getting it wrong", excerpt: "Fresh seafood, tables facing the pier and lantern light. Six places we recommend to our guests, from classics to hidden gems." },
+          { title: "The perfect buggy route, stop by stop", excerpt: "Viewpoints, hidden beaches and paddling stops. The full route with real timings and what to pack to really enjoy it." },
+          { title: "Brigitte Bardot and the secret Búzios", excerpt: "In 1964 a French actress put Búzios on the world map. Stories from that season, old photos and corners that still keep her spirit." },
+          { title: "Sunset at Porto da Barra, no rush", excerpt: "The sun drops over the bay as the fishermen come in. Bring something tasty, sit on the pier and watch Búzios turn golden." }
+        ]
+      }
+    };
+
+    const $ = (s, c) => (c || document).querySelector(s);
+    const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+
+    const saved = (() => { try { return localStorage.getItem("aura-lang"); } catch (e) { return null; } })();
+    let lang = (saved && i18n[saved]) ? saved : "es";
+
+    function waLink(message) { return waBase + "?text=" + encodeURIComponent(message); }
+
+    function formatDate(iso) {
+      const parts = iso.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return iso;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const locale = lang === "en" ? "en-GB" : (lang === "pt" ? "pt-BR" : "es-ES");
+      try {
+        return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(d);
+      } catch (e) { return iso; }
+    }
+
+    function applyLang(next) {
+      lang = i18n[next] ? next : "es";
+      const t = i18n[lang];
+      document.documentElement.lang = t.langAttr;
+      document.title = t.title;
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", t.metaDesc);
+      const og = document.querySelector('meta[property="og:locale"]');
+      if (og) og.setAttribute("content", t.ogLocale);
+      $$("[data-i18n]").forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        if (t[key] != null) node.innerHTML = t[key];
+      });
+      $$("[data-i18n-cat]").forEach((node) => {
+        const key = node.getAttribute("data-i18n-cat");
+        if (t.cats && t.cats[key]) node.textContent = t.cats[key];
+      });
+      $$("[data-i18n-date]").forEach((node) => {
+        node.textContent = formatDate(node.getAttribute("data-i18n-date"));
+      });
+      const nav = $(".lang");
+      if (nav) nav.setAttribute("aria-label", "Idioma / Language");
+      $$(".lang button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+      $$("[data-post]").forEach((node) => {
+        const i = Number(node.getAttribute("data-post"));
+        if (t.posts[i]) node.textContent = t.posts[i].title;
+      });
+      $$("[data-post-excerpt]").forEach((node) => {
+        const i = Number(node.getAttribute("data-post-excerpt"));
+        if (t.posts[i]) node.textContent = t.posts[i].excerpt;
+      });
+      // keep aria-labels on the cards in sync with the translated titles
+      $$(".post a").forEach((a) => {
+        const h = a.querySelector("h2");
+        if (h) a.setAttribute("aria-label", h.textContent);
+      });
+      $("#foot-wa").href = waLink(t.footerMsg);
+    }
+
+    $$(".lang button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-lang");
+        try { localStorage.setItem("aura-lang", next); } catch (e) {}
+        applyLang(next);
+      });
+    });
+
+    function renderAdminPosts() {
+      const list = document.querySelector("#posts");
+      if (!list) return;
+      $$(".admin-post", list).forEach((node) => node.remove());
+      let published = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem("aura-admin-posts-v1") || "[]");
+        published = Array.isArray(raw) ? raw.filter((p) => p && p.status === "published" && !p.seed) : [];
+      } catch (e) {}
+      const readLabel = { es: "Leer", pt: "Ler", en: "Read" }[lang];
+      published.forEach((post) => {
+        const t = post[lang] || post.es;
+        const li = document.createElement("li");
+        li.className = "post admin-post";
+        const a = document.createElement("a");
+        a.href = post.slug + "/";
+        a.setAttribute("aria-label", t.title);
+        const figure = document.createElement("figure");
+        if (post.img) {
+          const img = document.createElement("img");
+          img.src = post.img;
+          img.alt = post.imgAlt?.[lang] || "";
+          img.width = 1200; img.height = 675; img.loading = "lazy";
+          figure.appendChild(img);
+        }
+        const meta = document.createElement("p"); meta.className = "meta";
+        const cat = document.createElement("span"); cat.className = "cat";
+        cat.textContent = i18n[lang].cats[post.cat] || post.cat;
+        const date = document.createElement("span"); date.textContent = formatDate(post.date || "");
+        meta.append(cat, date);
+        const heading = document.createElement("h2"); heading.textContent = t.title;
+        const excerpt = document.createElement("p"); excerpt.className = "excerpt"; excerpt.textContent = t.lede || "";
+        const read = document.createElement("span"); read.className = "read";
+        const readText = document.createElement("span"); readText.textContent = readLabel;
+        const arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+        read.append(readText, arrow);
+        a.append(figure, meta, heading, excerpt, read);
+        li.appendChild(a);
+        list.prepend(li);
+      });
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "aura-admin-posts-v1") renderAdminPosts();
+    });
+
+    $("#year").textContent = String(new Date().getFullYear());
+    applyLang(lang);
+    renderAdminPosts();
+  </script>
+</body>
+</html>

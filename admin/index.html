@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administración — Aura Búzios</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel editorial de Aura Búzios para crear y publicar posts del blog.">
+  <meta name="theme-color" content="#F6F3ED">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E4A3F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F6F3ED'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F6F3ED;
+      --ink:#1A1A18;
+      --muted:#6B675F;
+      --line:rgba(26,26,24,.12);
+      --line-strong:rgba(26,26,24,.24);
+      --accent:#2E4A3F;
+      --accent-ink:#FFFFFF;
+      --soft:#EDE8DE;
+      --danger:#9A3B2E;
+      --radius:14px;
+      --font-display:"Cormorant Garamond",Georgia,serif;
+      --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      background:radial-gradient(120% 60% at 50% -10%, rgba(46,74,63,.07), transparent 60%), var(--bg);
+      color:var(--ink);
+      font-family:var(--font-body);
+      font-size:16px;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.035;
+      background-image:radial-gradient(rgba(26,26,24,.55) 1px, transparent 1px);
+      background-size:4px 4px; mix-blend-mode:multiply;
+    }
+    a{color:var(--accent)}
+    button,input,select,textarea{font:inherit}
+    :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+    .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 20px 56px; position:relative}
+    header.site{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      padding:22px 0 18px; border-bottom:1px solid var(--line);
+    }
+    .brand{line-height:1; text-decoration:none; color:inherit}
+    .brand .wordmark{font-family:var(--font-display); font-size:34px; font-weight:600; letter-spacing:.14em; text-transform:uppercase}
+    .brand .sub{margin-top:4px; font-size:10px; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); font-weight:500}
+    .head-links{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .head-links a{
+      min-height:44px; display:inline-flex; align-items:center; padding:10px 14px;
+      border:1px solid var(--line-strong); border-radius:999px; text-decoration:none;
+      font-size:13px; font-weight:600; color:var(--ink); background:rgba(255,255,255,.4);
+    }
+    .head-links a:hover{border-color:var(--accent); color:var(--accent)}
+
+    .hero{padding:38px 0 26px}
+    .hero h1{font-family:var(--font-display); font-weight:500; font-size:clamp(42px,8vw,62px); line-height:1.02; margin:0 0 12px}
+    .hero h1 em{font-style:italic}
+    .hero p{margin:0; max-width:64ch; color:#3E3B35; font-size:17px; line-height:1.6}
+    .hero .rule{width:36px; height:1px; background:var(--accent); margin:22px 0 0}
+
+    .notice{
+      padding:16px 18px; border:1px solid var(--line-strong); border-radius:var(--radius);
+      background:rgba(255,255,255,.45); font-size:14px; line-height:1.6; color:#3E3B35;
+      margin:0 0 22px;
+    }
+    .notice strong{color:var(--accent)}
+
+    .layout{display:grid; gap:22px}
+    .panel{
+      border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.38);
+      padding:22px;
+    }
+    .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px}
+    .step{
+      width:34px; height:34px; border-radius:50%; flex:0 0 auto;
+      display:inline-flex; align-items:center; justify-content:center;
+      background:var(--accent); color:#fff; font-weight:700; font-size:14px;
+    }
+    .panel h2{font-family:var(--font-display); font-size:30px; line-height:1.05; margin:0}
+    .panel .hint{margin:6px 0 0; color:var(--muted); font-size:14px; line-height:1.55}
+    .grid2{display:grid; grid-template-columns:1fr; gap:14px}
+    label.field{display:block; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 7px}
+    label.field:first-child{margin-top:0}
+    input[type="text"], input[type="password"], input[type="url"], input[type="date"], select, textarea{
+      width:100%; min-height:50px; padding:12px 13px;
+      border:1px solid var(--line-strong); border-radius:12px;
+      background:rgba(255,255,255,.72); color:var(--ink); font-size:15px;
+    }
+    textarea{min-height:92px; line-height:1.6; resize:vertical}
+    input[type="file"]{
+      width:100%; min-height:52px; padding:12px; border:1px dashed var(--line-strong);
+      border-radius:12px; background:rgba(255,255,255,.5); color:var(--ink); font-size:14px;
+    }
+    .theme-row{display:grid; grid-template-columns:1fr; gap:10px}
+    .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .spacer{flex:1}
+    .button{
+      appearance:none; border:1px solid var(--accent); border-radius:12px;
+      min-height:50px; padding:12px 18px; cursor:pointer;
+      background:var(--accent); color:#fff; font-weight:700; font-size:15px;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      transition:opacity .18s ease, transform .12s ease, background .18s ease;
+    }
+    .button:hover{opacity:.92}
+    .button:active{transform:scale(.985)}
+    .button.secondary{background:transparent; color:var(--accent)}
+    .button.secondary:hover{background:rgba(46,74,63,.08)}
+    .button:disabled{opacity:.45; cursor:not-allowed}
+    .button.danger{background:transparent; border-color:var(--danger); color:var(--danger)}
+    .button.danger:hover{background:rgba(154,59,46,.08)}
+    .status{font-size:14px; line-height:1.55; color:var(--muted); min-height:1.4em}
+    .status.error{color:var(--danger); font-weight:600}
+    .status.success{color:var(--accent); font-weight:600}
+    .small{font-size:13px; color:var(--muted); line-height:1.6}
+    .mono{font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:12.5px; word-break:break-word}
+    details{margin-top:14px}
+    summary{cursor:pointer; font-weight:600; color:var(--accent); font-size:14px}
+
+    .post-list{display:flex; flex-direction:column; gap:10px}
+    .post-row{
+      display:grid; grid-template-columns:76px 1fr auto; gap:14px; align-items:center;
+      padding:12px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.45);
+    }
+    .post-row img{width:76px; height:54px; object-fit:cover; border-radius:9px; border:1px solid var(--line); background:var(--soft)}
+    .post-row h3{font-family:var(--font-display); font-size:21px; line-height:1.1; margin:0 0 4px}
+    .post-row p{margin:0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+    .badge{
+      display:inline-flex; align-items:center; min-height:28px; padding:5px 9px; border-radius:999px;
+      font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    }
+    .badge.draft{background:var(--soft); color:#625D54}
+    .badge.published{background:var(--accent); color:#fff}
+
+    .editor-card{
+      display:none; margin-top:18px; border:1px solid var(--line-strong); border-radius:18px;
+      background:rgba(246,243,237,.72); padding:20px;
+    }
+    .editor-card.open{display:block}
+    .editor-card h3{font-family:var(--font-display); font-size:28px; line-height:1.08; margin:0 0 6px}
+    .lang-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:18px 0 4px}
+    .lang-tabs button{
+      min-width:48px; min-height:44px; padding:9px 13px; border-radius:999px; cursor:pointer;
+      border:1px solid var(--line-strong); background:rgba(255,255,255,.5); color:var(--muted);
+      font-weight:700; font-size:12px; letter-spacing:.08em;
+    }
+    .lang-tabs button[aria-pressed="true"]{background:var(--accent); color:#fff; border-color:var(--accent)}
+    .preview{
+      margin-top:16px; padding:18px; border:1px solid var(--line); border-radius:14px;
+      background:#fff8; line-height:1.65; color:#292824;
+    }
+    .preview h4{font-family:var(--font-display); font-size:25px; line-height:1.12; margin:20px 0 8px}
+    .preview p{margin:0 0 14px}
+    .preview img{width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; border:1px solid var(--line)}
+    .image-grid{display:grid; grid-template-columns:1fr; gap:14px}
+    .image-card{border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(255,255,255,.45)}
+    .image-card h4{margin:0 0 10px; font-size:14px}
+    .thumb{margin-top:12px; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:11px; border:1px solid var(--line); background:var(--soft); display:block}
+    footer.site{margin-top:34px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
+    @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+    .rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 55ms)}
+    @media (min-width:760px){
+      .grid2{grid-template-columns:1fr 1fr}
+      .theme-row{grid-template-columns:minmax(0,1fr) 220px auto; align-items:end}
+      .layout{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr); align-items:start}
+      .layout .span2{grid-column:1 / -1}
+      .image-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:600px){
+      .wrap{padding-left:16px; padding-right:16px}
+      .panel{padding:18px}
+      .post-row{grid-template-columns:64px 1fr}
+      .post-row .row-actions{grid-column:1 / -1}
+      .brand .wordmark{font-size:29px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+      .rise{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site rise" style="--i:0">
+      <a class="brand" href="../" aria-label="Aura Búzios — inicio">
+        <div class="wordmark">Aura</div><div class="sub">Búzios</div>
+      </a>
+      <nav class="head-links" aria-label="Navegación del panel">
+        <a href="../blog/">Ver blog</a>
+        <a href="../">Ver sitio</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero rise" style="--i:1">
+        <h1>Panel <em>editorial</em></h1>
+        <p>Escribí un tema, pedile a OpenRouter un borrador trilingüe, agregá las imágenes y aprobalo para publicarlo. Sin credenciales por ahora.</p>
+        <div class="rule" aria-hidden="true"></div>
+      </section>
+
+      <p class="notice rise" style="--i:2">
+        <strong>Alcance actual:</strong> este sitio es estático y no tiene backend. Los borradores y publicaciones
+        aprobadas se guardan en este navegador (<span class="mono">localStorage</span>) y se muestran en el blog local.
+        La clave de OpenRouter no se guarda. Para publicar en internet para todos los visitantes, después hay que
+        reemplazar esa publicación local por el backend/hosting que elijas.
+      </p>
+
+      <div class="layout">
+        <section class="panel rise" style="--i:3" aria-labelledby="create-title">
+          <div class="panel-head">
+            <span class="step" aria-hidden="true">1</span>
+            <div>
+              <h2 id="create-title">Crear con OpenRouter</h2>
+              <p class="hint">El modelo devuelve título, bajada, categoría, epígrafe, tiempo de lectura y cuerpo en ES, PT y EN.</p>
+            </div>
+          </div>
+
+          <label class="field" for="api-key">Clave de OpenRouter</label>
+          <input id="api-key" type="password" autocomplete="off" placeholder="sk-or-v1-…">
+          <p class="small">Se usa solo para esta generación. No se guarda en el navegador ni se envía a otro servicio que no sea OpenRouter.</p>
+
+          <label class="field" for="model">Modelo</label>
+          <select id="model">
+            <option value="openai/gpt-4o-mini" selected>OpenAI · GPT-4o mini</option>
+            <option value="anthropic/claude-3.5-sonnet">Anthropic · Claude 3.5 Sonnet</option>
+            <option value="google/gemini-flash-1.5">Google · Gemini Flash 1.5</option>
+            <option value="meta-llama/llama-3.1-8b-instruct:free">Meta Llama 3.1 8B · Free</option>
+          </select>
+
+          <label class="field" for="topic">Tema del post</label>
+          <div class="theme-row">
+            <textarea id="topic" placeholder="Ej.: una guía tranquila para ver el amanecer en Geribá, con consejos locales y una ruta a pie"></textarea>
+            <div>
+              <label class="field" for="category" style="margin-top:0">Categoría</label>
+              <select id="category">
+                <option value="playas">Playas</option>
+                <option value="paseos">Paseos</option>
+                <option value="gastronomia">Gastronomía</option>
+                <option value="historias">Historias</option>
+              </select>
+            </div>
+            <button class="button" id="generate" type="button">Generar borrador</button>
+          </div>
+
+          <details>
+            <summary>¿Cómo se publica de verdad?</summary>
+            <p class="small">Acá la aprobación guarda el post en este navegador. En producción, ese mismo objeto debe enviarse a tu backend o generarse como archivo del blog y subirse al hosting. El panel ya exporta el JSON del post para ese paso.</p>
+          </details>
+
+          <p class="status" id="create-status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel rise" style="--i:4" aria-labelledby="posts-title">
+          <div class="panel-head">
+            <span class="step" aria-hidden="true">2</span>
+            <div>
+              <h2 id="posts-title">Posts</h2>
+              <p class="hint">Los seis posts actuales aparecen como publicados. Los nuevos se crean como borradores.</p>
+            </div>
+          </div>
+          <div class="post-list" id="post-list"></div>
+          <p class="status" id="list-status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel span2 rise" style="--i:5" aria-labelledby="review-title">
+          <div class="panel-head">
+            <span class="step" aria-hidden="true">3</span>
+            <div>
+              <h2 id="review-title">Revisar, agregar imágenes y publicar</h2>
+              <p class="hint">Editá cualquier texto si hace falta. La imagen principal es obligatoria para publicar.</p>
+            </div>
+          </div>
+
+          <div class="editor-card" id="editor-card">
+            <h3 id="editor-heading">Borrador</h3>
+            <p class="small" id="editor-meta"></p>
+
+            <div class="grid2">
+              <div>
+                <label class="field" for="f-slug">Slug (URL)</label>
+                <input id="f-slug" type="text" autocomplete="off">
+              </div>
+              <div>
+                <label class="field" for="f-category">Categoría</label>
+                <select id="f-category">
+                  <option value="playas">Playas</option>
+                  <option value="paseos">Paseos</option>
+                  <option value="gastronomia">Gastronomía</option>
+                  <option value="historias">Historias</option>
+                </select>
+              </div>
+              <div>
+                <label class="field" for="f-date">Fecha</label>
+                <input id="f-date" type="date">
+              </div>
+              <div>
+                <label class="field" for="f-read">Lectura (min)</label>
+                <input id="f-read" type="number" min="1" max="20" step="1">
+              </div>
+            </div>
+
+            <div class="lang-tabs" role="group" aria-label="Idioma del borrador">
+              <button type="button" data-editor-lang="es" aria-pressed="true">ES</button>
+              <button type="button" data-editor-lang="pt" aria-pressed="false">PT</button>
+              <button type="button" data-editor-lang="en" aria-pressed="false">EN</button>
+            </div>
+
+            <label class="field" for="f-title">Título</label>
+            <input id="f-title" type="text">
+            <label class="field" for="f-lede">Bajada</label>
+            <textarea id="f-lede"></textarea>
+            <label class="field" for="f-caption">Epígrafe de la imagen</label>
+            <input id="f-caption" type="text">
+            <label class="field" for="f-content">Cuerpo (HTML simple: p, h2, ul, li, blockquote, strong, em)</label>
+            <textarea id="f-content" rows="12"></textarea>
+
+            <div class="image-grid">
+              <div class="image-card">
+                <h4>Imagen principal *</h4>
+                <label class="field" for="f-image-url">URL de imagen</label>
+                <input id="f-image-url" type="url" placeholder="https://…">
+                <label class="field" for="f-image-file">o subir desde el dispositivo</label>
+                <input id="f-image-file" type="file" accept="image/*">
+                <img class="thumb" id="f-image-preview" alt="Vista previa de la imagen principal" hidden>
+                <label class="field" for="f-image-alt-es">Texto alternativo · ES</label>
+                <input id="f-image-alt-es" type="text">
+                <label class="field" for="f-image-alt-pt">Texto alternativo · PT</label>
+                <input id="f-image-alt-pt" type="text">
+                <label class="field" for="f-image-alt-en">Texto alternativo · EN</label>
+                <input id="f-image-alt-en" type="text">
+              </div>
+              <div class="image-card">
+                <h4>Vista previa</h4>
+                <div class="preview" id="post-preview"></div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:18px">
+              <button class="button secondary" id="save-draft" type="button">Guardar borrador</button>
+              <button class="button" id="publish" type="button">Aprobar y publicar</button>
+              <button class="button secondary" id="export-json" type="button">Exportar JSON</button>
+              <button class="button danger" id="delete-post" type="button">Eliminar</button>
+              <span class="spacer"></span>
+              <a id="view-post" href="../blog/" target="_blank" rel="noopener noreferrer">Vista previa pública</a>
+            </div>
+            <p class="status" id="editor-status" aria-live="polite"></p>
+          </div>
+          <p class="small" id="empty-editor">Seleccioná un post de la lista —o generá uno nuevo— para revisarlo.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site">Aura Búzios · Panel editorial local · <span id="year"></span></footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "aura-admin-posts-v1";
+    const LANGS = ["es", "pt", "en"];
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const seedPosts = [
+      { slug:"geriba-al-amanecer", cat:"playas", date:"2026-12-10", readMins:3, img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Playa de arena blanca y mar turquesa al amanecer",pt:"Praia de areia branca e mar turquesa ao amanhecer",en:"White sand beach and turquoise sea at sunrise"}, es:{title:"Geribá al amanecer: la playa, antes que nadie",lede:"Cuando la península todavía bosteza, Geribá se entrega en silencio: arena limpia, mar de vidrio y el mejor café del día mirando el agua.",caption:"Geribá a primera hora, antes de que lleguen las sombrillas.",content:"<p>Hay una hora en Geribá en la que la playa parece recién inventada.</p>"}, pt:{title:"Geribá ao amanhecer: a praia antes de todo mundo",lede:"Quando a península ainda boceja, Geribá se entrega em silêncio.",caption:"Geribá bem cedo, antes de chegarem os guarda-sóis.",content:"<p>Há uma hora em Geribá em que a praia parece recém-inventada.</p>"}, en:{title:"Geribá at sunrise: the beach before anyone else",lede:"When the peninsula is still yawning, Geribá gives itself over in silence.",caption:"Geribá early, before the umbrellas arrive.",content:"<p>There is an hour in Geribá when the beach feels newly invented.</p>"}, status:"published", seed:true },
+      { slug:"arraial-do-cabo-en-un-dia", cat:"paseos", date:"2026-12-03", readMins:4, img:"https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Mar cristalino entre acantilados verdes",pt:"Mar cristalino entre falésias verdes",en:"Crystal-clear sea between green cliffs"}, es:{title:"Arraial do Cabo en un día: el Caribe está en Brasil",lede:"Arena blanca, agua turquesa y un trayecto corto desde Búzios.",caption:"Ensenadas de agua clara a menos de una hora de Búzios.",content:"<p>Arraial do Cabo, en un día.</p>"}, pt:{title:"Arraial do Cabo em um dia: o Caribe fica no Brasil",lede:"Areia branca, água turquesa e um trajeto curto a partir de Búzios.",caption:"Enseadas de água clara a menos de uma hora de Búzios.",content:"<p>Arraial do Cabo, em um dia.</p>"}, en:{title:"Arraial do Cabo in a day: the Caribbean is in Brazil",lede:"White sand, turquoise water and a short ride from Búzios.",caption:"Clear-water coves less than an hour from Búzios.",content:"<p>Arraial do Cabo in a day.</p>"}, status:"published", seed:true },
+      { slug:"donde-comer-en-la-orla-bardot", cat:"gastronomia", date:"2026-11-24", readMins:5, img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Mesa puesta al atardecer frente al mar",pt:"Mesa posta ao entardecer de frente para o mar",en:"Table set at dusk facing the sea"}, es:{title:"Dónde comer en la Orla Bardot sin equivocarte",lede:"Frutos de mar recién pescados, mesas frente al muelle y ese farol de fondo.",caption:"La Orla Bardot al caer la tarde.",content:"<p>Dónde comer en la Orla Bardot.</p>"}, pt:{title:"Onde comer na Orla Bardot sem errar",lede:"Frutos do mar recém-pescados, mesas de frente para o píer.",caption:"A Orla Bardot ao cair da tarde.",content:"<p>Onde comer na Orla Bardot.</p>"}, en:{title:"Where to eat on Orla Bardot without getting it wrong",lede:"Fresh seafood, tables facing the pier and lantern light.",caption:"Orla Bardot at dusk.",content:"<p>Where to eat on Orla Bardot.</p>"}, status:"published", seed:true },
+      { slug:"el-buggy-perfecto", cat:"paseos", date:"2026-11-17", readMins:4, img:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Camino costero al atardecer con palmeras",pt:"Estrada litorânea ao entardecer com palmeiras",en:"Coastal road at dusk with palm trees"}, es:{title:"El buggy perfecto: la ruta que hacemos con amigos",lede:"Mirantes, playas escondidas y paradas para mojarse los pies.",caption:"La península entera, un buggy y un día sin reloj.",content:"<p>El buggy perfecto, parada por parada.</p>"}, pt:{title:"O buggy perfeito: a rota que fazemos com amigos",lede:"Mirantes, praias escondidas e paradas para molhar os pés.",caption:"A península inteira, um buggy e um dia sem relógio.",content:"<p>O buggy perfeito, parada por parada.</p>"}, en:{title:"The perfect buggy route, stop by stop",lede:"Viewpoints, hidden beaches and paddling stops.",caption:"The whole peninsula, a buggy and a day without a clock.",content:"<p>The perfect buggy route, stop by stop.</p>"}, status:"published", seed:true },
+      { slug:"brigitte-bardot-y-la-buzios-secreta", cat:"historias", date:"2026-11-08", readMins:5, img:"https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Calle empedrada junto al mar al atardecer",pt:"Rua de pedra junto ao mar ao entardecer",en:"Cobblestone street by the sea at dusk"}, es:{title:"Brigitte Bardot y la Búzios secreta",lede:"En 1964 una actriz francesa puso a Búzios en el mapa del mundo.",caption:"La Orla que lleva su nombre, al caer la tarde.",content:"<p>Brigitte Bardot y la Búzios secreta.</p>"}, pt:{title:"Brigitte Bardot e a Búzios secreta",lede:"Em 1964, uma atriz francesa colocou Búzios no mapa do mundo.",caption:"A Orla que leva seu nome, ao cair da tarde.",content:"<p>Brigitte Bardot e a Búzios secreta.</p>"}, en:{title:"Brigitte Bardot and the secret Búzios",lede:"In 1964 a French actress put Búzios on the world map.",caption:"The Orla that bears her name, at dusk.",content:"<p>Brigitte Bardot and the secret Búzios.</p>"}, status:"published", seed:true },
+      { slug:"atardecer-en-porto-da-barra", cat:"playas", date:"2026-10-29", readMins:3, img:"https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1600&q=82", imgAlt:{es:"Atardecer dorado sobre el agua con botes",pt:"Pôr do sol dourado sobre a água com barcos",en:"Golden sunset over the water with boats"}, es:{title:"Atardecer en Porto da Barra, sin prisa",lede:"El sol cae sobre la bahía mientras los pescadores vuelven.",caption:"La bahía se calma y el cielo hace el resto.",content:"<p>Atardecer en Porto da Barra, sin prisa.</p>"}, pt:{title:"Pôr do sol em Porto da Barra, sem pressa",lede:"O sol se põe sobre a baía enquanto os pescadores voltam.",caption:"A baía se acalma e o céu faz o resto.",content:"<p>Pôr do sol em Porto da Barra, sem pressa.</p>"}, en:{title:"Sunset at Porto da Barra, no rush",lede:"The sun drops over the bay as the fishermen come in.",caption:"The bay calms down and the sky does the rest.",content:"<p>Sunset at Porto da Barra, no rush.</p>"}, status:"published", seed:true }
+    ];
+
+    let posts = loadPosts();
+    let currentSlug = null;
+    let editorLang = "es";
+
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (e) {}
+      return structuredClone(seedPosts);
+    }
+    function savePosts() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); }
+      catch (e) { setStatus($("#list-status"), "No se pudo guardar en este navegador (posible límite de almacenamiento). Reduce el tamaño de las imágenes.", "error"); }
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[c]));
+    }
+    function slugify(text) {
+      return String(text || "post")
+        .normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 72) || "post";
+    }
+    function uniqueSlug(base) {
+      let slug = slugify(base), n = 2;
+      while (posts.some((p) => p.slug === slug)) slug = slugify(base) + "-" + n++;
+      return slug;
+    }
+    function todayISO() {
+      const d = new Date(); const pad = (n) => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+    }
+    function setStatus(el, msg, kind) {
+      if (!el) return;
+      el.textContent = msg || "";
+      el.className = "status" + (kind ? " " + kind : "");
+    }
+    function catLabel(cat) { return { playas:"Playas", paseos:"Paseos", gastronomia:"Gastronomía", historias:"Historias" }[cat] || cat; }
+    function currentPost() { return posts.find((p) => p.slug === currentSlug) || null; }
+
+    function renderList() {
+      const list = $("#post-list");
+      list.innerHTML = "";
+      if (!posts.length) {
+        list.innerHTML = '<p class="small">Todavía no hay posts.</p>';
+        return;
+      }
+      posts.forEach((post) => {
+        const row = document.createElement("div");
+        row.className = "post-row";
+        const img = document.createElement("img");
+        img.src = post.img || "";
+        img.alt = "";
+        const main = document.createElement("div");
+        const h = document.createElement("h3"); h.textContent = post.es?.title || post.slug;
+        const meta = document.createElement("p");
+        meta.textContent = catLabel(post.cat) + " · " + (post.date || "") + " · /blog/" + post.slug + "/";
+        main.append(h, meta);
+        const actions = document.createElement("div");
+        actions.className = "row row-actions";
+        const badge = document.createElement("span");
+        badge.className = "badge " + (post.status === "published" ? "published" : "draft");
+        badge.textContent = post.status === "published" ? "Publicado" : "Borrador";
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "button secondary";
+        btn.textContent = currentSlug === post.slug ? "Editando" : "Revisar";
+        btn.disabled = currentSlug === post.slug;
+        btn.addEventListener("click", () => openEditor(post.slug));
+        actions.append(badge, btn);
+        row.append(img, main, actions);
+        list.appendChild(row);
+      });
+    }
+
+    async function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function collectEditor(statusOverride) {
+      const post = currentPost();
+      if (!post) return null;
+      const langData = (key) => {
+        if (key === "title") return $("#f-title").value.trim();
+        if (key === "lede") return $("#f-lede").value.trim();
+        if (key === "caption") return $("#f-caption").value.trim();
+        if (key === "content") return $("#f-content").value.trim();
+      };
+      LANGS.forEach((lang) => {
+        if (!post[lang]) post[lang] = { title:"", lede:"", caption:"", content:"" };
+        if (lang === editorLang) {
+          post[lang].title = langData("title");
+          post[lang].lede = langData("lede");
+          post[lang].caption = langData("caption");
+          post[lang].content = langData("content");
+        }
+      });
+      post.slug = slugify($("#f-slug").value || post.slug);
+      post.cat = $("#f-category").value;
+      post.date = $("#f-date").value || todayISO();
+      post.readMins = Math.max(1, Math.min(20, Number($("#f-read").value || 3)));
+      post.img = $("#f-image-url").value.trim();
+      post.imgAlt = {
+        es: $("#f-image-alt-es").value.trim(),
+        pt: $("#f-image-alt-pt").value.trim(),
+        en: $("#f-image-alt-en").value.trim()
+      };
+      if (statusOverride) post.status = statusOverride;
+      return post;
+    }
+
+    function fillEditor(post) {
+      $("#f-slug").value = post.slug || "";
+      $("#f-category").value = post.cat || "playas";
+      $("#f-date").value = post.date || todayISO();
+      $("#f-read").value = post.readMins || 3;
+      $("#f-image-url").value = post.img || "";
+      $("#f-image-alt-es").value = post.imgAlt?.es || "";
+      $("#f-image-alt-pt").value = post.imgAlt?.pt || "";
+      $("#f-image-alt-en").value = post.imgAlt?.en || "";
+      loadLangIntoEditor();
+      updatePreview();
+    }
+
+    function loadLangIntoEditor() {
+      const post = currentPost();
+      if (!post) return;
+      const t = post[editorLang] || { title:"", lede:"", caption:"", content:"" };
+      $("#f-title").value = t.title || "";
+      $("#f-lede").value = t.lede || "";
+      $("#f-caption").value = t.caption || "";
+      $("#f-content").value = t.content || "";
+      $$("[data-editor-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-editor-lang") === editorLang)));
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const post = currentPost();
+      const box = $("#post-preview");
+      const img = $("#f-image-preview");
+      const url = $("#f-image-url").value.trim();
+      if (!post) { box.innerHTML = ""; return; }
+      const title = $("#f-title").value || "Sin título";
+      const lede = $("#f-lede").value;
+      let body = $("#f-content").value || "<p>Sin cuerpo todavía.</p>";
+      box.innerHTML =
+        "<p class='small'>" + esc(catLabel($("#f-category").value)) + " · " + esc($("#f-date").value || "") + "</p>" +
+        "<h4>" + esc(title) + "</h4>" +
+        (lede ? "<p><em>" + esc(lede) + "</em></p>" : "") +
+        (url ? "<img src='" + esc(url) + "' alt=''>" : "") +
+        body;
+      if (url) { img.src = url; img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
+    }
+
+    function openEditor(slug) {
+      const post = collectEditor();
+      if (post && post.slug !== slug) currentSlug = post.slug;
+      currentSlug = slug;
+      const target = currentPost();
+      if (!target) return;
+      $("#editor-card").classList.add("open");
+      $("#empty-editor").hidden = true;
+      $("#editor-heading").textContent = target.es?.title || target.slug;
+      $("#editor-meta").textContent = "Estado: " + (target.status === "published" ? "Publicado" : "Borrador") + " · /blog/" + target.slug + "/";
+      $("#view-post").href = target.seed ? "../blog/" + target.slug + "/" : "../blog/";
+      fillEditor(target);
+      renderList();
+      setStatus($("#editor-status"), "");
+      $("#editor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function validatePost(post) {
+      const errors = [];
+      if (!post.slug) errors.push("falta el slug");
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) errors.push("el slug solo puede contener letras sin acento, números y guiones");
+      if (post.seed) errors.push("los posts de ejemplo no se pueden volver a publicar desde el panel");
+      if (posts.some((p) => p.slug === post.slug && p !== post)) errors.push("ese slug ya está en uso");
+      if (post.img && post.img.startsWith("data:") && post.img.length > 2200000) errors.push("la imagen supera el tamaño local recomendado; usa una imagen más pequeña");
+      if (post.img && !post.img.startsWith("data:") && !/^https:\/\//i.test(post.img)) errors.push("la URL de imagen debe usar HTTPS");
+      if (post.img && !post.img.startsWith("data:") && !/^https:\/\//i.test(post.img)) errors.push("la URL de imagen debe usar HTTPS");
+      if (!post.img) errors.push("falta la imagen principal");
+      LANGS.forEach((lang) => {
+        if (!post[lang]?.title) errors.push("falta título en " + lang.toUpperCase());
+        if (!post[lang]?.content) errors.push("falta cuerpo en " + lang.toUpperCase());
+      });
+      return [...new Set(errors)];
+    }
+
+    function downloadPublication(post) {
+      const bundle = {
+        instruction: "Copiá el archivo de ruta base del proyecto en blog/" + post.slug + "/index.html y reemplazá window.POST_SLUG con el slug indicado.",
+        slug: post.slug,
+        post: post
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = post.slug + "-publicacion.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function extractJson(text) {
+      const cleaned = String(text || "").replace(/```json|```/gi, "").trim();
+      const start = cleaned.indexOf("{");
+      const end = cleaned.lastIndexOf("}");
+      if (start < 0 || end < 0) throw new Error("OpenRouter no devolvió JSON válido.");
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+
+    function normalizeGenerated(data, topic, category) {
+      const out = {};
+      LANGS.forEach((lang) => {
+        const src = data?.[lang] || {};
+        out[lang] = {
+          title: String(src.title || "").trim(),
+          lede: String(src.lede || "").trim(),
+          caption: String(src.caption || "").trim(),
+          content: String(src.content || "").trim()
+        };
+      });
+      if (!out.es.title) out.es.title = topic;
+      if (!out.pt.title) out.pt.title = out.es.title;
+      if (!out.en.title) out.en.title = out.es.title;
+      return {
+        slug: uniqueSlug(data?.slug || out.es.title),
+        cat: ["playas","paseos","gastronomia","historias"].includes(data?.cat) ? data.cat : category,
+        date: todayISO(),
+        readMins: Math.max(1, Math.min(20, Number(data?.readMins || 4))),
+        img: "",
+        imgAlt: { es:"", pt:"", en:"" },
+        es: out.es, pt: out.pt, en: out.en,
+        status: "draft",
+        seed: false
+      };
+    }
+
+    async function generateWithOpenRouter() {
+      const apiKey = $("#api-key").value.trim();
+      const topic = $("#topic").value.trim();
+      const category = $("#category").value;
+      const model = $("#model").value;
+      const statusEl = $("#create-status");
+      const btn = $("#generate");
+      if (!apiKey) { setStatus(statusEl, "Pegá tu clave de OpenRouter para generar. No se guarda.", "error"); $("#api-key").focus(); return; }
+      if (!topic) { setStatus(statusEl, "Escribí un tema para el post.", "error"); $("#topic").focus(); return; }
+
+      btn.disabled = true;
+      setStatus(statusEl, "Generando borrador con OpenRouter…");
+      const prompt = [
+        "Creá un post editorial para el blog de Aura Búzios (Armação dos Búzios, RJ, Brasil).",
+        "Tema: " + topic,
+        "Categoría sugerida: " + category + " (playas | paseos | gastronomia | historias).",
+        "Devolvé SOLO JSON válido, sin markdown, con esta estructura exacta:",
+        "{\"slug\":\"url-amigable\",\"cat\":\"playas\",\"readMins\":4,\"es\":{\"title\":\"...\",\"lede\":\"...\",\"caption\":\"...\",\"content\":\"<p>...</p>\"},\"pt\":{\"title\":\"...\",\"lede\":\"...\",\"caption\":\"...\",\"content\":\"<p>...</p>\"},\"en\":{\"title\":\"...\",\"lede\":\"...\",\"caption\":\"...\",\"content\":\"<p>...</p>\"}}",
+        "Reglas: español, portugués (pt-BR) e inglés. Tono cálido, editorial, minimalista y local; nada de clichés de folleto. Cada content debe tener 4 a 7 párrafos cortos, un subtítulo <h2>, una lista <ul> con <li>, una cita <blockquote> y, si encaja, un <div class=\"tip\">. Usá solo etiquetas HTML simples: p, h2, ul, li, blockquote, strong, em, div.tip. Títulos llamativos pero elegantes. Sin emojis. Sin inventar precios ni horarios exactos."
+      ].join("\n");
+
+      try {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + apiKey,
+            "Content-Type": "application/json",
+            "HTTP-Referer": window.location.origin,
+            "X-Title": "Aura Búzios Admin"
+          },
+          body: JSON.stringify({
+            model: model,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: "Sos un editor experto en turismo costero brasileño. Respondés solo con JSON válido." },
+              { role: "user", content: prompt }
+            ],
+            temperature: 0.75
+          })
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = payload?.error?.message || ("Error " + res.status);
+          throw new Error(msg);
+        }
+        const text = payload?.choices?.[0]?.message?.content || "";
+        const data = extractJson(text);
+        const post = normalizeGenerated(data, topic, category);
+        posts.unshift(post);
+        savePosts();
+        renderList();
+        setStatus(statusEl, "Borrador creado. Ahora agregá la imagen principal y aprobalo.", "success");
+        openEditor(post.slug);
+      } catch (e) {
+        setStatus(statusEl, "No se pudo generar: " + (e?.message || e), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    $("#generate").addEventListener("click", generateWithOpenRouter);
+
+    $$("[data-editor-lang]").forEach((b) => b.addEventListener("click", () => {
+      collectEditor();
+      editorLang = b.getAttribute("data-editor-lang");
+      loadLangIntoEditor();
+    }));
+
+    ["f-title","f-lede","f-caption","f-content","f-image-url","f-category","f-date","f-image-alt-es","f-image-alt-pt","f-image-alt-en"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("change", updatePreview);
+    });
+
+    $("#f-image-file").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const url = await fileToDataUrl(file);
+      $("#f-image-url").value = url;
+      updatePreview();
+      setStatus($("#editor-status"), "Imagen cargada como vista previa. Al publicar en producción conviene subir el archivo a tu hosting.", "");
+    });
+
+    $("#save-draft").addEventListener("click", () => {
+      const post = collectEditor("draft");
+      if (!post) return;
+      savePosts(); renderList(); fillEditor(post);
+      setStatus($("#editor-status"), "Borrador guardado en este navegador.", "success");
+    });
+
+    $("#publish").addEventListener("click", () => {
+      const post = collectEditor("published");
+      if (!post) return;
+      const errors = validatePost(post);
+      if (errors.length) {
+        setStatus($("#editor-status"), "Falta para publicar: " + errors.join(", ") + ".", "error");
+        return;
+      }
+      savePosts(); renderList(); fillEditor(post);
+      try { localStorage.setItem("aura-blog-published", JSON.stringify(posts.filter((p) => p.status === "published"))); } catch (e) {}
+      setStatus($("#editor-status"), "Publicado en este navegador. Exportá el JSON para llevarlo a producción.", "success");
+      $("#view-post").href = post.seed ? "../blog/" + post.slug + "/" : "../blog/";
+    });
+
+    $("#export-json").addEventListener("click", () => {
+      const post = collectEditor();
+      if (!post) return;
+      const blob = new Blob([JSON.stringify(post, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = post.slug + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    $("#delete-post").addEventListener("click", () => {
+      const post = currentPost();
+      if (!post) return;
+      if (!window.confirm("¿Eliminar este post de este navegador?")) return;
+      posts = posts.filter((p) => p.slug !== post.slug);
+      currentSlug = null;
+      savePosts(); renderList();
+      $("#editor-card").classList.remove("open");
+      $("#empty-editor").hidden = false;
+      setStatus($("#list-status"), "Post eliminado de este navegador.", "success");
+    });
+
+    $("#year").textContent = String(new Date().getFullYear());
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); } catch (e) {}
+    renderList();
+  </script>
+</body>
+</html>
