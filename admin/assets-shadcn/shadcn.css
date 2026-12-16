@@ -1,0 +1,482 @@
+/* shadcn/ui layer for the Aura Búzios admin panel.
+   Loaded after the kit so it can retune tokens and components without touching the markup. */
+
+:root{
+  --background:0 0% 100%;
+  --foreground:222 47% 11%;
+  --card:0 0% 100%;
+  --card-foreground:222 47% 11%;
+  --primary:172 84% 24%;
+  --primary-foreground:0 0% 100%;
+  --secondary:210 40% 96%;
+  --secondary-foreground:222 47% 11%;
+  --muted:210 40% 96%;
+  --muted-foreground:215 16% 40%;
+  --accent:210 40% 96%;
+  --accent-foreground:222 47% 11%;
+  --destructive:0 72% 45%;
+  --destructive-foreground:0 0% 100%;
+  --border:214 32% 91%;
+  --input:214 32% 91%;
+  --ring:172 84% 24%;
+  --radius:0.5rem;
+
+  /* retune the kit's palette onto the shadcn tokens */
+  --p-bg:hsl(210 20% 97%);
+  --p-surface:hsl(var(--secondary));
+  --p-ink:hsl(var(--foreground));
+  --p-muted:hsl(var(--muted-foreground));
+  --p-accent:hsl(var(--primary));
+  --p-accent-ink:hsl(var(--primary-foreground));
+  --p-action:hsl(var(--primary));
+  --p-action-ink:hsl(var(--primary-foreground));
+  --p-inv-bg:hsl(var(--foreground));
+  --p-inv-surface:hsl(222 30% 18%);
+  --p-inv-ink:hsl(210 40% 98%);
+  --p-inv-muted:hsl(215 20% 70%);
+  --p-inv-accent:hsl(210 40% 98%);
+  --p-inv-accent-ink:hsl(var(--foreground));
+  --p-inv-action:hsl(var(--primary));
+  --p-inv-action-ink:hsl(var(--primary-foreground));
+
+  --font-display:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-text:var(--font-display);
+  --font-body:var(--font-display);
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+
+  --bg:hsl(var(--background));
+  --surface:hsl(var(--card));
+  --surface-2:hsl(var(--muted));
+  --ink:hsl(var(--foreground));
+  --muted:hsl(var(--muted-foreground));
+  --line:hsl(var(--border));
+  --line-input:hsl(var(--input));
+  --line-strong:hsl(var(--input));
+  --accent:hsl(var(--primary));
+  --accent-dark:hsl(172 84% 18%);
+  --accent-ink:hsl(var(--primary-foreground));
+  --danger:hsl(var(--destructive));
+  --soft:hsl(var(--muted));
+
+  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);
+  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1);
+  --shadow-lg:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1);
+  --r:var(--radius);
+  --r-sm:calc(var(--radius) - 2px);
+}
+
+body{
+  background:hsl(210 20% 97%);
+  color:var(--ink);
+  font-family:var(--font-display);
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv11","ss01";
+}
+::selection{background:hsl(var(--primary) / .2)}
+body :focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px hsl(210 20% 97%),0 0 0 3px hsl(var(--ring));
+  border-radius:var(--r-sm);
+}
+
+/* ---------- type ---------- */
+body h1{font-size:clamp(24px,1.4vw + 18px,32px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+body h2{font-size:clamp(19px,1vw + 15px,22px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+body h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+body .t-card{font-size:16px;font-weight:600}
+body .t-label{font-size:12px;font-weight:500;letter-spacing:.01em;color:var(--muted)}
+body .t-small,body .small{font-size:13px;line-height:1.5}
+body .t-lead{font-size:15px;line-height:1.6;color:var(--muted)}
+body .t-stat{font-family:var(--font-display);font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1}
+body .muted{color:var(--muted)}
+body .mono{font-family:var(--font-mono);font-size:.92em}
+body h2 .muted,body h1 .muted{color:hsl(var(--muted-foreground) / .9);font-weight:500}
+
+/* ---------- nav ---------- */
+body .nav{
+  position:sticky;top:0;z-index:50;
+  background:hsl(0 0% 100% / .92);
+  backdrop-filter:saturate(180%) blur(10px);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:none;
+}
+body .nav__bar{height:56px;display:flex;align-items:center;gap:24px}
+/* the bar is a logo, the links, two buttons and the toggle: on a phone they go on two rows */
+@media (max-width:639px){
+  body .nav__bar{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding-block:8px}
+  body .nav{height:auto;min-height:56px}
+  body .nav__logo{flex:0 0 auto}
+  body .nav__toggle{order:2;margin-left:auto}
+  body .nav__links{order:4;flex:1 1 100%;width:100%}
+  body .nav__actions{order:3;flex:1 1 100%;width:100%;gap:8px}
+  body .nav__actions .btn{flex:1 1 auto !important}
+}
+body .nav__logo{
+  font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+}
+body .mark{
+  width:22px;height:22px;border-radius:6px;
+  background:hsl(var(--primary));color:hsl(var(--primary-foreground));
+  display:inline-grid;place-items:center;
+}
+body .nav__links{gap:4px}
+body .nav__link{
+  height:32px;padding:0 10px;border-radius:var(--r-sm);
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;
+  transition:background-color .15s ease,color .15s ease;
+}
+body .nav__link:hover{background:hsl(var(--accent));color:var(--ink)}
+body .nav__menu{
+  background:hsl(var(--card));border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow-lg);padding:16px;
+}
+body .menu-col .t-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+body .menu-col a{
+  display:block;padding:8px 10px;margin:0 -10px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;
+}
+body .menu-col a span{color:var(--muted);font-weight:400;display:block;font-size:12px;margin-top:2px}
+body .menu-col a:hover{background:hsl(var(--accent))}
+body .menu-card{padding:8px;border-radius:var(--r-sm)}
+body .menu-card:hover{background:hsl(var(--accent))}
+body .menu-card .panel{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+body .nav__toggle{
+  border:1px solid var(--line-input);border-radius:var(--r-sm);background:hsl(var(--card));
+  width:36px;height:36px;display:grid;place-items:center;box-shadow:var(--shadow-sm);
+}
+
+/* ---------- buttons (shadcn: h-9, rounded-md, 13-14px medium, shadow-sm) ---------- */
+body .btn{
+  height:36px;padding:0 14px;
+  border-radius:var(--r-sm);
+  border:1px solid transparent;
+  font-family:inherit;font-size:14px;font-weight:500;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  box-shadow:var(--shadow-sm);
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+body .btn--primary{
+  background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:hsl(var(--primary));
+}
+body .btn--primary:hover{background:hsl(var(--primary) / .9);border-color:hsl(var(--primary) / .9)}
+body .btn--secondary{
+  background:hsl(var(--card));color:var(--ink);border-color:var(--line-input);
+}
+body .btn--secondary:hover{background:hsl(var(--accent));border-color:hsl(var(--input))}
+body .btn--danger{
+  background:hsl(var(--card));color:hsl(var(--destructive));border-color:hsl(var(--destructive) / .35);
+}
+body .btn--danger:hover{background:hsl(var(--destructive) / .08)}
+body .btn--sm{height:32px;padding:0 10px;font-size:13px}
+body .btn--arrow .m-arrow,.btn .m-arrow{width:14px;height:14px;stroke-width:1.6}
+body .btn[disabled],body .btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+body .btn-row{display:flex !important;gap:8px;align-items:center;flex-direction:row;flex-wrap:wrap}
+/* the kit stretches controls to their container; the shadcn control keeps its own size */
+body .btn{display:inline-flex !important;flex:0 0 auto !important;width:auto !important;max-width:100%;height:36px !important;font-size:14px !important;padding-inline:14px}
+body .btn--sm{height:32px !important;font-size:13px !important}
+body .btn--xl{height:40px !important;font-size:15px !important}
+/* the kit sizes the hero's call to action as a large tile: keep the shadcn control size */
+body .hero--triptych .hero__cta .btn{height:36px;width:auto;font-size:14px;padding-inline:14px}
+body .closing__cta .btn,body .editor-actions .btn,body .section-head--row .btn{width:auto;height:36px;font-size:14px}
+body .link{
+  font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:hsl(var(--muted-foreground) / .4);
+}
+body .link:hover{text-decoration-color:currentColor}
+
+/* ---------- hero ---------- */
+body main > section.hero,body .hero{padding:48px 0 32px;background:transparent;height:auto;min-height:0}
+body .hero .ly-collage{display:none}
+body .hero__grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+body .hero__grid > *{align-self:start}
+body .hero__grid > .span-3{grid-column:1 / -1;grid-row:auto}
+body .hero h1{margin:0 0 10px;max-width:26ch}
+body .hero__lead{margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:52ch}
+body .hero__cta{display:block}
+body #login-panel,body #change-form{
+  background:hsl(var(--card));border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);padding:24px;
+  display:flex;flex-direction:column;gap:14px;max-width:420px;
+}
+body #login-panel h2,body #change-form h2{margin:0}
+body #login-panel .btn,body #change-form .btn{margin-top:4px}
+body .hero-strip{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+body .hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+body .hero-facts dt{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+body .hero-facts dd{margin:0;font-size:14px;font-weight:500;color:var(--ink)}
+body .login-alert{
+  margin:0;padding:12px 14px;border:1px solid hsl(var(--border));
+  border-left:2px solid hsl(var(--destructive));
+  border-radius:var(--r-sm);background:hsl(var(--destructive) / .05);
+  font-size:12.5px;line-height:1.5;color:hsl(var(--muted-foreground));
+}
+
+/* ---------- sections ---------- */
+/* the kit makes every section (and the footer) 1-2 screens tall: an admin reads as a stack of bands */
+body main > section,body footer.closing{height:auto !important;min-height:0 !important}
+body main > section > .wrap,body footer.closing > .wrap{height:auto !important}
+body footer.closing.g2 > .wrap{display:flex !important;flex-direction:column;gap:32px}
+/* the sticky bar is 56px at every width but a phone's two rows need more room above an anchor target */
+body main > section{scroll-margin-top:110px}
+@media (min-width:640px){ body main > section{scroll-margin-top:72px} }
+body main > section.section{padding-block:48px}
+body .section-head{margin-bottom:20px;gap:6px}
+body .section-head h2{margin:0 0 6px}
+body .section-head p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);max-width:70ch}
+body .section-head--row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+body .section-head--row > div{min-width:0;flex:1 1 320px}
+body .grid{gap:16px}
+/* the kit makes every grid child span the whole row: give the dashboards real columns */
+body .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+body .stats-grid > .stat{grid-column:auto !important}
+body #crear .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr) !important}
+body #crear .grid > .span-7,body #crear .grid > .span-5{grid-column:auto !important}
+body #respaldo .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+body #respaldo .grid > .span-6{grid-column:auto !important}
+@media (max-width:1023px){
+  body .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body #crear .grid,body #respaldo .grid{grid-template-columns:minmax(0,1fr) !important}
+}
+@media (max-width:639px){
+  body .stats-grid{grid-template-columns:minmax(0,1fr) !important}
+}
+
+/* ---------- cards ---------- */
+body .card{
+  background:hsl(var(--card));border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);padding:20px;
+}
+body .card h3{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+body .card p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--muted)}
+body .card p:last-child{margin-bottom:0}
+body .card--open{background:hsl(var(--card));border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:20px}
+body{--ground-bg:hsl(var(--card))}
+body .card .panel{background:hsl(var(--muted));border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+/* the kit stands panels on its lit sand ground and gives them a 264-340px min-height */
+body .panel:not([data-fx],.panel--device){
+  background-color:hsl(var(--card)) !important;background-image:none !important;
+  min-height:0;border:1px solid var(--line);border-radius:var(--r-sm);flex:0 1 auto;
+}
+body .panel::before{display:none}
+body .panel::after{box-shadow:none}
+body .panel--form,body .panel--photo{margin-top:16px;padding:16px}
+/* the kit floats the fragment absolutely inside the panel, so the panel must carry the box */
+body .panel--photo{padding:0;aspect-ratio:16/10;height:auto;min-height:0}
+body .panel--photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+body .stat{padding:20px}
+body .stat .t-stat{
+  margin:0 0 6px;color:hsl(var(--foreground));
+  font-family:var(--font-display);font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;
+}
+body .stat h3{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+body .stat .t-small{margin:0;font-size:12px}
+body .notice{
+  margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:hsl(var(--muted));box-shadow:none;
+}
+body .notice p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+body .notice strong{color:var(--ink);font-weight:600}
+
+/* ---------- forms ---------- */
+body .field{display:flex;flex-direction:column;gap:6px;margin:0}
+body .field label,body .lbl{font-size:13px;font-weight:500;color:var(--ink);line-height:1.2}
+body .field input[type="text"],
+body .field input[type="url"],
+body .field input[type="password"],
+body .field input[type="search"],
+body .field input[type="email"],
+body .field input[type="number"],
+body .field select,
+body .field textarea{
+  height:36px;width:100%;padding:0 12px;
+  border:1px solid var(--line-input);border-radius:var(--r-sm);
+  background:hsl(var(--card));color:var(--ink);
+  font-family:inherit;font-size:14px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+body .field input[type="file"]{
+  height:auto;padding:8px 10px;font-size:13px;
+  border:1px dashed var(--line-input);border-radius:var(--r-sm);background:hsl(var(--card));
+}
+body .field textarea{height:auto;min-height:96px;padding:10px 12px;line-height:1.55;resize:vertical}
+body .field input::placeholder,body .field textarea::placeholder{color:hsl(var(--muted-foreground) / .8)}
+body .field input:hover,body .field select:hover,body .field textarea:hover{border-color:hsl(var(--input))}
+body .field input:focus,body .field select:focus,body .field textarea:focus{
+  outline:none;border-color:hsl(var(--ring));box-shadow:0 0 0 1px hsl(var(--ring));
+}
+body .field-note,body .field p.t-small{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+body .form{display:grid;gap:14px}
+body .form__status,body .status{font-size:13px;color:var(--muted);margin:0;min-height:0}
+body .form__status:empty,body .status:empty{display:none}
+body .kbd-hint{font-size:12px;color:var(--muted);margin:8px 0 16px}
+body kbd{
+  font-family:var(--font-mono);font-size:11px;padding:2px 5px;
+  border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+  background:hsl(var(--card));color:var(--ink);
+}
+
+/* ---------- toolbar / library ---------- */
+body .toolbar{margin-bottom:16px;padding:16px;display:grid;gap:12px}
+body .toolbar .form{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+body .toolbar-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+body .filter-row{display:flex;flex-wrap:wrap;gap:6px}
+body .chip{
+  height:30px;padding:0 12px;font-size:12.5px;font-weight:500;
+  border:1px solid var(--line-input);border-radius:9999px;
+  background:hsl(var(--card));color:hsl(var(--muted-foreground));box-shadow:none;
+}
+body .chip:hover{background:hsl(var(--accent));color:var(--ink)}
+body .chip.is-on{
+  background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground));
+}
+body .post-list{display:flex;flex-direction:column;gap:10px}
+body .post-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px;border:1px solid var(--line);border-radius:var(--r);
+  background:hsl(var(--card));box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+body .post-row:hover{box-shadow:var(--shadow-md);border-color:hsl(var(--input))}
+body .post-row.is-active,body .post-row[aria-current="true"]{border-color:hsl(var(--primary));box-shadow:0 0 0 1px hsl(var(--primary))}
+body .post-thumb{
+  width:64px;height:48px;border-radius:var(--r-sm);object-fit:cover;
+  border:1px solid var(--line);background:hsl(var(--muted));flex:none;
+}
+body .post-row h3,body .post-row h4{margin:0 0 2px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+body .post-row .t-small,body .post-row .muted{font-size:12px}
+body .lede-preview{
+  margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+body .badge{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;
+  border:1px solid var(--line);border-radius:9999px;
+  font-size:11px;font-weight:500;color:hsl(var(--muted-foreground));background:hsl(var(--card));
+}
+body .badge.is-published{border-color:hsl(var(--primary) / .35);color:hsl(var(--primary))}
+body .mini-actions{display:flex;gap:6px;margin-left:auto;flex:none}
+body .mini-button{
+  height:28px;padding:0 10px;font-family:inherit;font-size:12px;font-weight:500;
+  border:1px solid var(--line-input);border-radius:var(--r-sm);
+  background:hsl(var(--card));color:var(--ink);cursor:pointer;
+}
+body .mini-button:hover{background:hsl(var(--accent))}
+body .post-row > div:not(.row-actions){flex:1 1 auto;min-width:0}
+/* the kit's .row is a column: the actions sit side by side, sized to their label */
+body .row-actions{
+  display:flex;flex-direction:row;gap:6px;flex-wrap:nowrap;
+  align-items:center;align-self:flex-end;width:auto;flex:none;
+}
+body .row-actions > *{width:auto;flex:0 0 auto}
+@media (max-width:639px){
+  /* a post row on a phone: the text under the thumb, the actions on their own line */
+  body .post-row{flex-wrap:wrap;align-items:flex-start}
+  body .post-row > div:not(.row-actions){flex:1 1 100%}
+  body .row-actions{flex-wrap:wrap;align-self:flex-start;width:100%;margin-top:4px}
+}
+
+/* ---------- editor ---------- */
+body .editor-card{
+  background:hsl(var(--card));border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);padding:20px;
+}
+/* the kit's 12-track grid is still underneath: name the tracks and the columns outright */
+body .editor-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) !important}
+body .editor-grid > *{grid-column:1 !important}
+@media (min-width:1024px){
+  body .editor-grid{grid-template-columns:minmax(0,1fr) 360px !important}
+  body .editor-grid > .editor-main{grid-column:1 !important}
+  body .editor-grid > .editor-side{grid-column:2 !important}
+}
+body .editor-main,body .editor-side{display:flex;flex-direction:column;gap:16px}
+body .lang-tabs{display:flex;gap:4px;padding:4px;border-radius:calc(var(--r) + 2px);background:hsl(var(--muted));width:fit-content}
+body .lang-tabs button{
+  height:28px;padding:0 12px;border:0;border-radius:var(--r-sm);background:transparent;
+  font-family:inherit;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;
+}
+body .lang-tabs button[aria-selected="true"],body .lang-tabs button.is-on{
+  background:hsl(var(--card));color:var(--ink);box-shadow:var(--shadow-sm);
+}
+body .editor-fields{display:grid;gap:14px}
+body .thumb{
+  display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
+  border:1px solid var(--line);border-radius:var(--r-sm);background:hsl(var(--muted));
+}
+body .thumb[hidden]{display:none}
+body .progress{height:6px;border-radius:9999px;background:hsl(var(--muted));overflow:hidden;margin:8px 0 10px}
+body .progress span{display:block;height:100%;background:hsl(var(--primary));border-radius:inherit;transition:width .3s ease}
+body .health-card ul{margin:8px 0 0;padding-left:18px}
+body .health-card li{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:4px}
+body .preview{
+  border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:hsl(var(--card));
+}
+body .editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+body .editor-actions .spacer{flex:1}
+
+/* ---------- costa frame ---------- */
+body .frame{display:block;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:hsl(var(--muted))}
+body .frame--photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* the liquid-hover canvas sizes to the frame: give the frame one fixed band instead of a 693px block */
+body .moment-frame{margin:0;height:380px;max-height:380px;flex:0 0 auto !important}
+body .moment-frame > img,body .moment-frame > canvas{
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
+}
+body .frame{position:relative}
+
+/* ---------- footer ---------- */
+body footer.footer,body footer.footer--dark,body .closing,body .ground-inverse{
+  background:hsl(var(--card));color:var(--ink);border-top:1px solid var(--line);
+  padding:40px 0 32px;margin:0;
+}
+body footer.footer > .wrap{gap:24px;display:grid}
+body .closing__cta{margin:0 0 24px}
+body .closing__cta .section-head--split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+body .close__word{display:none}
+body .closing__links .grid{gap:20px}
+body .footer__col h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+body .footer__col ul{margin:0;padding:0;list-style:none}
+body .footer__col li a{font-size:13px;color:var(--muted);text-decoration:none}
+body .footer__col li a:hover{color:var(--ink)}
+body .footer__lede{font-size:13px;line-height:1.55;color:var(--muted);margin:8px 0 0;max-width:36ch}
+body .footer__legal,body .credits{font-size:11.5px;color:hsl(var(--muted-foreground) / .9);margin-top:16px}
+body .footer a{color:inherit}
+body .stack-4 > * + *{margin-top:8px}
+
+/* ---------- misc ---------- */
+body .spacer{flex:1}
+body .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body .skip-link{
+  position:fixed;top:-80px;left:50%;transform:translateX(-50%);z-index:100;
+  height:36px;padding:0 14px;border-radius:var(--r-sm);
+  background:hsl(var(--primary));color:hsl(var(--primary-foreground));
+  font-size:13px;font-weight:500;display:inline-flex;align-items:center;
+  transition:top .15s ease;
+}
+body .skip-link:focus{top:12px}
+
+@media (min-width:1024px){
+  body .hero__grid{grid-template-columns:1fr 420px;align-items:start;gap:32px}
+  body .hero__grid > .span-3{grid-column:auto}
+  body .hero__grid > .hero__cta{grid-column:2;grid-row:1}
+  body .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body .editor-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:start}
+}
+@media (max-width:1023px){
+  body .editor-grid{grid-template-columns:1fr}
+}
+@media (max-width:639px){
+  body main > section.section{padding-block:32px}
+  body .hero{padding:24px 0 16px}
+  body .card,body .editor-card{padding:16px}
+  body .btn{width:auto}
+  body .btn-row{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  body *,body *::before,body *::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}

@@ -1,0 +1,1451 @@
+{
+ "start": "2026-12-15T03:53:34.041Z",
+ "round": 0,
+ "idle": 2,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-15T04:11:25.652Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:12:49.177Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "allow",
+   "reason": "nothing changed since the last block; this stop is allowed once without a round (a question to the user)"
+  },
+  {
+   "at": "2026-12-15T04:21:08.426Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "nothing changed, and 36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:21:17.806Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "nothing changed, and 36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:24:51.159Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:24:54.960Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:24:58.905Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:26:53.508Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 36,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "36 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T04:27:00.697Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (7 in 6 hours here); stop allowed",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-15T13:15:02.452Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T13:15:43.240Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T13:19:03.873Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T13:20:32.337Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T13:22:01.653Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T13:22:29.183Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "blocked 7 times for this build before the gate was run by hand (0 in 6 hours here); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T15:13:27.828Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "a build is active here, held by another session; stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T16:45:13.833Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "a build is active here, held by another session; stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T17:32:46.321Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "a build is active here, held by another session; stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T17:34:32.794Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "a build is active here, held by another session; stop allowed",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\claude apps\\link in bio",
+  "kind": "software",
+  "start": "2026-12-15T03:53:34.041Z",
+  "by": "start.mjs"
+ },
+ "roundKey": "5e63558b72363cf7:da39a3ee",
+ "roundFree": true,
+ "idleFree": true,
+ "blockKey": "5e63558b72363cf7:da39a3ee",
+ "fp": "5e63558b72363cf7",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "hero-fill",
+    "where": "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\"",
+    "msg": "the next section shows on the first screen: it starts at 381px on a 900px screen (the hero ends at 333px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "button#head-tours > span.acc-title \"Paseos\"",
+    "msg": "lies over the text \"Transfer privado Búzios ↔ Río\" (a.opt > span:nth-of-type(1)) (and 1 more like it: \"Eventos\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "button#head-tours > span.acc-title \"Paseos\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "div.wrap > main > section.hero.rise",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise"
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"Búzios, con calma.\"",
+    "msg": "\"Búzios, con calma.\" does not name what is sold (hospedaje, transporte, paseos, eventos, from the page title); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-title \"Búzios, con calma.\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "div.wrap > main > section.hero.rise / div#accordion > section.acc-item.rise:nth-of-type(1)",
+    "msg": "103px between these sections, +178% against the median 37px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise / div#accordion > section.acc-item.rise:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "links",
+    "where": "a#stay-cta \"Consultar disponibilidad por WhatsApp\"",
+    "msg": "\"Consultar disponibilidad por WhatsApp\" goes to \"#\", nowhere",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "a#stay-cta \"Consultar disponibilidad por WhatsApp\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.wrap > footer.site.rise > div.foot-line \"+55 22 98814-6797\"",
+    "msg": "a phone number in international format: \"+55 22 98814-6797\"; a visitor can dial it and reach a stranger (and 8 more like it: div.acc-body > ul.opt-list > li:nth-of-type(1) > a.opt, div.acc-body > ul.opt-list > li:nth-of-type(2) > a.opt, div.acc-body > ul.opt-list > li:nth-of-type(3) > a.opt, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.wrap > footer.site.rise > div.foot-line \"+55 22 98814-6797\""
+    ]
+   },
+   {
+    "check": "hero-enter",
+    "where": "div.wrap > main > section.hero.rise",
+    "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+    "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-enter"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+    "msg": "the hero ends at 333px on a 900px screen, 567px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+    "msg": "567px of the next section shows on the first screen (from 333px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+    "msg": "the section is 17px tall (0 screens), 884px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\"",
+    "msg": "the section is 39px tall (0 screens), 862px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+    "msg": "the section is 704px tall (0.8 screens), 196px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+    "msg": "the section shows no content: its content fills 0% of its 17px (55% or more) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h1#hero-title \"Búzios, con calma.\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 238px of section 1 and the heading of section 1 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h1#hero-title \"Búzios, con calma.\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+    "msg": "the screen at scroll 280px (the top of section 2) shows 53px of section 1 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+    "msg": "a <p> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+    "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "div#accordion > section.acc-item.rise:nth-of-type(2) > h2 \"Transporte\"",
+    "msg": "the section holds 4 h2 headings: one per section, first in its .wrap (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "div#accordion > section.acc-item.rise:nth-of-type(2) > h2 \"Transporte\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+    "msg": "the content of section 1 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+    "msg": "the content of section 3 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\"",
+    "msg": "the content of section 4 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap \"Aura Búzios ES PT EN Búzios, con calma. \"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap \"Aura Búzios ES PT EN Búzios, con calma. \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 2 more like it: \"Hospedaje Tipo de habita\", \"Aura Búzios · Armação do\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "span#room-label \"Tipo de habitación\"",
+    "msg": "5 text blocks start on a left line at x 508, 40px from the container's left: text starts on the container's left, or on one split line (x 688, 732, 776) (also \"Fechas\", \"Entrada\", \"Huéspedes\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "span#room-label \"Tipo de habitación\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div#panel-stay > div.acc-inner > div.acc-body > div.dates \"Entrada Salida\"",
+    "msg": "a row of 2 items: its first item starts at 508px, the container's left line at 468px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div#panel-stay > div.acc-inner > div.acc-body > div.dates \"Entrada Salida\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "a#foot-wa \"+55 22 98814-6797\"",
+    "msg": "a 124x20px tap target: 0px from the next one (\"Río de Janeiro — full da\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "a#foot-wa \"+55 22 98814-6797\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#accordion p.nights",
+    "msg": "starts at x 508; the lines are 468 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#accordion p.nights"
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#accordion p.hint \"Elegí tipo de habitación y fecha\"",
+    "msg": "starts at x 508; the lines are 468 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#accordion p.hint \"Elegí tipo de habitación y fecha\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#accordion ul.opt-list \"Transfer privado Búzios ↔ RíoAlq\"",
+    "msg": "starts at x 508; the lines are 468 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#accordion ul.opt-list \"Transfer privado Búzios ↔ RíoAlq\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#accordion ul.opt-list \"Arraial do Cabo — full dayCabo F\"",
+    "msg": "starts at x 508; the lines are 468 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#accordion ul.opt-list \"Arraial do Cabo — full dayCabo F\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#accordion ul.opt-list \"Fiesta en barcoFiestas nocturnas\"",
+    "msg": "starts at x 508; the lines are 468 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#accordion ul.opt-list \"Fiesta en barcoFiestas nocturnas\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\"",
+    "msg": "238px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\"",
+    "msg": "starts at y 95, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "div.acc-body > ul.opt-list > li:nth-of-type(1) > a.opt \"Transfer privado Búzios ↔ Río\"",
+    "msg": "\"Transfer privado Búzios ↔ Río\" does not start with a verb (book, buy, try, start, get, see...) (and 8 more like it: \"Alquiler de auto\", \"Alquiler de buggy\", \"Arraial do Cabo — full d\", \"Cabo Frio — full day\", ...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "12 different button labels on the page (at most 10)",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "button#head-stay > span.acc-title \"Hospedaje\"",
+    "msg": "left edge at 510px, 2px off a common edge of its section at 508px (8 elements, like span#room-label)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\"",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Hospedaje\" is 508px of the 900px under the nav, and \"Transporte\" shows below it",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div.wrap > header.site.rise > nav.lang > button:nth-of-type(1) \"ES\"",
+    "msg": "the first Tab stop is \"ES\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 58,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "hero-fill",
+   "where": "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\"",
+   "msg": "the next section shows on the first screen: it starts at 381px on a 900px screen (the hero ends at 333px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "button#head-tours > span.acc-title \"Paseos\"",
+   "msg": "lies over the text \"Transfer privado Búzios ↔ Río\" (a.opt > span:nth-of-type(1)) (and 1 more like it: \"Eventos\")",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "button#head-tours > span.acc-title \"Paseos\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "div.wrap > main > section.hero.rise",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise"
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-title \"Búzios, con calma.\"",
+   "msg": "\"Búzios, con calma.\" does not name what is sold (hospedaje, transporte, paseos, eventos, from the page title); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-title \"Búzios, con calma.\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "div.wrap > main > section.hero.rise / div#accordion > section.acc-item.rise:nth-of-type(1)",
+   "msg": "103px between these sections, +178% against the median 37px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise / div#accordion > section.acc-item.rise:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "links",
+   "where": "a#stay-cta \"Consultar disponibilidad por WhatsApp\"",
+   "msg": "\"Consultar disponibilidad por WhatsApp\" goes to \"#\", nowhere",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "a#stay-cta \"Consultar disponibilidad por WhatsApp\""
+   ]
+  },
+  {
+   "check": "phone-number",
+   "where": "div.wrap > footer.site.rise > div.foot-line \"+55 22 98814-6797\"",
+   "msg": "a phone number in international format: \"+55 22 98814-6797\"; a visitor can dial it and reach a stranger (and 8 more like it: div.acc-body > ul.opt-list > li:nth-of-type(1) > a.opt, div.acc-body > ul.opt-list > li:nth-of-type(2) > a.opt, div.acc-body > ul.opt-list > li:nth-of-type(3) > a.opt, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.wrap > footer.site.rise > div.foot-line \"+55 22 98814-6797\""
+   ]
+  },
+  {
+   "check": "hero-enter",
+   "where": "div.wrap > main > section.hero.rise",
+   "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+   "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-enter"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+   "msg": "the hero ends at 333px on a 900px screen, 567px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+   "msg": "567px of the next section shows on the first screen (from 333px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+   "msg": "the section is 17px tall (0 screens), 884px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\"",
+   "msg": "the section is 39px tall (0 screens), 862px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+   "msg": "the section is 704px tall (0.8 screens), 196px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+   "msg": "the section shows no content: its content fills 0% of its 17px (55% or more) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h1#hero-title \"Búzios, con calma.\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 238px of section 1 and the heading of section 1 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h1#hero-title \"Búzios, con calma.\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+   "msg": "the screen at scroll 280px (the top of section 2) shows 53px of section 1 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+   "msg": "a <p> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+   "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "div#accordion > section.acc-item.rise:nth-of-type(2) > h2 \"Transporte\"",
+   "msg": "the section holds 4 h2 headings: one per section, first in its .wrap (SR-5)",
+   "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "div#accordion > section.acc-item.rise:nth-of-type(2) > h2 \"Transporte\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\"",
+   "msg": "the content of section 1 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap > main > section.hero.rise \"Búzios, con calma. Hospedaje, transporte\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#accordion \"Hospedaje Tipo de habitación Privada Com\"",
+   "msg": "the content of section 3 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#accordion \"Hospedaje Tipo de habitación Privada Com\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\"",
+   "msg": "the content of section 4 runs 468px from the left and 468px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap > footer.site.rise \"Aura Búzios · Armação dos Búzios, RJ · +\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap \"Aura Búzios ES PT EN Búzios, con calma. \"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap \"Aura Búzios ES PT EN Búzios, con calma. \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 2 more like it: \"Hospedaje Tipo de habita\", \"Aura Búzios · Armação do\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap > main > p.intro-label.rise \"¿Qué buscás?\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "span#room-label \"Tipo de habitación\"",
+   "msg": "5 text blocks start on a left line at x 508, 40px from the container's left: text starts on the container's left, or on one split line (x 688, 732, 776) (also \"Fechas\", \"Entrada\", \"Huéspedes\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "span#room-label \"Tipo de habitación\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div#panel-stay > div.acc-inner > div.acc-body > div.dates \"Entrada Salida\"",
+   "msg": "a row of 2 items: its first item starts at 508px, the container's left line at 468px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div#panel-stay > div.acc-inner > div.acc-body > div.dates \"Entrada Salida\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "a#foot-wa \"+55 22 98814-6797\"",
+   "msg": "a 124x20px tap target: 0px from the next one (\"Río de Janeiro — full da\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "a#foot-wa \"+55 22 98814-6797\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "div#accordion > section.acc-item.rise:nth-of-type(1) \"Hospedaje\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#accordion p.nights",
+   "msg": "starts at x 508; the lines are 468 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#accordion p.nights"
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#accordion p.hint \"Elegí tipo de habitación y fecha\"",
+   "msg": "starts at x 508; the lines are 468 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#accordion p.hint \"Elegí tipo de habitación y fecha\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#accordion ul.opt-list \"Transfer privado Búzios ↔ RíoAlq\"",
+   "msg": "starts at x 508; the lines are 468 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#accordion ul.opt-list \"Transfer privado Búzios ↔ RíoAlq\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#accordion ul.opt-list \"Arraial do Cabo — full dayCabo F\"",
+   "msg": "starts at x 508; the lines are 468 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#accordion ul.opt-list \"Arraial do Cabo — full dayCabo F\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#accordion ul.opt-list \"Fiesta en barcoFiestas nocturnas\"",
+   "msg": "starts at x 508; the lines are 468 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#accordion ul.opt-list \"Fiesta en barcoFiestas nocturnas\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\"",
+   "msg": "238px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\"",
+   "msg": "starts at y 95, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.rise section.hero.rise \"Búzios, con calma. Hospedaje, tr\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 5,
+ "at": "2026-12-15T04:26:53.514Z",
+ "session": "203b2132-140b-4b60-8bd0-2b1ef44e3eff"
+}

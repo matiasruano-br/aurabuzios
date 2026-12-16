@@ -1,0 +1,52 @@
+{
+  "slug": "slug-del-articulo",
+  "category": "paseos",
+  "date": "2026-01-01",
+  "updated": "2026-01-01",
+  "status": "draft",
+  "intent": "informational",
+  "keyword": {
+    "es": "keyword principal en español",
+    "pt": "palavra-chave principal em português"
+  },
+  "img": "https://images.unsplash.com/photo-0000000000000-000000000000?auto=format&fit=crop&w=1600&q=82",
+  "imgAlt": {
+    "es": "Descripción real de la foto: lugar, momento del día, qué se ve",
+    "pt": "Descrição real da foto: lugar, hora do dia, o que aparece"
+  },
+  "internalLinks": ["slug-de-otro-post"],
+  "sources": [
+    {
+      "title": "Nombre de la fuente",
+      "url": "https://ejemplo.com/pagina",
+      "accessed": "2026-01-01",
+      "claim": "Qué dato concreto respalda esta fuente"
+    }
+  ],
+  "es": {
+    "title": "Título de 30 a 60 caracteres con la keyword",
+    "metaDescription": "Entre 110 y 158 caracteres que den ganas de hacer clic y expliquen qué resuelve el artículo.",
+    "lede": "Dos o tres líneas que abren el artículo con una escena o un dato concreto y prometen qué va a encontrar el lector.",
+    "caption": "Pie de foto de la imagen principal.",
+    "content": "<p>Primer párrafo con la escena o el dato. Acá aparece la keyword de forma natural.</p><h2>Primera sección</h2><p>Contenido con información verificable.</p><ul><li>Punto uno.</li><li>Punto dos.</li></ul><div class=\"tip\"><strong>Tip Aura:</strong> el consejo local que no es obvio.</div><h2>Segunda sección</h2><p>Más contenido.</p><h2>Tercera sección</h2><p>Más contenido, con un enlace interno: <a href=\"../slug-de-otro-post/\">ancla descriptiva</a>.</p><h2>Preguntas frecuentes</h2><h3>¿Pregunta uno?</h3><p>Respuesta de 40 a 60 palabras.</p>",
+    "faq": [
+      {
+        "q": "¿Pregunta frecuente real?",
+        "a": "Respuesta directa de 40 a 60 palabras que empieza resolviendo y después da contexto."
+      }
+    ]
+  },
+  "pt": {
+    "title": "Título de 30 a 60 caracteres com a palavra-chave",
+    "metaDescription": "Entre 110 e 158 caracteres que deem vontade de clicar e expliquem o que o artigo resolve.",
+    "lede": "Duas ou três linhas que abrem o artigo com uma cena ou um dado concreto e prometem o que o leitor vai encontrar.",
+    "caption": "Legenda da imagem principal.",
+    "content": "<p>Primeiro parágrafo com a cena ou o dado.</p><h2>Primeira seção</h2><p>Conteúdo com informação verificável.</p><ul><li>Ponto um.</li><li>Ponto dois.</li></ul><div class=\"tip\"><strong>Dica Aura:</strong> a dica local que não é óbvia.</div><h2>Segunda seção</h2><p>Mais conteúdo.</p><h2>Terceira seção</h2><p>Mais conteúdo, com um link interno: <a href=\"../slug-de-otro-post/\">âncora descritiva</a>.</p><h2>Perguntas frequentes</h2><h3>¿Pergunta um?</h3><p>Resposta de 40 a 60 palavras.</p>",
+    "faq": [
+      {
+        "q": "Pergunta frequente real?",
+        "a": "Resposta direta de 40 a 60 palavras que começa resolvendo e depois dá contexto."
+      }
+    ]
+  }
+}

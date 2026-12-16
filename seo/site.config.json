@@ -1,0 +1,57 @@
+{
+  "_readme": "Configuración única del sitio para la skill aura-seo-blog. Cambiá baseUrl cuando tengas el dominio real: los scripts lo usan para canonical, og:url, sitemap y robots.",
+  "brand": "Aura Búzios",
+  "legalName": "Aura Búzios — Guía de viaje",
+  "baseUrl": "https://TU-DOMINIO.example",
+  "baseUrlIsPlaceholder": true,
+  "defaultLang": "es",
+  "locales": {
+    "es": { "hreflang": "es", "label": "Español", "dir": "ltr" },
+    "pt": { "hreflang": "pt-BR", "label": "Português", "dir": "ltr" },
+    "en": { "hreflang": "en", "label": "English", "dir": "ltr" }
+  },
+  "requiredLangs": ["es", "pt"],
+  "optionalLangs": ["en"],
+  "categories": {
+    "playas": { "es": "Playas", "pt": "Praias", "en": "Beaches" },
+    "paseos": { "es": "Paseos", "pt": "Passeios", "en": "Tours" },
+    "gastronomia": { "es": "Gastronomía", "pt": "Gastronomia", "en": "Food" },
+    "historias": { "es": "Historias", "pt": "Histórias", "en": "Stories" },
+    "donde-dormir": { "es": "Dónde dormir", "pt": "Onde ficar", "en": "Where to stay" },
+    "planifica": { "es": "Planificá tu viaje", "pt": "Planeje sua viagem", "en": "Plan your trip" }
+  },
+  "contact": {
+    "whatsapp": "+5522988146797",
+    "whatsappDigits": "5522988146797",
+    "email": "",
+    "address": "Armação dos Búzios, RJ, Brasil"
+  },
+  "publisher": {
+    "name": "Aura Búzios",
+    "url": "",
+    "logo": "/assets/img/aura-logo.svg"
+  },
+  "blog": {
+    "path": "/blog/",
+    "postsPerPage": 60,
+    "minWords": 900,
+    "targetWords": 1400,
+    "maxWords": 3200,
+    "wordsPerMinute": 200
+  },
+  "seo": {
+    "titleMax": 60,
+    "titleMin": 30,
+    "descriptionMax": 158,
+    "descriptionMin": 110,
+    "slugs": { "maxWords": 6, "maxChars": 62 },
+    "keywordDensity": { "min": 0.35, "max": 2.8 },
+    "faq": { "min": 3, "max": 8 },
+    "sourcesMin": 3,
+    "internalLinksMin": 2
+  },
+  "indexNow": {
+    "enabled": false,
+    "key": ""
+  }
+}

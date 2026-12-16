@@ -1,0 +1,11 @@
+{
+ "page": "admin/index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "panel editorial del blog",
+ "primary": "Generar borrador",
+ "rounds": 3,
+ "start": "2026-12-15T03:29:16.505Z",
+ "by": "gate.mjs --start"
+}

@@ -1,0 +1,833 @@
+{
+  "slug": "las-mejores-playas-de-buzios-una-por-una",
+  "keyword": "",
+  "lang": "es",
+  "generatedAt": "2026-12-16",
+  "targetWords": 1400,
+  "recommendedWords": 3037,
+  "config": {
+    "faq": {
+      "min": 3,
+      "max": 8
+    },
+    "internalLinksMin": 2,
+    "sourcesMin": 3
+  },
+  "wiki": null,
+  "serp": [
+    {
+      "url": "https://turismo.buzios.rj.gov.br/praias/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://turismo.buzios.rj.gov.br/praias/",
+      "domain": "turismo.buzios.rj.gov.br",
+      "title": "Praias &#8211; Turismo Búzios",
+      "description": null,
+      "lang": "pt-BR",
+      "published": null,
+      "modified": null,
+      "words": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Praias"
+        },
+        {
+          "level": 2,
+          "text": "Sua conta foi criada com sucesso"
+        },
+        {
+          "level": 2,
+          "text": "Sua Solicitação foi enviada com sucesso!"
+        }
+      ],
+      "h2": [
+        "Praias",
+        "Sua conta foi criada com sucesso",
+        "Sua Solicitação foi enviada com sucesso!"
+      ],
+      "h3": [],
+      "faq": [],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [],
+      "images": 25,
+      "imagesWithoutAlt": 0,
+      "topPhrases": [
+        {
+          "phrase": "praia gorda",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "url": "https://www.viajenaviagem.com/destino/buzios/praias/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://www.viajenaviagem.com/destino/buzios/praias/",
+      "domain": "viajenaviagem.com",
+      "title": "Praias de Búzios | As 10 melhores praias da península",
+      "description": "Veja como aproveitar as 10 melhores praias de Búzios. Escolha entre mar calmo, ondas, esportes, estrutura para crianças e até nudismo.",
+      "lang": "pt-BR",
+      "published": "2021-07-10T21:40:13-03:00",
+      "modified": "2026-09-24T11:59:02-03:00",
+      "words": 2044,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Mapa das praias de Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Azeda e Azedinha"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar a Azeda e Azedinha"
+        },
+        {
+          "level": 2,
+          "text": "João Fernandes e João Fernandinho"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar a João Fernandes e João Fernandinho"
+        },
+        {
+          "level": 2,
+          "text": "Praia da Ferradura"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à Ferradura"
+        },
+        {
+          "level": 2,
+          "text": "Praia da Ferradurinha"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à Ferradurinha"
+        },
+        {
+          "level": 2,
+          "text": "Praia de Geribá"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar a Geribá"
+        },
+        {
+          "level": 2,
+          "text": "Praia da Tartaruga"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à Tartaruga"
+        },
+        {
+          "level": 2,
+          "text": "Praia Brava"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à Praia Brava"
+        },
+        {
+          "level": 2,
+          "text": "Olho de Boi"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à praia Olho de Boi"
+        },
+        {
+          "level": 2,
+          "text": "Praia do Forno"
+        },
+        {
+          "level": 3,
+          "text": "Como chegar à Praia do Forno"
+        },
+        {
+          "level": 2,
+          "text": "Quanto custa ir às praias de Búzios?"
+        },
+        {
+          "level": 2,
+          "text": "Receba a Newsletter do VNV"
+        },
+        {
+          "level": 2,
+          "text": "Tudo sobre Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Tudo sobre Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Continue viajando"
+        },
+        {
+          "level": 2,
+          "text": "Comentários"
+        },
+        {
+          "level": 2,
+          "text": "Destinos"
+        },
+        {
+          "level": 2,
+          "text": "Resolva sua viagem"
+        },
+        {
+          "level": 2,
+          "text": "Viaje na Viagem"
+        },
+        {
+          "level": 2,
+          "text": "Assine a newsletter e imprima o conteúdo"
+        }
+      ],
+      "h2": [
+        "Mapa das praias de Búzios",
+        "Azeda e Azedinha",
+        "João Fernandes e João Fernandinho",
+        "Praia da Ferradura",
+        "Praia da Ferradurinha",
+        "Praia de Geribá",
+        "Praia da Tartaruga",
+        "Praia Brava",
+        "Olho de Boi",
+        "Praia do Forno",
+        "Quanto custa ir às praias de Búzios?",
+        "Receba a Newsletter do VNV",
+        "Tudo sobre Búzios",
+        "Tudo sobre Búzios",
+        "Continue viajando",
+        "Comentários",
+        "Destinos",
+        "Resolva sua viagem",
+        "Viaje na Viagem",
+        "Assine a newsletter e imprima o conteúdo"
+      ],
+      "h3": [
+        "Como chegar a Azeda e Azedinha",
+        "Como chegar a João Fernandes e João Fernandinho",
+        "Como chegar à Ferradura",
+        "Como chegar à Ferradurinha",
+        "Como chegar a Geribá",
+        "Como chegar à Tartaruga",
+        "Como chegar à Praia Brava",
+        "Como chegar à praia Olho de Boi",
+        "Como chegar à Praia do Forno"
+      ],
+      "faq": [
+        "Quanto custa ir às praias de Búzios?"
+      ],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "Person",
+        "Organization",
+        "ImageObject",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "BlogPosting"
+      ],
+      "images": 66,
+      "imagesWithoutAlt": 5,
+      "topPhrases": [
+        {
+          "phrase": "joao fernandes",
+          "count": 18
+        },
+        {
+          "phrase": "joao fernandinho",
+          "count": 13
+        },
+        {
+          "phrase": "como chegar",
+          "count": 9
+        },
+        {
+          "phrase": "azeda azedinha",
+          "count": 8
+        },
+        {
+          "phrase": "fernandes joao",
+          "count": 8
+        },
+        {
+          "phrase": "olho boi",
+          "count": 7
+        },
+        {
+          "phrase": "taxi uber",
+          "count": 7
+        },
+        {
+          "phrase": "uber deixam",
+          "count": 5
+        },
+        {
+          "phrase": "deixam voce",
+          "count": 5
+        },
+        {
+          "phrase": "praia brava",
+          "count": 5
+        },
+        {
+          "phrase": "praia forno",
+          "count": 5
+        },
+        {
+          "phrase": "praias buzios",
+          "count": 4
+        },
+        {
+          "phrase": "das praias",
+          "count": 4
+        },
+        {
+          "phrase": "azedinha joao",
+          "count": 4
+        },
+        {
+          "phrase": "faixa areia",
+          "count": 4
+        },
+        {
+          "phrase": "canto direito",
+          "count": 4
+        },
+        {
+          "phrase": "voce vai",
+          "count": 4
+        },
+        {
+          "phrase": "nao tem",
+          "count": 4
+        }
+      ],
+      "h1": "Praias de Búzios"
+    },
+    {
+      "url": "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html",
+      "domain": "guia.melhoresdestinos.com.br",
+      "title": "Praias de Búzios",
+      "description": "Praias de Búzios - Impossível resistir a uma cidade que oferece mais de vinte opções de praias em uma península de apenas 8 km de extensão. B&amp;amp;uacut",
+      "lang": "pt-BR",
+      "published": "2016-03-31T21:00:00-03:00",
+      "modified": "2026-12-16T12:50:14-03:00",
+      "words": 2650,
+      "headings": [
+        {
+          "level": 3,
+          "text": "Guia de Búzios"
+        },
+        {
+          "level": 3,
+          "text": "Confira aqui os 5 hotéis em Búzios mais reservados por nossos leitores:"
+        },
+        {
+          "level": 3,
+          "text": "Confira aqui as 7 atividades preferidas dos turistas em Búzios:"
+        },
+        {
+          "level": 4,
+          "text": ""
+        },
+        {
+          "level": 3,
+          "text": "Praia Brava"
+        },
+        {
+          "level": 3,
+          "text": "Praia Olho de Boi"
+        },
+        {
+          "level": 3,
+          "text": "Praia Rasa"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Armação"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Azeda"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Azedinha"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Ferradura"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Ferradurinha"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Foca"
+        },
+        {
+          "level": 3,
+          "text": "Praia da Tartaruga"
+        },
+        {
+          "level": 3,
+          "text": "Praia de Caravelas"
+        },
+        {
+          "level": 3,
+          "text": "Praia de Geribá"
+        },
+        {
+          "level": 3,
+          "text": "Praia de José Gonçalves"
+        },
+        {
+          "level": 3,
+          "text": "Praia de João Fernandes"
+        },
+        {
+          "level": 3,
+          "text": "Praia de João Fernandinho"
+        },
+        {
+          "level": 3,
+          "text": "Praia de Manguinhos"
+        },
+        {
+          "level": 3,
+          "text": "Praia de Tucuns"
+        },
+        {
+          "level": 3,
+          "text": "Praia do Canto"
+        },
+        {
+          "level": 3,
+          "text": "Praia do Forno"
+        },
+        {
+          "level": 3,
+          "text": "Praia dos Amores"
+        },
+        {
+          "level": 3,
+          "text": "Praia dos Ossos"
+        },
+        {
+          "level": 3,
+          "text": "Veja tudo sobre Búzios"
+        },
+        {
+          "level": 3,
+          "text": "Destino Internacionais"
+        },
+        {
+          "level": 3,
+          "text": "Destino Nacionais"
+        },
+        {
+          "level": 3,
+          "text": "Planejando a viagem"
+        }
+      ],
+      "h2": [],
+      "h3": [
+        "Guia de Búzios",
+        "Confira aqui os 5 hotéis em Búzios mais reservados por nossos leitores:",
+        "Confira aqui as 7 atividades preferidas dos turistas em Búzios:",
+        "Praia Brava",
+        "Praia Olho de Boi",
+        "Praia Rasa",
+        "Praia da Armação",
+        "Praia da Azeda",
+        "Praia da Azedinha",
+        "Praia da Ferradura",
+        "Praia da Ferradurinha",
+        "Praia da Foca",
+        "Praia da Tartaruga",
+        "Praia de Caravelas",
+        "Praia de Geribá",
+        "Praia de José Gonçalves",
+        "Praia de João Fernandes",
+        "Praia de João Fernandinho",
+        "Praia de Manguinhos",
+        "Praia de Tucuns",
+        "Praia do Canto",
+        "Praia do Forno",
+        "Praia dos Amores",
+        "Praia dos Ossos",
+        "Veja tudo sobre Búzios",
+        "Destino Internacionais",
+        "Destino Nacionais",
+        "Planejando a viagem"
+      ],
+      "faq": [],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Beach",
+        "Organization",
+        "QuantitativeValue",
+        "Person",
+        "TouristDestination"
+      ],
+      "images": 5,
+      "imagesWithoutAlt": 1,
+      "topPhrases": [
+        {
+          "phrase": "faixa areia",
+          "count": 14
+        },
+        {
+          "phrase": "para quem",
+          "count": 13
+        },
+        {
+          "phrase": "praias buzios",
+          "count": 11
+        },
+        {
+          "phrase": "praia dos",
+          "count": 10
+        },
+        {
+          "phrase": "praia brava",
+          "count": 8
+        },
+        {
+          "phrase": "praia armacao",
+          "count": 8
+        },
+        {
+          "phrase": "joao fernandinho",
+          "count": 7
+        },
+        {
+          "phrase": "para pratica",
+          "count": 7
+        },
+        {
+          "phrase": "canto esquerdo",
+          "count": 7
+        },
+        {
+          "phrase": "joao fernandes",
+          "count": 6
+        },
+        {
+          "phrase": "olho boi",
+          "count": 6
+        },
+        {
+          "phrase": "praia canto",
+          "count": 6
+        },
+        {
+          "phrase": "jose goncalves",
+          "count": 6
+        },
+        {
+          "phrase": "para banho",
+          "count": 6
+        },
+        {
+          "phrase": "praia manguinhos",
+          "count": 6
+        },
+        {
+          "phrase": "azeda azedinha",
+          "count": 5
+        },
+        {
+          "phrase": "praia foca",
+          "count": 5
+        },
+        {
+          "phrase": "praia forno",
+          "count": 5
+        }
+      ],
+      "h1": "Praias de Búzios"
+    },
+    {
+      "url": "https://trayectoriasenviaje.com/playas-de-buzios-brasil/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://trayectoriasenviaje.com/playas-de-buzios-brasil/",
+      "domain": "trayectoriasenviaje.com",
+      "title": "Las mejores playas de Búzios",
+      "description": "Búzios es un gran destino para pasar unas vacaciones relajadas en pareja, familia o entre amigos. Conocé las mejores playas de Búzios.",
+      "lang": "es",
+      "published": "2018-03-14T23:58:32+01:00",
+      "modified": "2023-03-29T22:24:23+01:00",
+      "words": 2641,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Cúales son las playas más lindas de Búzios"
+        },
+        {
+          "level": 3,
+          "text": "Ferradura"
+        },
+        {
+          "level": 3,
+          "text": "Geribá"
+        },
+        {
+          "level": 3,
+          "text": "Tartaruga"
+        },
+        {
+          "level": 3,
+          "text": "Joao Fernandes"
+        },
+        {
+          "level": 3,
+          "text": "Azeda"
+        },
+        {
+          "level": 2,
+          "text": "Razones para elegir las playas de Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Cómo llegar y moverse en Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Dónde hospedarse en Búzios"
+        },
+        {
+          "level": 4,
+          "text": "Planificá tu viaje a Buzios con estos recursos y descuentos"
+        },
+        {
+          "level": 2,
+          "text": "Entradas relacionadas"
+        },
+        {
+          "level": 2,
+          "text": "Comentarios (2)"
+        },
+        {
+          "level": 3,
+          "text": "Dejar un comentario Cancelar la respuesta"
+        },
+        {
+          "level": 4,
+          "text": "Nosotros"
+        },
+        {
+          "level": 4,
+          "text": "Asegurados por"
+        },
+        {
+          "level": 4,
+          "text": "Lo último"
+        },
+        {
+          "level": 4,
+          "text": "ALOJAMIENTO"
+        },
+        {
+          "level": 4,
+          "text": "Booking Cars 5% OFF con el código TRAYECTORIAS"
+        },
+        {
+          "level": 4,
+          "text": "RECURSOS VIAJEROS"
+        },
+        {
+          "level": 3,
+          "text": "Blog de viajes"
+        },
+        {
+          "level": 3,
+          "text": "Lo último"
+        },
+        {
+          "level": 3,
+          "text": "DESCUENTOS"
+        }
+      ],
+      "h2": [
+        "Cúales son las playas más lindas de Búzios",
+        "Razones para elegir las playas de Búzios",
+        "Cómo llegar y moverse en Búzios",
+        "Dónde hospedarse en Búzios",
+        "Entradas relacionadas",
+        "Comentarios (2)"
+      ],
+      "h3": [
+        "Ferradura",
+        "Geribá",
+        "Tartaruga",
+        "Joao Fernandes",
+        "Azeda",
+        "Dejar un comentario Cancelar la respuesta",
+        "Blog de viajes",
+        "Lo último",
+        "DESCUENTOS"
+      ],
+      "faq": [],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "Person",
+        "Organization",
+        "ImageObject",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "BlogPosting"
+      ],
+      "images": 70,
+      "imagesWithoutAlt": 0,
+      "topPhrases": [
+        {
+          "phrase": "las playas",
+          "count": 17
+        },
+        {
+          "phrase": "rio janeiro",
+          "count": 11
+        },
+        {
+          "phrase": "arraial cabo",
+          "count": 9
+        },
+        {
+          "phrase": "playas buzios",
+          "count": 8
+        },
+        {
+          "phrase": "por que",
+          "count": 8
+        },
+        {
+          "phrase": "hay que",
+          "count": 6
+        },
+        {
+          "phrase": "las que",
+          "count": 5
+        },
+        {
+          "phrase": "8230 nov",
+          "count": 5
+        },
+        {
+          "phrase": "unos dias",
+          "count": 4
+        },
+        {
+          "phrase": "para ver",
+          "count": 4
+        },
+        {
+          "phrase": "todas las",
+          "count": 4
+        },
+        {
+          "phrase": "las mejores",
+          "count": 4
+        },
+        {
+          "phrase": "que caminar",
+          "count": 4
+        },
+        {
+          "phrase": "ideal para",
+          "count": 4
+        },
+        {
+          "phrase": "como llegar",
+          "count": 4
+        },
+        {
+          "phrase": "alquila auto",
+          "count": 4
+        },
+        {
+          "phrase": "que nos",
+          "count": 4
+        },
+        {
+          "phrase": "playas brasil",
+          "count": 4
+        }
+      ],
+      "h1": "  Las mejores Playas de Búzios"
+    },
+    {
+      "url": "https://jetsmart.com/blog/que-hacer-en-buzios",
+      "ok": false,
+      "status": 406,
+      "error": "HTTP 406"
+    }
+  ],
+  "commonPhrases": [
+    {
+      "phrase": "joao fernandes",
+      "count": 2
+    },
+    {
+      "phrase": "joao fernandinho",
+      "count": 2
+    },
+    {
+      "phrase": "azeda azedinha",
+      "count": 2
+    },
+    {
+      "phrase": "olho boi",
+      "count": 2
+    },
+    {
+      "phrase": "praia brava",
+      "count": 2
+    },
+    {
+      "phrase": "praia forno",
+      "count": 2
+    },
+    {
+      "phrase": "praias buzios",
+      "count": 2
+    },
+    {
+      "phrase": "faixa areia",
+      "count": 2
+    }
+  ],
+  "faqIdeas": [
+    "Quanto custa ir às praias de Búzios?"
+  ],
+  "gaps": [
+    "Ningún competidor dedica una sección al **presupuesto real** (precios, entradas, transporte).",
+    "Falta una sección de **mejor época / temporada** con datos del clima y marea.",
+    "Nadie usa **tablas comparativas**: una tabla (playas, distancias, precios) suele ganar snippet.",
+    "Ningún competidor marcado con **FAQPage schema**: ventaja directa en resultados enriquecidos.",
+    "Falta el ángulo de **errores a evitar / consejo local** (E-E-A-T: experiencia real)."
+  ]
+}

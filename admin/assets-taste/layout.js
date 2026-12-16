@@ -26,7 +26,7 @@
   - .ly-play[data-film="film.mp4"] (hero--film): plays the film in its frame with controls. Without
     data-film a <button> control is hidden; an <a class="ly-play" href> goes to the film's page.
 */
-import ui from '../ui/ui.js';
+import ui from './ui/ui.js';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = () => innerWidth < 640;

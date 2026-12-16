@@ -1,0 +1,25 @@
+{
+  "palettes": [
+    "teal-on-paper",
+    "moss-sand"
+  ],
+  "types": [
+    "reddit",
+    "fraunces"
+  ],
+  "dealt": [
+    "reddit",
+    "gabarito",
+    "mona",
+    "fraunces",
+    "figtree",
+    "nunito"
+  ],
+  "moments": [
+    {
+      "id": "liquid-hover",
+      "at": "2026-12-15T03:53:34.229Z",
+      "seed": "74126f26"
+    }
+  ]
+}

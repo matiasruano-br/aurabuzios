@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{META_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="theme-color" content="#F5F7F8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{BRAND}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{OG_DESCRIPTION}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta property="article:published_time" content="{{PUBLISHED}}">
+  <meta property="article:modified_time" content="{{MODIFIED}}">
+  <meta property="article:section" content="{{CATEGORY}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{OG_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23057566'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/articulo.css">
+  <script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site rise" style="--i:0">
+      <a class="brand" href="../../" aria-label="Aura Búzios — inicio"><div class="wordmark">Aura</div><div class="sub">Búzios</div></a>
+      <nav class="lang" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back rise" style="--i:1" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span id="back-label">Volver al blog</span></a>
+      <article>
+        <header class="article-head rise" style="--i:2">
+          <p class="meta"><span class="cat" id="meta-cat">{{CATEGORY_LABEL}}</span><span id="meta-date" data-date="{{DATE}}">{{DATE_LABEL}}</span><span aria-hidden="true">·</span><span id="meta-read" data-read="{{READ_MINS}}">{{READ_LABEL}}</span></p>
+          <h1 id="post-title">{{TITLE}}</h1>
+          <p class="lede" id="post-lede">{{LEDE}}</p>
+        </header>
+        <figure class="hero-img rise" style="--i:3"><img id="post-img" src="{{IMG}}" alt="{{IMG_ALT}}" width="1600" height="900" fetchpriority="high"></figure>
+        <p class="caption" id="post-caption">{{CAPTION}}</p>
+        <div class="content rise" style="--i:4" id="content">{{CONTENT}}</div>
+
+        <div class="share-row" aria-label="Compartir">
+          <a class="share" id="share-wa" href="#" target="_blank" rel="noopener noreferrer"><span id="share-wa-label">Compartir por WhatsApp</span></a>
+          <button class="share" id="copy-link" type="button"><span>Copiar enlace</span></button>
+        </div>
+        <section class="cta rise" style="--i:5" aria-labelledby="cta-title">
+          <div class="cta-copy"><h2 id="cta-title"></h2><p id="cta-text"></p></div>
+          <a id="cta-wa" href="#" target="_blank" rel="noopener noreferrer"><span id="cta-button"></span></a>
+        </section>
+        <nav class="next rise" style="--i:6" aria-labelledby="next-label">
+          <p class="next-label" id="next-label"></p>
+          <a id="next-link" href="../">
+            <img id="next-img" src="" alt="" width="500" height="333" loading="lazy">
+            <h2 id="next-title"></h2>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site rise" style="--i:7">
+      <div class="foot-line"><span>Aura Búzios</span><span class="sep" aria-hidden="true">·</span><span id="foot-loc">Armação dos Búzios, RJ</span><span class="sep" aria-hidden="true">·</span><a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer">+55 22 98814-6797</a><span class="sep" aria-hidden="true">·</span><span id="year"></span></div>
+    </footer>
+  </div>
+  <script>window.POST_SLUG = "{{SLUG}}";</script>
+  <script src="../assets/articulo.js"></script>
+</body>
+</html>

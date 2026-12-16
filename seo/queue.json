@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "que-hacer-en-buzios-en-3-dias",
+      "title": "Qué hacer en Búzios en 3 días",
+      "keyword": "qué hacer en búzios",
+      "lang": "es",
+      "intent": "informational",
+      "cluster": "planifica",
+      "priority": 5,
+      "status": "idea",
+      "notes": "Pilar del clúster Paseos. Debe enlazar a playas, barco y centro.",
+      "createdAt": "2026-12-16",
+      "score": 1
+    },
+    {
+      "id": "las-mejores-playas-de-buzios-una-por-una",
+      "title": "Las mejores playas de Búzios, una por una",
+      "keyword": "mejores playas de búzios",
+      "lang": "es",
+      "intent": "commercial",
+      "cluster": "playas",
+      "priority": 5,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 1.1
+    },
+    {
+      "id": "como-llegar-a-buzios-desde-rio-de-janeiro",
+      "title": "Cómo llegar a Búzios desde Río de Janeiro",
+      "keyword": "cómo llegar a búzios",
+      "lang": "es",
+      "intent": "informational",
+      "cluster": "planifica",
+      "priority": 4,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 0.8
+    },
+    {
+      "id": "cuando-ir-a-buzios-clima-temporada-y-multitudes",
+      "title": "Cuándo ir a Búzios: clima, temporada y multitudes",
+      "keyword": "cuándo ir a búzios",
+      "lang": "es",
+      "intent": "informational",
+      "cluster": "planifica",
+      "priority": 4,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 0.8
+    },
+    {
+      "id": "paseo-en-barco-en-buzios-que-esperar-y-cuanto-cuesta",
+      "title": "Paseo en barco en Búzios: qué esperar y cuánto cuesta",
+      "keyword": "paseo en barco búzios",
+      "lang": "es",
+      "intent": "transactional",
+      "cluster": "paseos",
+      "priority": 4,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 0.92
+    },
+    {
+      "id": "donde-dormir-en-buzios-segun-el-barrio",
+      "title": "Dónde dormir en Búzios según el barrio",
+      "keyword": "dónde dormir en búzios",
+      "lang": "es",
+      "intent": "commercial",
+      "cluster": "donde-dormir",
+      "priority": 3,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 0.66
+    },
+    {
+      "id": "buzios-con-ninos-playas-y-planes-que-funcionan",
+      "title": "Búzios con niños: playas y planes que funcionan",
+      "keyword": "búzios con niños",
+      "lang": "es",
+      "intent": "informational",
+      "cluster": "planifica",
+      "priority": 3,
+      "status": "idea",
+      "notes": "",
+      "createdAt": "2026-12-16",
+      "score": 0.6
+    }
+  ]
+}
