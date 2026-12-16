@@ -2,8 +2,8 @@
   "_readme": "Configuración única del sitio para la skill aura-seo-blog. Cambiá baseUrl cuando tengas el dominio real: los scripts lo usan para canonical, og:url, sitemap y robots.",
   "brand": "Aura Búzios",
   "legalName": "Aura Búzios — Guía de viaje",
-  "baseUrl": "https://TU-DOMINIO.example",
-  "baseUrlIsPlaceholder": true,
+  "baseUrl": "https://matiasruano-br.github.io/aurabuzios",
+  "baseUrlIsPlaceholder": false,
   "defaultLang": "es",
   "locales": {
     "es": { "hreflang": "es", "label": "Español", "dir": "ltr" },

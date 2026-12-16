@@ -6,16 +6,17 @@ que ve Google.
 
 ## Lo primero: el dominio
 
-`seo/site.config.json` → `"baseUrl"`. Hoy es `https://TU-DOMINIO.example`, un marcador.
-**Todo** el SEO absoluto depende de este valor: canonical, `og:url`, sitemap, robots y el JSON-LD.
+`seo/site.config.json` → `"baseUrl"`. Hoy es `https://matiasruano-br.github.io/aurabuzios`, la URL
+real de GitHub Pages. **Todo** el SEO absoluto depende de este valor: canonical, `og:url`, sitemap,
+robots y el JSON-LD.
 
-Cuando tengas el dominio real:
+Si algún día se configura un dominio propio:
 
-1. Editá `baseUrl` y poné `"baseUrlIsPlaceholder": false`.
+1. Editá `baseUrl` con el dominio nuevo.
 2. `node .agents/skills/aura-seo-blog/scripts/sitemap.mjs` para regenerar sitemap/robots.
 3. Reconstruí las páginas de los posts que ya existían (`build.mjs all`) para refrescar canonicals.
-4. Las 6 páginas viejas tienen el placeholder escrito a mano en el HTML: buscá
-   `TU-DOMINIO.example` en `blog/**/index.html` y en `blog/index.html`, `index.html` y `404.html`.
+4. Las páginas viejas tienen la URL escrita a mano en el HTML: reemplazá
+   `matiasruano-br.github.io/aurabuzios` en `blog/**/index.html`, `blog/index.html`, `index.html` y `404.html`.
 
 ## Qué genera el build en cada artículo
 

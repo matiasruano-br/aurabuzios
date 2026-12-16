@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /seo/
 
-Sitemap: https://TU-DOMINIO.example/sitemap.xml
+Sitemap: https://matiasruano-br.github.io/aurabuzios/sitemap.xml

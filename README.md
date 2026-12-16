@@ -60,8 +60,9 @@ El workflow incluido desplegará el sitio en cada push a `main`.
 
 ## Antes de publicar con dominio final
 
-Los metadatos sociales usan el marcador `TU-DOMINIO.example` como placeholder intencional. Reemplazarlo por el dominio o subdominio real en:
+Los metadatos sociales y el canonical ya apuntan a `https://matiasruano-br.github.io/aurabuzios`, la URL actual de GitHub Pages. Si se configura un dominio propio, hay que reemplazarla en:
 
+- `seo/site.config.json` (`baseUrl`, y después correr `sitemap.mjs`)
 - `index.html`
 - `blog/index.html`
 - `blog/<slug>/index.html`
