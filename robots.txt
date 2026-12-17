@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /seo/
 
-Sitemap: https://matiasruano-br.github.io/aurabuzios/sitemap.xml
+Sitemap: https://www.aurahouse.top/sitemap.xml

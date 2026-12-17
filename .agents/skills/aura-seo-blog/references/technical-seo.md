@@ -6,7 +6,7 @@ que ve Google.
 
 ## Lo primero: el dominio
 
-`seo/site.config.json` → `"baseUrl"`. Hoy es `https://matiasruano-br.github.io/aurabuzios`, la URL
+`seo/site.config.json` → `"baseUrl"`. Hoy es `https://www.aurahouse.top`, la URL
 real de GitHub Pages. **Todo** el SEO absoluto depende de este valor: canonical, `og:url`, sitemap,
 robots y el JSON-LD.
 
