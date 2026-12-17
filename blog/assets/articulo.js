@@ -92,13 +92,9 @@ const POSTS = [
     slug: "geriba-al-amanecer",
     cat: "playas",
     date: "2026-12-10",
-    readMins: 3,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Playa de arena blanca y mar turquesa al amanecer",
-      pt: "Praia de areia branca e mar turquesa ao amanhecer",
-      en: "White sand beach and turquoise sea at sunrise"
-    },
+    imgAlt: { es: "Playa de arena blanca y mar turquesa al amanecer", pt: "Praia de areia branca e mar turquesa ao amanhecer", en: "White sand beach and turquoise sea at sunrise" },
     es: {
       title: "Geribá al amanecer: la playa, antes que nadie",
       lede: "Cuando la península todavía bosteza, Geribá se entrega en silencio: arena limpia, mar de vidrio y el mejor café del día mirando el agua.",
@@ -122,13 +118,9 @@ const POSTS = [
     slug: "arraial-do-cabo-en-un-dia",
     cat: "paseos",
     date: "2026-12-03",
-    readMins: 4,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Mar cristalino entre acantilados verdes",
-      pt: "Mar cristalino entre falésias verdes",
-      en: "Crystal-clear sea between green cliffs"
-    },
+    imgAlt: { es: "Mar cristalino entre acantilados verdes", pt: "Mar cristalino entre falésias verdes", en: "Crystal-clear sea between green cliffs" },
     es: {
       title: "Arraial do Cabo en un día: el Caribe está en Brasil",
       lede: "Arena blanca, agua turquesa y un trayecto corto desde Búzios. Nuestra ruta favorita para un full day sin apuros, con paradas y consejos locales.",
@@ -152,13 +144,9 @@ const POSTS = [
     slug: "donde-comer-en-la-orla-bardot",
     cat: "gastronomia",
     date: "2026-11-24",
-    readMins: 5,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Mesa puesta al atardecer frente al mar",
-      pt: "Mesa posta ao entardecer de frente para o mar",
-      en: "Table set at dusk facing the sea"
-    },
+    imgAlt: { es: "Mesa puesta al atardecer frente al mar", pt: "Mesa posta ao entardecer de frente para o mar", en: "Table set at dusk facing the sea" },
     es: {
       title: "Dónde comer en la Orla Bardot sin equivocarte",
       lede: "Frutos de mar recién pescados, mesas frente al muelle y ese farol de fondo. Seis lugares que recomendamos a quienes nos visitan, de clásicos a escondidos.",
@@ -182,13 +170,9 @@ const POSTS = [
     slug: "el-buggy-perfecto",
     cat: "paseos",
     date: "2026-11-17",
-    readMins: 4,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Camino costero al atardecer con palmeras",
-      pt: "Estrada litorânea ao entardecer com palmeiras",
-      en: "Coastal road at dusk with palm trees"
-    },
+    imgAlt: { es: "Camino costero al atardecer con palmeras", pt: "Estrada litorânea ao entardecer com palmeiras", en: "Coastal road at dusk with palm trees" },
     es: {
       title: "El buggy perfecto: la ruta que hacemos con amigos",
       lede: "Mirantes, playas escondidas y paradas para mojarse los pies. El recorrido completo, con tiempos reales y qué llevar para disfrutarlo en serio.",
@@ -212,13 +196,9 @@ const POSTS = [
     slug: "brigitte-bardot-y-la-buzios-secreta",
     cat: "historias",
     date: "2026-11-08",
-    readMins: 5,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Calle empedrada junto al mar al atardecer",
-      pt: "Rua de pedra junto ao mar ao entardecer",
-      en: "Cobblestone street by the sea at dusk"
-    },
+    imgAlt: { es: "Calle empedrada junto al mar al atardecer", pt: "Rua de pedra junto ao mar ao entardecer", en: "Cobblestone street by the sea at dusk" },
     es: {
       title: "Brigitte Bardot y la Búzios secreta",
       lede: "En 1964 una actriz francesa puso a Búzios en el mapa del mundo. Historias de esa temporada, fotos antiguas y rincones que todavía guardan su espíritu.",
@@ -242,13 +222,9 @@ const POSTS = [
     slug: "atardecer-en-porto-da-barra",
     cat: "playas",
     date: "2026-10-29",
-    readMins: 3,
+    readMins: 1,
     img: "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1600&q=82",
-    imgAlt: {
-      es: "Atardecer dorado sobre el agua con botes",
-      pt: "Pôr do sol dourado sobre a água com barcos",
-      en: "Golden sunset over the water with boats"
-    },
+    imgAlt: { es: "Atardecer dorado sobre el agua con botes", pt: "Pôr do sol dourado sobre a água com barcos", en: "Golden sunset over the water with boats" },
     es: {
       title: "Atardecer en Porto da Barra, sin prisa",
       lede: "El sol cae sobre la bahía mientras los pescadores vuelven. Llevá algo rico, sentate en el muelle y mirá cómo Búzios se pone dorada.",
