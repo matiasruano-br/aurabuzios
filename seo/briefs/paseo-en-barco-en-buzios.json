@@ -1,0 +1,977 @@
+{
+  "slug": "paseo-en-barco-en-buzios",
+  "keyword": "paseo en barco búzios",
+  "lang": "es",
+  "generatedAt": "2026-12-17",
+  "targetWords": 1400,
+  "recommendedWords": 1400,
+  "config": {
+    "faq": {
+      "min": 3,
+      "max": 8
+    },
+    "internalLinksMin": 2,
+    "sourcesMin": 3
+  },
+  "wiki": null,
+  "serp": [
+    {
+      "url": "https://www.nautitour.com.br/passeio-escuna",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://www.nautitour.com.br/passeio-escuna",
+      "domain": "nautitour.com.br",
+      "title": "Passeio de Escuna em Búzios — Sáb/Dom 09:30 e 12:00 | Nautitour Passeios",
+      "description": "Passeio de escuna em Armação dos Búzios. Saídas diárias com duração de 2h30, capacidade 120 pessoas. Reserve online com Pix ou cartão a partir de R$ 60/pessoa.",
+      "lang": "pt-BR",
+      "published": null,
+      "modified": null,
+      "words": 391,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Destaques do roteiro."
+        },
+        {
+          "level": 2,
+          "text": "Por onde a escuna navega."
+        },
+        {
+          "level": 2,
+          "text": "Tudo claro, sem letra miúda."
+        },
+        {
+          "level": 3,
+          "text": "Escolha sua data"
+        },
+        {
+          "level": 2,
+          "text": "Só o seu grupo a bordo. Faça de lancha privativa."
+        },
+        {
+          "level": 2,
+          "text": "A bordo da nossa escuna"
+        },
+        {
+          "level": 4,
+          "text": "Institucional"
+        },
+        {
+          "level": 4,
+          "text": "Atendimento"
+        },
+        {
+          "level": 4,
+          "text": "Contato"
+        }
+      ],
+      "h2": [
+        "Destaques do roteiro.",
+        "Por onde a escuna navega.",
+        "Tudo claro, sem letra miúda.",
+        "Só o seu grupo a bordo. Faça de lancha privativa.",
+        "A bordo da nossa escuna"
+      ],
+      "h3": [
+        "Escolha sua data"
+      ],
+      "faq": [],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "TouristTrip",
+        "Place",
+        "PostalAddress",
+        "TravelAgency",
+        "Offer"
+      ],
+      "images": 20,
+      "imagesWithoutAlt": 0,
+      "topPhrases": [
+        {
+          "phrase": "passeio escuna",
+          "count": 3
+        },
+        {
+          "phrase": "paradas para",
+          "count": 3
+        },
+        {
+          "phrase": "para mergulho",
+          "count": 3
+        },
+        {
+          "phrase": "bar bordo",
+          "count": 3
+        },
+        {
+          "phrase": "pier rua",
+          "count": 3
+        },
+        {
+          "phrase": "rua das",
+          "count": 3
+        },
+        {
+          "phrase": "das pedras",
+          "count": 3
+        },
+        {
+          "phrase": "escuna buzios",
+          "count": 2
+        },
+        {
+          "phrase": "passeio grupo",
+          "count": 2
+        },
+        {
+          "phrase": "com paradas",
+          "count": 2
+        },
+        {
+          "phrase": "mergulho bar",
+          "count": 2
+        },
+        {
+          "phrase": "praias ilhas",
+          "count": 2
+        },
+        {
+          "phrase": "2h30 passeio",
+          "count": 2
+        },
+        {
+          "phrase": "mergulho ate",
+          "count": 2
+        },
+        {
+          "phrase": "parada praia",
+          "count": 2
+        },
+        {
+          "phrase": "ate 120",
+          "count": 2
+        },
+        {
+          "phrase": "120 pessoas",
+          "count": 2
+        },
+        {
+          "phrase": "280 passageiros",
+          "count": 2
+        }
+      ],
+      "h1": "Passeio de Escuna em Búzios"
+    },
+    {
+      "url": "https://buziostriptour.com/tours/passeio-de-escuna-em-buzios/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://buziostriptour.com/tours/passeio-de-escuna-em-buzios/",
+      "domain": "buziostriptour.com",
+      "title": "Passeio de Escuna em Búzios | Arraial do Cabo Búzios Trip Tour",
+      "description": "Conheça 8 praias e 3 lindas ilhas em um maravilhoso Passeio de Escuna em Búzios! Desconto exclusivo para esse mês! Confira!",
+      "lang": "pt-BR",
+      "published": null,
+      "modified": "2026-12-14T19:56:59+00:00",
+      "words": 706,
+      "headings": [
+        {
+          "level": 2,
+          "text": "PASSEIO DE ESCUNA EM BÚZIOS"
+        }
+      ],
+      "h2": [
+        "PASSEIO DE ESCUNA EM BÚZIOS"
+      ],
+      "h3": [],
+      "faq": [],
+      "hasTable": true,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization",
+        "Place",
+        "OpeningHoursSpecification"
+      ],
+      "images": 21,
+      "imagesWithoutAlt": 0,
+      "topPhrases": [
+        {
+          "phrase": "passeio escuna",
+          "count": 9
+        },
+        {
+          "phrase": "escuna buzios",
+          "count": 8
+        },
+        {
+          "phrase": "ate anos",
+          "count": 4
+        },
+        {
+          "phrase": "buzios trip",
+          "count": 3
+        },
+        {
+          "phrase": "trip tour",
+          "count": 3
+        },
+        {
+          "phrase": "piscina infantil",
+          "count": 3
+        },
+        {
+          "phrase": "alem disso",
+          "count": 3
+        },
+        {
+          "phrase": "parada para",
+          "count": 3
+        },
+        {
+          "phrase": "para banho",
+          "count": 3
+        },
+        {
+          "phrase": "condicoes climaticas",
+          "count": 3
+        },
+        {
+          "phrase": "servico bar",
+          "count": 2
+        },
+        {
+          "phrase": "para mergulho",
+          "count": 2
+        },
+        {
+          "phrase": "infantil toboagua",
+          "count": 2
+        },
+        {
+          "phrase": "toboagua metros",
+          "count": 2
+        },
+        {
+          "phrase": "praia dos",
+          "count": 2
+        },
+        {
+          "phrase": "banho praia",
+          "count": 2
+        },
+        {
+          "phrase": "praia joao",
+          "count": 2
+        },
+        {
+          "phrase": "joao fernandes",
+          "count": 2
+        }
+      ],
+      "h1": "<span id=\"span-11-10757\" class=\"ct-span\" >PASSEIO DE ESCUNA EM BÚZIOS</span>"
+    },
+    {
+      "url": "https://toursbuzios.com/paseo-en-barco-buzios/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://toursbuzios.com/paseo-en-barco-buzios/",
+      "domain": "toursbuzios.com",
+      "title": "Paseo en Barco Buzios - TOURS BUZIOS",
+      "description": null,
+      "lang": "es-CL",
+      "published": null,
+      "modified": null,
+      "words": 672,
+      "headings": [
+        {
+          "level": 2,
+          "text": "¿POR QUÉ ELEGIRNOS?"
+        },
+        {
+          "level": 3,
+          "text": "Calidad Top"
+        },
+        {
+          "level": 3,
+          "text": "Sin Intermediarios"
+        },
+        {
+          "level": 3,
+          "text": "Satisfacion 100%"
+        },
+        {
+          "level": 3,
+          "text": "Total Seguridad"
+        },
+        {
+          "level": 2,
+          "text": "Atracciones Paseo en Barco Buzios"
+        },
+        {
+          "level": 3,
+          "text": "Ilha Feia"
+        },
+        {
+          "level": 4,
+          "text": "Isla Fea"
+        },
+        {
+          "level": 3,
+          "text": "Praia Tartaruga"
+        },
+        {
+          "level": 4,
+          "text": "Playa de la Tortuga"
+        },
+        {
+          "level": 3,
+          "text": "Praia Azeda"
+        },
+        {
+          "level": 4,
+          "text": "Playa Azeda"
+        },
+        {
+          "level": 3,
+          "text": "Praia João Fernandes"
+        },
+        {
+          "level": 4,
+          "text": "Playa Joao Fernandes"
+        },
+        {
+          "level": 3,
+          "text": "Praia João Fernandeinho"
+        },
+        {
+          "level": 4,
+          "text": "Playa Joao Fernandinho"
+        },
+        {
+          "level": 2,
+          "text": "Horarios del Tour en Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Locales de Salida del Tour en Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Valores del Tour en Búzios"
+        },
+        {
+          "level": 3,
+          "text": "¡Descuento para niños!"
+        },
+        {
+          "level": 2,
+          "text": "Reserve aquí"
+        },
+        {
+          "level": 3,
+          "text": "Como hacer la reserva para Paseo en Barco Buzios"
+        },
+        {
+          "level": 2,
+          "text": "¿Alguna pregunta?"
+        },
+        {
+          "level": 2,
+          "text": "Nuestros Certificados"
+        },
+        {
+          "level": 3,
+          "text": "Tours desde Buzios"
+        },
+        {
+          "level": 3,
+          "text": "Que Hacer en Buzios"
+        }
+      ],
+      "h2": [
+        "¿POR QUÉ ELEGIRNOS?",
+        "Atracciones Paseo en Barco Buzios",
+        "Horarios del Tour en Búzios",
+        "Locales de Salida del Tour en Búzios",
+        "Valores del Tour en Búzios",
+        "Reserve aquí",
+        "¿Alguna pregunta?",
+        "Nuestros Certificados"
+      ],
+      "h3": [
+        "Calidad Top",
+        "Sin Intermediarios",
+        "Satisfacion 100%",
+        "Total Seguridad",
+        "Ilha Feia",
+        "Praia Tartaruga",
+        "Praia Azeda",
+        "Praia João Fernandes",
+        "Praia João Fernandeinho",
+        "¡Descuento para niños!",
+        "Como hacer la reserva para Paseo en Barco Buzios",
+        "Tours desde Buzios",
+        "Que Hacer en Buzios"
+      ],
+      "faq": [
+        "¿POR QUÉ ELEGIRNOS?",
+        "¿Alguna pregunta?"
+      ],
+      "hasTable": true,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "WebSite",
+        "SearchAction",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "images": 68,
+      "imagesWithoutAlt": 68,
+      "topPhrases": [
+        {
+          "phrase": "paseo barco",
+          "count": 7
+        },
+        {
+          "phrase": "barco buzios",
+          "count": 5
+        },
+        {
+          "phrase": "playa joao",
+          "count": 4
+        },
+        {
+          "phrase": "del tour",
+          "count": 4
+        },
+        {
+          "phrase": "punto encuentro",
+          "count": 3
+        },
+        {
+          "phrase": "barco por",
+          "count": 3
+        },
+        {
+          "phrase": "isla fea",
+          "count": 3
+        },
+        {
+          "phrase": "ideal para",
+          "count": 3
+        },
+        {
+          "phrase": "para hacer",
+          "count": 3
+        },
+        {
+          "phrase": "hacer buceo",
+          "count": 3
+        },
+        {
+          "phrase": "buceo con",
+          "count": 3
+        },
+        {
+          "phrase": "con snorkel",
+          "count": 3
+        },
+        {
+          "phrase": "una las",
+          "count": 3
+        },
+        {
+          "phrase": "peces colores",
+          "count": 3
+        },
+        {
+          "phrase": "esta playa",
+          "count": 3
+        },
+        {
+          "phrase": "joao fernandes",
+          "count": 3
+        },
+        {
+          "phrase": "tour buzios",
+          "count": 3
+        },
+        {
+          "phrase": "buzios paseo",
+          "count": 2
+        }
+      ],
+      "h1": "Paseo en Barco Buzios"
+    },
+    {
+      "url": "https://www.civitatis.com/es/buzios/paseos-barco/",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://www.civitatis.com/es/buzios/paseos-barco/",
+      "domain": "civitatis.com",
+      "title": "Paseos en barco y cruceros en Búzios - Reserva en Civitatis.com",
+      "description": "Descubre Búzios desde el agua con nuestros paseos en barco. Reserva tu experiencia y disfruta de vistas únicas.",
+      "lang": "es",
+      "published": null,
+      "modified": null,
+      "words": 46,
+      "headings": [
+        {
+          "level": 3,
+          "text": "Top Destinos"
+        },
+        {
+          "level": 3,
+          "text": "Últimas opiniones"
+        },
+        {
+          "level": 2,
+          "text": "Paseo en catamarán por Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Paseo en goleta por Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Paseo en canoa polinesia por Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Paseo en catamarán por Cabo Frío"
+        },
+        {
+          "level": 2,
+          "text": "Paseo en trainera por Cabo Frío"
+        },
+        {
+          "level": 2,
+          "text": "Paseos en barco y cruceros en Búzios"
+        },
+        {
+          "level": 3,
+          "text": "Qué ver desde el barco: principales puntos de interés"
+        },
+        {
+          "level": 3,
+          "text": "Cómo elegir el mejor paseo en barco en Búzios"
+        },
+        {
+          "level": 3,
+          "text": "¿Con cuánta antelación hay que reservar el paseo en barco?"
+        },
+        {
+          "level": 3,
+          "text": "Recomendaciones para tu navegación por el mar de Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Más actividades Búzios"
+        },
+        {
+          "level": 3,
+          "text": "Civitatis"
+        },
+        {
+          "level": 3,
+          "text": "Inspiración"
+        },
+        {
+          "level": 3,
+          "text": "Trabaja con nosotros"
+        },
+        {
+          "level": 2,
+          "text": "Ayuda"
+        },
+        {
+          "level": 2,
+          "text": "Cómo nos valoran"
+        },
+        {
+          "level": 2,
+          "text": "Descarga nuestra APP"
+        },
+        {
+          "level": 2,
+          "text": "Medios de pago"
+        },
+        {
+          "level": 2,
+          "text": "Síguenos"
+        }
+      ],
+      "h2": [
+        "Paseo en catamarán por Búzios",
+        "Paseo en goleta por Búzios",
+        "Paseo en canoa polinesia por Búzios",
+        "Paseo en catamarán por Cabo Frío",
+        "Paseo en trainera por Cabo Frío",
+        "Paseos en barco y cruceros en Búzios",
+        "Más actividades Búzios",
+        "Ayuda",
+        "Cómo nos valoran",
+        "Descarga nuestra APP",
+        "Medios de pago",
+        "Síguenos"
+      ],
+      "h3": [
+        "Top Destinos",
+        "Últimas opiniones",
+        "Qué ver desde el barco: principales puntos de interés",
+        "Cómo elegir el mejor paseo en barco en Búzios",
+        "¿Con cuánta antelación hay que reservar el paseo en barco?",
+        "Recomendaciones para tu navegación por el mar de Búzios",
+        "Civitatis",
+        "Inspiración",
+        "Trabaja con nosotros"
+      ],
+      "faq": [
+        "¿Con cuánta antelación hay que reservar el paseo en barco?"
+      ],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "SearchAction",
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "AggregateRating",
+        "ItemList",
+        "Event",
+        "Place",
+        "PostalAddress",
+        "Offer"
+      ],
+      "images": 7,
+      "imagesWithoutAlt": 0,
+      "topPhrases": [
+        {
+          "phrase": "cancelacion gratuita",
+          "count": 3
+        },
+        {
+          "phrase": "paseo catamaran",
+          "count": 2
+        },
+        {
+          "phrase": "catamaran por",
+          "count": 2
+        },
+        {
+          "phrase": "por buzios",
+          "count": 2
+        },
+        {
+          "phrase": "213 viajeros",
+          "count": 2
+        },
+        {
+          "phrase": "like paseo",
+          "count": 1
+        },
+        {
+          "phrase": "buzios opiniones",
+          "count": 1
+        },
+        {
+          "phrase": "opiniones 213",
+          "count": 1
+        },
+        {
+          "phrase": "viajeros 213",
+          "count": 1
+        },
+        {
+          "phrase": "viajeros cancelacion",
+          "count": 1
+        },
+        {
+          "phrase": "gratuita playas",
+          "count": 1
+        },
+        {
+          "phrase": "playas doradas",
+          "count": 1
+        },
+        {
+          "phrase": "doradas una",
+          "count": 1
+        },
+        {
+          "phrase": "una vegetacion",
+          "count": 1
+        },
+        {
+          "phrase": "vegetacion exuberante",
+          "count": 1
+        },
+        {
+          "phrase": "exuberante protagonizan",
+          "count": 1
+        },
+        {
+          "phrase": "protagonizan este",
+          "count": 1
+        },
+        {
+          "phrase": "este paseo",
+          "count": 1
+        }
+      ],
+      "h1": "Paseos en barco"
+    },
+    {
+      "url": "https://prefiroviajar.com.br/brasil/passeio-de-escuna-em-buzios-vale-a-pena",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://prefiroviajar.com.br/brasil/passeio-de-escuna-em-buzios-vale-a-pena",
+      "domain": "prefiroviajar.com.br",
+      "title": "Passeio de escuna em Búzios vale a pena? - Prefiro Viajar",
+      "description": null,
+      "lang": "pt-BR",
+      "published": "2016-04-21T03:28:57+00:00",
+      "modified": "2017-12-04T22:12:31+00:00",
+      "words": 485,
+      "headings": [
+        {
+          "level": 2,
+          "text": "O roteiro do passeio de escuna em Búzios"
+        },
+        {
+          "level": 2,
+          "text": "Dicas importantes"
+        },
+        {
+          "level": 3,
+          "text": "Descontos para sua viagem"
+        },
+        {
+          "level": 4,
+          "text": "Planeje sua viagem"
+        },
+        {
+          "level": 4,
+          "text": "Melhore as suas fotos"
+        },
+        {
+          "level": 4,
+          "text": "Feriados em destaque"
+        },
+        {
+          "level": 4,
+          "text": "Viaje com estilo"
+        },
+        {
+          "level": 4,
+          "text": "Amanda Antunes"
+        },
+        {
+          "level": 3,
+          "text": "Deixe seu comentário"
+        },
+        {
+          "level": 3,
+          "text": "Cancelar"
+        },
+        {
+          "level": 3,
+          "text": "Lojinha"
+        },
+        {
+          "level": 3,
+          "text": "Veja também"
+        },
+        {
+          "level": 2,
+          "text": "São João de Caruaru: tudo sobre a maior festa junina do Brasil"
+        },
+        {
+          "level": 2,
+          "text": "Roteiro Fernando de Noronha: o que fazer, taxas, quanto custa..."
+        },
+        {
+          "level": 2,
+          "text": "Roteiro da Rota das emoções: Maranhão, Piauí e Ceará"
+        },
+        {
+          "level": 2,
+          "text": "Roteiro Arraial do Cabo, RJ: o que fazer, onde ficar e mais!"
+        },
+        {
+          "level": 2,
+          "text": "Como é fazer um Cruzeiro da Disney? 4 dias a bordo do DISNEY WISH de HALLOWEEN 🛳️✨🎃"
+        },
+        {
+          "level": 2,
+          "text": "Meu Roteiro da DISNEY: 4 PARQUES em 4 DIAS + Festa de Halloween ✨🏰🎃"
+        },
+        {
+          "level": 2,
+          "text": "Como é voar de AZUL para Orlando? Tudo sobre o avião, serviço de bordo e mais!"
+        },
+        {
+          "level": 2,
+          "text": "2 dias em Seul: COMIDA DE RUA, NEVE e CLÍNICA DE ESTÉTICA COREANA"
+        },
+        {
+          "level": 3,
+          "text": "Inspire-se com o @PrefiroViajar"
+        },
+        {
+          "level": 2,
+          "text": "Fazemos parte:"
+        }
+      ],
+      "h2": [
+        "O roteiro do passeio de escuna em Búzios",
+        "Dicas importantes",
+        "São João de Caruaru: tudo sobre a maior festa junina do Brasil",
+        "Roteiro Fernando de Noronha: o que fazer, taxas, quanto custa...",
+        "Roteiro da Rota das emoções: Maranhão, Piauí e Ceará",
+        "Roteiro Arraial do Cabo, RJ: o que fazer, onde ficar e mais!",
+        "Como é fazer um Cruzeiro da Disney? 4 dias a bordo do DISNEY WISH de HALLOWEEN 🛳️✨🎃",
+        "Meu Roteiro da DISNEY: 4 PARQUES em 4 DIAS + Festa de Halloween ✨🏰🎃",
+        "Como é voar de AZUL para Orlando? Tudo sobre o avião, serviço de bordo e mais!",
+        "2 dias em Seul: COMIDA DE RUA, NEVE e CLÍNICA DE ESTÉTICA COREANA",
+        "Fazemos parte:"
+      ],
+      "h3": [
+        "Descontos para sua viagem",
+        "Deixe seu comentário",
+        "Cancelar",
+        "Lojinha",
+        "Veja também",
+        "Inspire-se com o @PrefiroViajar"
+      ],
+      "faq": [],
+      "hasTable": false,
+      "hasFaqSchema": false,
+      "schemaTypes": [
+        "BlogPosting",
+        "WebPage",
+        "Organization",
+        "ImageObject",
+        "Person",
+        "Comment",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "images": 115,
+      "imagesWithoutAlt": 6,
+      "topPhrases": [
+        {
+          "phrase": "passeio escuna",
+          "count": 3
+        },
+        {
+          "phrase": "escuna buzios",
+          "count": 3
+        },
+        {
+          "phrase": "por exemplo",
+          "count": 3
+        },
+        {
+          "phrase": "praia canto",
+          "count": 3
+        },
+        {
+          "phrase": "praia dos",
+          "count": 3
+        },
+        {
+          "phrase": "joao fernandinho",
+          "count": 3
+        },
+        {
+          "phrase": "parada praia",
+          "count": 3
+        },
+        {
+          "phrase": "que fiz",
+          "count": 2
+        },
+        {
+          "phrase": "centro buzios",
+          "count": 2
+        },
+        {
+          "phrase": "maioria dos",
+          "count": 2
+        },
+        {
+          "phrase": "dos passeios",
+          "count": 2
+        },
+        {
+          "phrase": "mascara mergulho",
+          "count": 2
+        },
+        {
+          "phrase": "que voce",
+          "count": 2
+        },
+        {
+          "phrase": "voce pode",
+          "count": 2
+        },
+        {
+          "phrase": "uma escuna",
+          "count": 2
+        },
+        {
+          "phrase": "por pessoa",
+          "count": 2
+        },
+        {
+          "phrase": "paradas para",
+          "count": 2
+        },
+        {
+          "phrase": "para mergulho",
+          "count": 2
+        }
+      ],
+      "h1": "Passeio de escuna em Búzios vale a pena?"
+    }
+  ],
+  "commonPhrases": [
+    {
+      "phrase": "passeio escuna",
+      "count": 3
+    },
+    {
+      "phrase": "para mergulho",
+      "count": 3
+    },
+    {
+      "phrase": "escuna buzios",
+      "count": 3
+    }
+  ],
+  "faqIdeas": [
+    "¿POR QUÉ ELEGIRNOS?",
+    "¿Alguna pregunta?",
+    "¿Con cuánta antelación hay que reservar el paseo en barco?"
+  ],
+  "gaps": [
+    "Falta una sección de **mejor época / temporada** con datos del clima y marea.",
+    "Ningún competidor marcado con **FAQPage schema**: ventaja directa en resultados enriquecidos."
+  ]
+}

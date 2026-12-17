@@ -22,10 +22,11 @@
       "intent": "commercial",
       "cluster": "playas",
       "priority": 5,
-      "status": "idea",
-      "notes": "",
+      "status": "published",
+      "notes": "Publicado como /blog/mejores-playas-de-buzios/",
       "createdAt": "2026-12-16",
-      "score": 1.1
+      "score": 1.1,
+      "updatedAt": "2026-12-17"
     },
     {
       "id": "como-llegar-a-buzios-desde-rio-de-janeiro",
@@ -91,6 +92,20 @@
       "notes": "",
       "createdAt": "2026-12-16",
       "score": 0.6
+    },
+    {
+      "id": "paseo-en-barco-en-buzios-precio-real-y-que-incluye",
+      "title": "Paseo en barco en Búzios: precio real y qué incluye",
+      "keyword": "paseo en barco en búzios",
+      "lang": "es",
+      "intent": "commercial",
+      "cluster": "paseos",
+      "priority": 5,
+      "status": "published",
+      "notes": "",
+      "createdAt": "2026-12-17",
+      "score": 1.1,
+      "updatedAt": "2026-12-17"
     }
   ]
 }
